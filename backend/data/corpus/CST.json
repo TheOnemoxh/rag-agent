@@ -1,0 +1,841 @@
+{
+ "code": "CST",
+ "title": "Código Sustantivo del Trabajo",
+ "source_url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html",
+ "retrieved_on": "2026-12-18",
+ "articles": [
+  {
+   "number": "1",
+   "title": "Objeto",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "La finalidad primordial de este Código es la de lograr la justicia en las relaciones que surgen entre {empleadores} y trabajadores, dentro de un espíritu de coordinación económica y equilibrio social.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#1"
+  },
+  {
+   "number": "2",
+   "title": "Aplicacion territorial",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "El presente Código rige en todo el territorio de la República para todos sus habitantes, sin consideración a su nacionalidad.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#2"
+  },
+  {
+   "number": "3",
+   "title": "Relaciones que regula",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "El presente Código regula las relaciones de derecho individual y colectivo del trabajo de carácter particular. De igual forma regula las relaciones de derecho colectivo del sector público, salvo el derecho de negociación colectiva de empleados públicos que se regula conforme a norma especial.",
+   "notes": [
+    "Artículo modificado por el artículo 2 de la Ley 2466 de 2025. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#3"
+  },
+  {
+   "number": "4",
+   "title": "Empleados públicos",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "Las relaciones de derecho individual del trabajo entre la administración pública y los empleados públicos no se rigen por este Código, sino por los estatutos especiales y las leyes que se dicten.",
+   "notes": [
+    "Artículo modificado por el artículo 3 de la Ley 2466 de 2025. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#4"
+  },
+  {
+   "number": "5",
+   "title": "Definicion de trabajo",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "El trabajo que regula este Código es toda actividad humana libre, ya sea material o intelectual, permanente o transitoria, que una persona natural ejecuta conscientemente al servicio de otra, y cualquiera que sea su finalidad, siempre que se efectúe en ejecución de un contrato de trabajo.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#5"
+  },
+  {
+   "number": "6",
+   "title": "Trabajo ocasional",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "Trabajo ocasional, accidental o transitorio, es el de corta duración y no mayor de un mes, que se refiere a labores distintas de las actividades normales del {empleador}.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#6"
+  },
+  {
+   "number": "7",
+   "title": "Obligatoriedad del trabajo",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "El trabajo es socialmente obligatorio.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#7"
+  },
+  {
+   "number": "8",
+   "title": "Libertad de trabajo",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "Nadie puede impedir el trabajo a los demás, ni que se dediquen a la profesión, industria o comercio que les plazca, siendo lícito su ejercicio, sino mediante resolución de autoridad competente encaminada a tutelar los derechos de los trabajadores o de la sociedad, en los casos que se prevean en la ley.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#8"
+  },
+  {
+   "number": "9",
+   "title": "Proteccion al trabajo",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "El trabajo goza de la protección del Estado, en la forma prevista en la Constitución Nacional y las leyes. Los funcionarios públicos están obligados a prestar a los trabajadores una debida y oportuna protección para la garantía y eficacia de sus derechos, de acuerdo con sus atribuciones.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#9"
+  },
+  {
+   "number": "10",
+   "title": "Igualdad de los trabajadores y las trabajadoras",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "Todos los trabajadores y trabajadoras son iguales ante la ley, tienen la misma protección y garantías, en consecuencia, queda abolido cualquier tipo de distinción por razón del carácter intelectual o material de la labor, su forma o retribución, el género o sexo salvo las excepciones establecidas por la ley.",
+   "notes": [
+    "Artículo modificado por el artículo 2 de la Ley 1496 de 2011. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#10"
+  },
+  {
+   "number": "11",
+   "title": "Derecho al trabajo",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "Toda persona tiene derecho al trabajo y goza de libertad para escoger profesión u oficio, dentro de las normas prescritas por la Constitución y la Ley.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#11"
+  },
+  {
+   "number": "12",
+   "title": "Derechos de asociacion y huelga",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "El Estado colombiano garantiza los derechos de asociación y huelga, en los términos prescritos por la Constitución Nacional y las leyes.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#12"
+  },
+  {
+   "number": "13",
+   "title": "Minimo de derechos y garantias",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "Las disposiciones de este Código contienen el mínimo de derechos y garantías consagradas en favor de los trabajadores. No produce efecto alguno cualquiera estipulación que afecte o desconozca este mínimo.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#13"
+  },
+  {
+   "number": "14",
+   "title": "Caracter de orden publico",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "IRRENUNCIABILIDAD. Las disposiciones legales que regulan el trabajo humano son de orden público y, por consiguiente, los derechos y prerrogativas que ellas conceden son irrenunciables, salvo los casos expresamente exceptuados por la ley.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#14"
+  },
+  {
+   "number": "15",
+   "title": "Validez de la transaccion",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "Es válida la transacción en los asuntos del trabajo, salvo cuando se trate de derechos ciertos e indiscutibles.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#15"
+  },
+  {
+   "number": "16",
+   "title": "Efecto",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "1. Las normas sobre trabajo, por ser de orden público, producen efecto general inmediato, por lo cual se aplican también a los contratos de trabajo que estén vigentes o en curso en el momento en que dichas normas empiecen a regir, pero no tienen efecto retroactivo, esto es, no afectan situaciones definidas o consumadas conforme a leyes anteriores.\n2. Cuando una ley nueva establezca una prestación ya reconocida espontáneamente o por convención o fallo arbitral por el {empleador}, se pagará la más favorable al trabajador.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#16"
+  },
+  {
+   "number": "17",
+   "title": "Organos de control",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "La vigilancia del cumplimiento de las disposiciones sociales está encomendada a las autoridades administrativas del Trabajo.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#17"
+  },
+  {
+   "number": "18",
+   "title": "Norma general de interpretacion",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "Para la interpretación de este Código debe tomarse en cuenta su finalidad, expresada en el artículo 1 o.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#18"
+  },
+  {
+   "number": "19",
+   "title": "Normas de aplicacion supletoria",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "Cuando no haya norma exactamente aplicable al caso controvertido, se aplican las que regulen casos o materias semejantes, los principios que se deriven de este Código, la jurisprudencia, la costumbre o el uso, la doctrina, los Convenios y Recomendaciones adoptados por la Organización y las Conferencias Internacionales del Trabajo, en cuanto no se opongan a las leyes sociales del país, los principios del derecho común que no sean contrarios a los del Derecho del Trabajo, todo dentro de un espíritu de equidad.",
+   "notes": [
+    "Aparte subrayado CONDICIONALMENTE exequible"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#19"
+  },
+  {
+   "number": "20",
+   "title": "Conflictos de leyes",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "En caso de conflicto entre las leyes del trabajo y cualesquiera otras, prefieren aquéllas.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#20"
+  },
+  {
+   "number": "21",
+   "title": "Normas mas favorables",
+   "path": [
+    "Titulo Preliminar. Principios Generales"
+   ],
+   "text": "En caso de conflicto o duda sobre la aplicación de normas vigentes de trabajo, prevalece la más favorable al trabajador. La norma que se adopte debe aplicarse en su integridad.\nPRIMERA PARTE.\nDERECHO INDIVIDUAL DEL TRABAJO.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#21"
+  },
+  {
+   "number": "22",
+   "title": "Definicion",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo I. Definicion Y Normas Generales ."
+   ],
+   "text": "1. Contrato de trabajo es aquel por el cual una persona natural se obliga a prestar un servicio personal a otra persona, natural o jurídica, bajo la continuada dependencia o subordinación de la segunda y mediante remuneración.\n2. Quien presta el servicio se denomina trabajador, quien lo recibe y remunera, {empleador}, y la remuneración, cualquiera que sea su forma, salario.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#22"
+  },
+  {
+   "number": "23",
+   "title": "Elementos esenciales",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo I. Definicion Y Normas Generales ."
+   ],
+   "text": "1. Para que haya contrato de trabajo se requiere que concurran estos tres elementos esenciales:\na. La actividad personal del trabajador, es decir, realizada por sí mismo;\nb. La continuada subordinación o dependencia del trabajador o trabajadora respecto del empleador, que faculta a este para exigirle el cumplimiento de órdenes, en cualquier momento, en cuanto al modo, tiempo o cantidad de trabajo, e imponer reglamentos, la cual debe mantenerse por todo el tiempo de duración del contrato. Todo ello sin que afecte el honor, la dignidad y los derechos mínimos del trabajador o trabajadora, en concordancia con los tratados o convenios internacionales sobre derechos humanos relativos a la materia ratificados por Colombia que sean de carácter vinculante.\nAquellas facultades no pueden constituirse en un factor de discriminación basado en el sexo, la identidad de género, la orientación sexual, la raza, el color, etnia, el origen nacional, la discapacidad, la condición familiar, edad, condiciones económicas, condiciones sobrevinientes de salud, preferencias políticas o religiosas, como tampoco por el ejercicio de la sindicalización. El Ministerio del Trabajo adelantará las actuaciones administrativas correspondientes y sancionará de acuerdo con las normas vigentes.\nc. Un salario como retribución del servicio.\n2. Una vez reunidos los tres elementos de que trata este artículo, se entiende que existe contrato de trabajo y no deja de serlo por razón del nombre que se le dé ni de otras condiciones o modalidades que se le agreguen.",
+   "notes": [
+    "Artículo subrogado por el artículo 1o. de la Ley 50 de 1990. El nuevo texto es el siguiente:",
+    "Literal modificado por el artículo 16 de la Ley 2466 de 2025. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#23"
+  },
+  {
+   "number": "24",
+   "title": "Presuncion",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo I. Definicion Y Normas Generales ."
+   ],
+   "text": ". Se presume que toda relación de trabajo personal está regida por un contrato de trabajo.",
+   "notes": [
+    "Artículo modificado por el artículo 2o. de la Ley 50 de 1990. El nuevo texto es el siguiente",
+    "Inciso INEXEQUIBLE"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#24"
+  },
+  {
+   "number": "25",
+   "title": "Concurrencia de contratos",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo I. Definicion Y Normas Generales ."
+   ],
+   "text": "Aunque el contrato de trabajo se presente involucrado o en concurrencia con otro, u otros, no pierde su naturaleza, y le son aplicables, por tanto, las normas de este Código.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#25"
+  },
+  {
+   "number": "26",
+   "title": "Coexistencia de contratos",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo I. Definicion Y Normas Generales ."
+   ],
+   "text": "Un mismo trabajador puede celebrar contratos de trabajo con dos o más {empleadores}, salvo que se haya pactado la exclusividad de servicios en favor de uno solo.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#26"
+  },
+  {
+   "number": "27",
+   "title": "Remuneracion del trabajo",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo I. Definicion Y Normas Generales ."
+   ],
+   "text": "Todo trabajo dependiente debe ser remunerado.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#27"
+  },
+  {
+   "number": "28",
+   "title": "Utilidades y perdidas",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo I. Definicion Y Normas Generales ."
+   ],
+   "text": "El trabajador puede participar de las utilidades o beneficios de su {empleador}, pero nunca asumir sus riesgos o pérdidas.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#28"
+  },
+  {
+   "number": "29",
+   "title": "Capacidad",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Ii. Capacidad Para Contratar."
+   ],
+   "text": "Tienen capacidad para celebrar el contrato individual de trabajo, todas las personas que hayan cumplido dieciocho (18) años de edad.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#29"
+  },
+  {
+   "number": "30",
+   "title": "Incapacidad",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Ii. Capacidad Para Contratar."
+   ],
+   "text": "Artículo derogado.",
+   "notes": [
+    "Artículo derogado a partir de la vigencia del artículo 238 del Decreto - Ley 2737 de 1989 (Código del Menor), según lo establece la Corte Constitucional en la Sentencia C-170-04 . Ver Notas del Editor"
+   ],
+   "status": "derogado",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#30"
+  },
+  {
+   "number": "31",
+   "title": "Trabajo sin autorizacion",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Ii. Capacidad Para Contratar."
+   ],
+   "text": "Si se estableciere una relación de trabajo con un menor sin sujeción a lo preceptuado en el artículo anterior, el presunto {empleador} estará sujeto al cumplimiento de todas las obligaciones inherentes al contrato, pero el respectivo funcionario de trabajo puede, de oficio o a petición de parte, ordenar la cesación de la relación y sancionar al {empleador} con multas.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#31"
+  },
+  {
+   "number": "32",
+   "title": "Representantes del {empleador}",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iii. Representantes Del {Empleador} Y Solidaridad."
+   ],
+   "text": "Son representantes del {empleador} y como tales lo obligan frente a sus trabajadores además de quienes tienen ese carácter según la ley, la convención o el reglamento de trabajo, las siguientes personas:\na) Las que ejerzan funciones de dirección o administración, tales como directores, gerentes, administradores, síndicos o liquidadores, mayordomos y capitanes de barco, y quienes ejercitan actos de representación con la aquiescencia expresa o tácita del {empleador};\nb) Los intermediarios.",
+   "notes": [
+    "Artículo modificado por el artículo 1o. del Decreto 2351 de 1965. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#32"
+  },
+  {
+   "number": "33",
+   "title": "Sucursales",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iii. Representantes Del {Empleador} Y Solidaridad."
+   ],
+   "text": "1o) Los {empleadores} que tengan sucursales o agencias dependientes de su establecimiento en otros municipios distintos del domicilio principal, deben constituir públicamente en cada uno de ellos un apoderado, con la facultad de representarlos en juicios o controversias relacionados con los contratos de trabajo que se hayan ejecutado o deban ejecutarse el respectivo municipio.\n2o) A falta de tal apoderado, se tendrán como hechas al {empleador} las notificaciones administrativas o judiciales que se hagan a quien dirija la correspondiente agencia o sucursal; y este será solidariamente responsable cuando omita darle al {empleador} aviso oportuno de tales notificaciones.",
+   "notes": [
+    "Artículo modificado por el artículo 2o. del Decreto 2351 de 1965. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#33"
+  },
+  {
+   "number": "34",
+   "title": "Contratistas y subcontratistas",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iii. Representantes Del {Empleador} Y Solidaridad."
+   ],
+   "text": "1. Son contratistas y subcontratistas, personas naturales o jurídicas quienes contraten en beneficio de terceros, cualquiera que sea el acto que le dé origen, la ejecución de obras, trabajos o la prestación de servicios, por un precio determinado, asumiendo todos los riesgos, para realizarlos con sus propios medios y con libertad y autonomía técnica y directiva.\n2. Las personas naturales o jurídicas que contraten o subcontraten la realización de obras o servicios, serán solidariamente responsables con el contratista por el valor de los salarios y de las prestaciones e indemnizaciones a que tengan derecho los trabajadores, a menos que se trate de labores extrañas a las actividades normales de su empresa o negocio . Solidaridad que no obsta para que el beneficiario estipule con el contratista las garantías del caso o para que repita contra él lo pagado a esos trabajadores.",
+   "notes": [
+    "Artículo modificado por el artículo 44 de la Ley 2466 de 2025. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#34"
+  },
+  {
+   "number": "35",
+   "title": "Simple intermediario",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iii. Representantes Del {Empleador} Y Solidaridad."
+   ],
+   "text": "1. Son simples intermediarios, las personas que contraten servicios de otras para ejecutar trabajos en beneficio y por cuenta exclusiva de un {empleador}.\n2. Se consideran como simples intermediarios, aun cuando aparezcan como empresarios independientes, las personas que agrupan o coordinan los servicios de determinados trabajadores para la ejecución de trabajos en los cuales utilicen locales, equipos, maquinarias, herramientas u otros elementos de un {empleador} para el beneficio de éste y en actividades ordinarias inherentes o conexas del mismo.\n3. El que celebrare contrato de trabajo obrando como simple intermediario debe declarar esa calidad y manifestar el nombre del {empleador}. Si no lo hiciere así, responde solidariamente con el empleador de las obligaciones respectivas.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#35"
+  },
+  {
+   "number": "36",
+   "title": "Responsabilidad solidaria",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iii. Representantes Del {Empleador} Y Solidaridad."
+   ],
+   "text": "Son solidariamente responsables de todas de las obligaciones que emanen del contrato de trabajo las sociedades de personas y sus miembros y éstos entre sí en relación con el objeto social y sólo hasta el límite de responsabilidad de cada socio , y los condueños o comuneros de una misma empresa entre sí, mientras permanezcan en indivisión.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#36"
+  },
+  {
+   "number": "37",
+   "title": "Forma",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iv. Modalidades Del Contrato."
+   ],
+   "text": "El contrato de trabajo puede ser verbal o escrito; para su validez no requiere forma especial alguna, salvo disposición expresa en contrario.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#37"
+  },
+  {
+   "number": "38",
+   "title": "Contrato verbal",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iv. Modalidades Del Contrato."
+   ],
+   "text": "Cuando el contrato sea verbal, el {empleador} y el trabajador deben ponerse de acuerdo, al menos acerca de los siguientes puntos:\n1. La índole del trabajo y el sitio en donde ha de realizarse;\n2. La cuantía y forma de la remuneración, ya sea por unidad de tiempo, por obra ejecutada, por tarea, a destajo u otra cualquiera, y los períodos que regulen su pago;\n3. La duración del contrato.",
+   "notes": [
+    "Artículo modificado por el artículo 1o. del Decreto 617 de 1954. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#38"
+  },
+  {
+   "number": "39",
+   "title": "Contrato escrito",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iv. Modalidades Del Contrato."
+   ],
+   "text": "El contrato de trabajo escrito se extiende en tantos ejemplares cuantos sean los interesados, destinándose uno para cada uno de ellos; está exento de impuestos de papel sellado y de timbre nacional y debe contener necesariamente, fuera de las cláusulas que las partes acuerden libremente, las siguientes: la identificación y domicilio de las partes; el lugar y la fecha de su celebración; el lugar en donde se haya contratado el trabajador y en donde haya de prestar el servicio; la naturaleza del trabajo; la cuantía de la remuneración, su forma y periodos de pago; la estimación de su valor, en caso de que haya suministros de habitación y alimentación como parte del salario; y la duración del contrato, su desahucio y terminación.\nA RTÍCULO 40. CARNÉ. Las empresas podrán, a su juicio y como control de identificación del personal que le preste servicios en sus distintas modalidades, expedirles a sus trabajadores, contratistas y su personal y a los trabajadores en misión un carné en donde conste, según corresponda, el nombre del trabajador directo, con el número de cédula y el cargo. En tratándose de contratistas el de las personas autorizadas por este o del trabajador en misión, precisando en esos casos el nombre o razón social de la empresa contratista o de servicios temporal e igualmente la clase de actividad que desarrolle. El carné deberá estar firmado por persona autorizada para expedirlo.\nPARÁGRAFO. La expedición del carné no requerirá aprobación por ninguna autoridad judicial o administrativa.",
+   "notes": [
+    "Artículo modificado por el artículo 51 de la Ley 962 de 2005. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#39"
+  },
+  {
+   "number": "41",
+   "title": "Registro de ingreso de trabajadores",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iv. Modalidades Del Contrato."
+   ],
+   "text": "1. Los {empleadores} que mantengan a su servicio cinco (5) o más trabajadores, y que no hubieren celebrado contrato escrito o no hubieren expedido el carnet, deben llevar un registro de ingreso de trabajadores, firmado por las dos partes, donde se consignarán al menos los siguientes puntos:\na). La especificación del trabajo y el sitio en donde ha de realizarse;\nb). La cuantía y forma de la remuneración;\nc). La duración del contrato.\n2. Si durante la vigencia del contrato se modificaren alguna o algunas de las especificaciones antes dichas, estas modificaciones deben hacerse constar en registro separado con referencia a las anteriores. De estos registros debe expedirse copia a los trabajadores cuando lo soliciten. El registro de ingreso puede extenderse y firmarse en forma colectiva cuando se contratan a la vez varios trabajadores.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#41"
+  },
+  {
+   "number": "42",
+   "title": "Certificacion del contrato",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iv. Modalidades Del Contrato."
+   ],
+   "text": "Cuando se ocupen menos de cinco (5) trabajadores y no se haya celebrado contrato escrito, los {empleadores}, a solicitud de lo trabajadores, bien directamente o por conducto de las autoridades administrativas del Trabajo, deben expedir una certificación del contrato en donde hagan constar, por lo menos: nombre de los contratantes, fecha inicial de la prestación del servicio, naturaleza del contrato y su duración. Si el {empleador} lo exige, al pie de la certificación se hará constar la declaración de conformidad del trabajador o de sus observaciones.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#42"
+  },
+  {
+   "number": "43",
+   "title": "Clausulas ineficaces",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iv. Modalidades Del Contrato."
+   ],
+   "text": "En los contratos de trabajo no producen ningún efecto las estipulaciones o condiciones que desmejoren la situación del trabajador en relación con lo que establezcan la legislación del trabajo, los respectivos fallos arbitrales, pactos, convenciones colectivas y reglamentos de trabajo y las que sean ilícitas o ilegales por cualquier aspecto; pero a pesar de la ineficacia de esas estipulaciones, todo trabajo ejecutado en virtud de ellas, que constituya por si mismo una actividad lícita, da derecho al trabajador para reclamar el pago de sus salarios y prestaciones legales por el tiempo que haya durado el servicio hasta que esa ineficacia se haya reconocido o declarado judicialmente.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#43"
+  },
+  {
+   "number": "44",
+   "title": "Clausula de no concurrencia",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iv. Modalidades Del Contrato."
+   ],
+   "text": ". La estipulación por medio de la cual un trabajador se obliga a no trabajar en determinada actividad o a no prestar sus servicios a los competidores de su {empleador}, una vez concluido su contrato de trabajo no produce efecto alguno. Sin embargo, es válida esta estipulacíon hasta por un año cuando se trate de trabajadores técnicos, industriales o agrícolas, en cuyo caso debe pactarse por el periodo de abstención, una indemnización, que en ningún caso puede ser inferior a la mitad del salario .",
+   "notes": [
+    "Aparte tachado INEXEQUIBLE"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#44"
+  },
+  {
+   "number": "45",
+   "title": "Duracion",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iv. Modalidades Del Contrato."
+   ],
+   "text": "El contrato de trabajo puede celebrarse por tiempo determinado , por el tiempo que dure la realización de una obra o labor determinada, por tiempo indefinido o para ejecutar un trabajo ocasional, accidental o transitorio.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#45"
+  },
+  {
+   "number": "46",
+   "title": "Contratos a término fijo y de obra o labor determinada",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iv. Modalidades Del Contrato."
+   ],
+   "text": "1. CONTRATOS DE TRABAJO A TÉRMINO FIJO\nPodrán celebrarse contratos de trabajo a término fijo por un término no mayor a cuatro (4) años. El contrato de trabajo a término fijo deberá celebrarse por escrito. Cuando el contrato de trabajo a término fijo no cumpla las condiciones y requisitos previamente mencionados, se entenderá celebrado a término indefinido desde el inicio de la relación laboral.\nEl contrato a término fijo no podrá renovarse indefinidamente, sin embargo, podrán considerarse los siguientes tipos de prórrogas:\nPrórroga pactada. Cuando el contrato de trabajo se celebre por un término inferior a un (1) año, las partes, mediante acuerdo escrito, podrán prorrogar el número de veces que estimen conveniente; sin embargo, después de la cuarta prórroga, el contrato no podrá renovarse por un período inferior a un (1) año. En ningún caso podrá superarse el término máximo de cuatro (4) años previsto en este artículo, para los casos de contratos vigentes este límite máximo se contabilizará a partir de la entrada en vigencia de esta ley.\nPrórroga automática. Si con treinta (30) días de antelación al vencimiento del plazo pactado o su prórroga, ninguna de las partes manifestare su intención de terminar el contrato, este se entenderá renovado por un término igual al inicialmente pactado o al de su prórroga, según sea el caso, sin que pueda superarse el límite máximo de cuatro (4) años previsto en este artículo. Esta misma regla aplicará a los contratos celebrados por un término inferior a un (1) año, pero en este caso la cuarta prórroga automática será por un período de un (1) año.\n2. CONTRATO DE TRABAJO POR DURACIÓN DE OBRA O LABOR DETERMINADA.\nPodrán celebrarse contratos de trabajo por el tiempo que dure la realización de una obra o labor determinada.\nEl contrato de trabajo por la duración de obra o labor determinada deberá celebrarse por escrito y en él deberá indicarse, de forma precisa y detallada, la obra o labor contratada que se requiere atender.\nCuando no se cumplan las condiciones señaladas en el presente artículo, o cuando una vez finalice la obra o labor contratada, el trabajador continúe prestando sus servicios, el contrato se entenderá celebrado a término indefinido desde el inicio de la relación laboral, a menos que se trate de una nueva y diferente obra o labor, caso en el que se podrá continuar el contrato adicionando por escrito el acuerdo en el que se especifique la nueva obra o labor o se liquidará el contrato anterior y se iniciará un nuevo contrato por la nueva necesidad, especificando en cualesquiera de los dos casos de forma clara y precisa la nueva obra o labor contratada.\nPARÁGRAFO 1o. En los contratos a término fijo y de obra o labor determinada, el trabajador y la trabajadora tendrán derecho al pago de vacaciones y prestaciones sociales en proporción al tiempo laborado cualquiera que este sea.",
+   "notes": [
+    "Artículo modificado por el artículo 6 de la Ley 2466 de 2025. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#46"
+  },
+  {
+   "number": "47",
+   "title": "El contrato laboral a término indefinido",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iv. Modalidades Del Contrato."
+   ],
+   "text": "Los trabajadores y las trabajadoras serán vinculados mediante contrato de trabajo a término indefinido. Sin perjuicio de lo anterior, podrán celebrarse contratos de trabajo, ya sea a término fijo, por el tiempo que dure la realización de una obra o labor determinada o para ejecutar un trabajo ocasional, accidental o transitorio. El contrato a término indefinido tendrá vigencia mientras subsistan las causas que le dieron origen y la materia del trabajo.\nEl trabajador o trabajadora podrá darlo por terminado mediante preaviso de treinta (30) días calendario para que el empleador provea su reemplazo. En ningún caso se podrá pactar sanción para el empleado que omita el preaviso aquí descrito.\nPARÁGRAFO. El preaviso indicado no aplica en los eventos de terminación unilateral por parte del trabajador cuando sea por una causa imputable al empleador, de las relacionadas como justas causas para dar por terminado el contrato por parte del trabajador en este código; caso en el cual el trabajador o trabajadora podrá dar por terminado el contrato haciendo expresas las razones o motivos de la determinación y acudir a los Mecanismos Alternativos de Resolución de Conflictos o vía judicial para obtener el pago de la indemnización a la que tendría derecho, en caso de comprobarse el incumplimiento grave de las obligaciones a cargo del empleador.",
+   "notes": [
+    "Artículo modificado por el artículo 5 de la Ley 2466 de 2025. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#47"
+  },
+  {
+   "number": "48",
+   "title": "Clausula de reserva",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iv. Modalidades Del Contrato."
+   ],
+   "text": "Artículo derogado.",
+   "notes": [
+    "Artículo derogado por el Decreto 2351 de 1965"
+   ],
+   "status": "derogado",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#48"
+  },
+  {
+   "number": "49",
+   "title": "Prorroga",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iv. Modalidades Del Contrato."
+   ],
+   "text": "Artículo derogado.",
+   "notes": [
+    "Artículo derogado por el Decreto 2351 de 1965"
+   ],
+   "status": "derogado",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#49"
+  },
+  {
+   "number": "50",
+   "title": "Revision",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iv. Modalidades Del Contrato."
+   ],
+   "text": "Todo contrato de trabajo es revisable cuando quiera que sobrevengan imprevisibles y graves alteraciones de la normalidad económica. Cuando no haya acuerdo entre las partes acerca de la existencia de tales alteraciones, corresponde a la justicia del Trabajo decidir sobre ella y, mientras tanto, el contrato sigue en todo su vigor.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#50"
+  },
+  {
+   "number": "51",
+   "title": "Suspension",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iv. Modalidades Del Contrato."
+   ],
+   "text": "El contrato de trabajo se suspende:\n1. Por fuerza mayor o caso fortuito que temporalmente impida su ejecución.\n2. Por la muerte o la inhabilitación del empleador, cuando éste sea una persona natural y cuando ello traiga como consecuencia necesaria y directa la suspensión temporal del trabajo.\n3. Por suspensión de actividades o clausura temporal de la empresa, establecimiento o negocio, en todo o en parte, hasta por ciento veinte (120) días por razones técnicas o económicas u otras independientes de la voluntad del empleador, mediante autorización previa del Ministerio de Trabajo y Seguridad Social. De la solicitud que se eleve al respecto el empleador deberá informar en forma simultánea, por escrito, a sus trabajadores.\n4. Por licencia o permiso temporal concedido por el empleador al trabajador o por suspensión disciplinaria.\n5. Por ser llamado el trabajador a prestar el servicio militar. En este caso el empleador está obligado a conservar el puesto del trabajador hasta por {treinta (30) días} después de terminado el servicio. Dentro de este término el trabajador puede reincorporarse a sus tareas, cuando lo considere conveniente, y el empleador está obligado a admitirlo tan pronto como éste gestione su reincorporación.\n6. Por detención preventiva del trabajador o por arresto correccional que no exceda de ocho (8) días por cuya causa no justifique la extinción del contrato.\n7. Por huelga declarada en la forma prevista en la Ley.",
+   "notes": [
+    "Artículo subrogado por el artículo 4o. de la Ley 50 de 1990. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#51"
+  },
+  {
+   "number": "52",
+   "title": "Reanudacion del trabajo",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iv. Modalidades Del Contrato."
+   ],
+   "text": "Desaparecidas las causas de la suspensión temporal del trabajo, el {empleador} debe avisar a los trabajadores, en los casos de que tratan los tres (3) primeros ordinales del artículo anterior, la fecha de la reanudación del trabajo, mediante notificación personal o avisos publicados no menos de dos veces en un periódico de la localidad, y debe admitir a sus ocupaciones anteriores a todos los trabajadores que se presenten dentro de los tres (3) días siguientes a la notificación o aviso.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#52"
+  },
+  {
+   "number": "53",
+   "title": "Efectos de la suspension",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iv. Modalidades Del Contrato."
+   ],
+   "text": "Durante el período de las suspensiones contempladas en el artículo 51 se interrumpe para el trabajador la obligación de prestar el servicio prometido, y para el {empleador} la de pagar los salarios de esos lapsos, pero durante la suspensión corren a cargo del {empleador}, además de las obligaciones ya surgidas con anterioridad, las que le correspondan por muerte o por enfermedad de los trabajadores. Estos períodos de suspensión pueden descontarse por el {empleador} al liquidar vacaciones, cesantías y jubilaciones.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#53"
+  },
+  {
+   "number": "54",
+   "title": "Prueba del contrato",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Iv. Modalidades Del Contrato."
+   ],
+   "text": "La existencia y condiciones del contrato pueden acreditarse por los medios probatorios ordinarios.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#54"
+  },
+  {
+   "number": "55",
+   "title": "Ejecucion de buena fe",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo V. Ejecucion Y Efecto Del Contrato."
+   ],
+   "text": "El contrato de trabajo, como todos los contratos, deben ejecutarse de buena fe y, por consiguiente, obliga no sólo a lo que en él se expresa sino a todas las cosas que emanan precisamente de la naturaleza de la relación jurídica o que por la ley pertenecen a ella.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#55"
+  },
+  {
+   "number": "56",
+   "title": "Obligaciones de las partes en general",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo V. Ejecucion Y Efecto Del Contrato."
+   ],
+   "text": "De modo general, incumben al {empleador} obligaciones de protección y de seguridad para con los trabajadores, y a éstos obligaciones de obediencia y fidelidad para con el {empleador}.",
+   "notes": [],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#56"
+  },
+  {
+   "number": "57",
+   "title": "Obligaciones especiales del {empleador}",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo V. Ejecucion Y Efecto Del Contrato."
+   ],
+   "text": "Son obligaciones especiales del {empleador}:\n1. Poner a disposición de los trabajadores, salvo estipulación en contrario, los instrumentos adecuados y las materias primas necesarias para la realización de las labores.\n2. Procurar a los trabajadores locales apropiados y elementos adecuados de protección contra los accidentes y enfermedades profesionales en forma que se garanticen razonablemente la seguridad y la salud.\n3. Prestar inmediatamente los primeros auxilios en caso de accidente o de enfermedad. A este efecto en todo establecimiento, taller o fábrica que ocupe habitualmente más de diez (10) trabajadores, deberá mantenerse lo necesario, según reglamentación de las autoridades sanitarias.\n4. Pagar la remuneración pactada en las condiciones, períodos y lugares convenidos.\n5. Guardar absoluto respeto a la dignidad personal del trabajador, a sus creencias y sentimientos.\n6. Conceder al trabajador y trabajadora las licencias remuneradas necesarias para los siguientes casos:\na) Para el ejercicio del sufragio, sin perjuicio de lo estipulado en el artículo 3o de la Ley 403 de 1997 *1 .\nb) Para el desempeño de cargos oficiales transitorios de forzoso aceptación *2 ;\nc) En caso de grave calamidad doméstica debidamente comprobada, entendiéndose como todo suceso personal, familiar, [hasta el tercer grado de consanguinidad, segundo de afinidad o primero civil] , caso fortuito o fuerza mayor cuya gravedad afecte el normal desarrollo de las actividades del trabajador *3 ;\nd) Para desempeñar comisiones sindicales inherentes a la organización, o para asistir al entierro de sus compañeros, siempre que avise con la debida oportunidad al empleador o a su representante y que, el número de los que se ausenten no sea tal que perjudique el funcionamiento de la empresa *4 ;\ne) Para asistir a citas médicas de urgencia o citas médicas programadas con especialistas cuando se informe al empleador junto certificado previo, incluyendo aquellos casos que se enmarquen con lo dispuesto desde el Ministerio de Salud y Protección Social para el diagnóstico y el tratamiento de la Endometriosis incluido en la Ley 2338 de 2023.\nf) Para asistir a las obligaciones escolares como acudiente, en los que resulte obligatoria la asistencia del trabajador por requerimiento del centro educativo.\ng) Para atender citaciones judiciales, administrativas y legales.\nh) Los empleados de empresas privadas y trabajadores regidos por el Código Sustantivo del Trabajo, podrán acordar con el empleador, un (1) día de descanso remunerado por cada seis (6) meses de trabajo, en el cual certifiquen el uso de bicicletas como medio de transporte para la llegada y salida del sitio de trabajo.\n7. Dar al trabajador que lo solicite, a la expiración de contrato, una certificación en que consten el tiempo de servicio, la índole de la labor y el salario devengado; e igualmente, si el trabajador lo solicita, hacerle practicar examen sanitario y darle certificación sobre el particular, si al ingreso o durante la permanencia en el trabajo hubiere sido sometido a examen médico. Se considera que el trabajador, por su culpa, elude, dificulta o dilata el examen, cuando transcurrido cinco (5) días a partir de su retiro no se presenta donde el médico respectivo para la práctica del examen, a pesar de haber recibido la orden correspondiente.\n8. Pagar al trabajador los gastos razonables de venida y de regreso, si para prestar sus servicios lo hizo cambiar de residencia, salvo si la terminación del contrato se origina por culpa o voluntad del trabajador. Si el trabajador prefiere radicarse en otro lugar, el {empleador} le debe costear su traslado hasta la concurrencia de los gastos que demandaría su regreso al lugar donde residía anteriormente. En los gastos de traslado del trabajador, se entienden comprendidos los de los familiares que con el convivieren; y\n9. Cumplir el reglamento y mantener el orden, la moralidad y el respeto a las leyes.\n10. Conceder al trabajador en caso de fallecimiento de su cónyuge, compañero o compañera permanente o de un familiar hasta el grado segundo de consanguinidad, primero de afinidad y primero civil , una licencia remunerada por luto de cinco (5) días hábiles, cualquiera sea su modalidad de contratación o de vinculación laboral. La grave calamidad doméstica no incluye la Licencia por Luto que trata este numeral.\nTambién gozarán de la licencia remunerada por luto el hijo, padre o madre de crianza.\nEste hecho deberá demostrarse mediante documento expedido por la autoridad competente, dentro de los treinta (30) días siguientes a su ocurrencia.\nPARÁGRAFO. Las EPS tendrán la obligación de prestar la asesoría psicológica a la familia.\n11. Conceder en forma oportuna a la trabajadora en estado de embarazo, la licencia remunerada consagrada en el numeral 1 del artículo 236 , de forma tal que empiece a disfrutarla de manera obligatoria una (1) semana antes o dos (2) semanas antes de la fecha probable del parto, según decisión de la futura madre conforme al certificado médico a que se refiere el numeral 3 del citado artículo 236 .\n12. Conceder la licencia de 10 días hábiles para el cuidado de la niñez, al padre, madre o quien detente la custodia y cuidado personal de los menores de edad que padezcan una enfermedad terminal o cuadro clínico severo derivado de un accidente grave y requieran un cuidado permanente; o requiera cuidados paliativos para el control del dolor y otros síntomas.\n13. Implementar ajustes razonables para garantizar el goce y ejercicio de los derechos de las personas con discapacidad, en igualdad de condiciones con las demás, para la remoción de barreras actitudinales, comunicativas y físicas de conformidad con lo previsto en el numeral 5 del artículo 2o de la Ley 1618 de 2013 y las demás normas que la modifiquen o complementen. El empleador realizará los ajustes razonables que se requieran por cada trabajador en el lugar de trabajo, con el fin de que las personas con discapacidad puedan acceder, desarrollar y mantener su trabajo.\n14. Implementar acciones guiadas por la Unidad del Servicio Público de Empleo, en un término de doce (12) meses, para eliminar cualquier tipo de barrera de acceso o permanencia, y propiciar la colocación sin ningún tipo de discriminación, especialmente de mujeres, jóvenes, migrantes, víctimas del conflicto, y procedentes de municipios con Programas de Desarrollo con Enfoque Territorial (PDET) y Zonas Más Afectadas por el Conflicto Armado (ZOMAC), o los que los modifiquen o complementen, personas en condición de vulnerabilidad.\n15. Atender con debida diligencia y en la medida de sus posibilidades las órdenes expedidas por autoridades competentes a favor de personas víctimas de violencias basadas en el sexo y en contra del presunto perpetrador.\n16. Otorgar en la medida de sus posibilidades el derecho preferente de reubicación en la empresa a las mujeres trabajadoras que sean víctimas de violencia de pareja, de violencia intrafamiliar y tentativa de feminicidio comprobada, sin desmejorar sus condiciones, y garantizar la protección de su vida e integridad, así como a las demás personas que sean víctimas de violencia de pareja y violencia intrafamiliar.\n17. Las empresas que cuenten con hasta 500 trabajadores deberán contratar o mantener contratados, según corresponda, al menos dos (2) trabajadores con discapacidad por cada 100 trabajadores. A partir de 501 trabajadores en adelante, deberán contratar o mantener contratados, según corresponda, al menos un (1) trabajador con discapacidad adicional por cada tramo de 100 trabajadores. Esta obligación aplicará sobre el total de trabajadores de carácter permanente. Lo anterior no impide que las empresas, de forma voluntaria, puedan contratar un número mayor de trabajadores con discapacidad al mínimo exigido. Las personas con discapacidad deberán contar con la certificación expedida conforme a las disposiciones del Ministerio de Salud y Protección Social.\nEl empleador deberá reportar los contratos de trabajo celebrados con personas con discapacidad, dentro de los quince días siguientes a su celebración a través del sitio electrónico del Ministerio del Trabajo, quien llevará un registro actualizado de lo anterior, debiendo mantener reserva de dicha información. La fiscalización del cumplimiento de lo dispuesto en este artículo corresponderá al Ministerio del Trabajo.\nEl incumplimiento de esta obligación dará origen a las sanciones que corresponda en cabeza de las autoridades de inspección, vigilancia y control laboral, de conformidad con lo previsto en la Ley 1610 de 2013 y las normas que la modifiquen o complementen.\nPARÁGRAFO 1 .\nPARÁGRAFO 2o. En aquellos cargos y sectores de la economía dónde no sea posible contratar personas en estado de discapacidad o invalidez, deberá informarse dicha situación al Ministerio del Trabajo.\nPARÁGRAFO 3o. La aplicación de los valores y/o porcentajes indicados en el numeral 17 de este artículo será optativa en el primer año de entrada en vigencia de la presente ley, tiempo durante el cual las empresas iniciarán un plan de revisión técnica para la implementación de los ajustes razonables que se requieran. A partir del segundo año los valores y/o indicadores serán de obligatorio cumplimiento.\nPARÁGRAFO 4o. Cuando el empleador acredite de manera fehaciente el pago directo al trabajador del valor correspondiente a las cesantías, dicho pago se considerará liberatorio de la obligación, y no procederá sanción por no consignación, salvo que se demuestre que el pago no se realizó en condiciones de libertad y que no fue utilizado en fines autorizados por la ley. No obstante, la afiliación a Fondo de Cesantías es obligatoria.",
+   "notes": [
+    "Numeral modificado por el artículo 15 de la Ley 2466 de 2025. El nuevo texto es el siguiente:",
+    "Aparte subrayado CONDICIONALMENTE exequible",
+    "Numeral adicionado por el artículo 1 de la Ley 1280 de 2009. El nuevo texto es el siguiente:",
+    "Inciso adicionado por el artículo 11 de la Ley 2388 de 2024. El nuevo texto es el siguiente:",
+    "Numeral adicionado por el artículo 3o . de la Ley 1468 de 2011. El nuevo texto es el siguiente:",
+    "Numeral adicionado por el artículo 4 de la Ley 2174 de 2021. El nuevo texto es el siguiente:",
+    "Numeral adicionado por el artículo 15 de la Ley 2466 de 2025. El nuevo texto es el siguiente:",
+    "contenido en el numeral 10",
+    "Parágrafo adicionado por el artículo 15 de la Ley 2466 de 2025. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#57"
+  },
+  {
+   "number": "58",
+   "title": "Obligaciones especiales del trabajador",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo V. Ejecucion Y Efecto Del Contrato."
+   ],
+   "text": "Son obligaciones especiales del trabajador:\n1a. Realizar personalmente la labor, en los términos estipulados; observar los preceptos del reglamento y acatar y cumplir las órdenes e instrucciones que de modo particular la impartan el empleador o sus representantes, según el orden jerárquico establecido.\n2a. No comunicar con terceros, salvo la autorización expresa, las informaciones que tenga sobre su trabajo, especialmente sobre las cosas que sean de naturaleza reservada o cuya divulgación pueda ocasionar perjuicios al empleador, lo que no obsta para denunciar delitos comunes o violaciones del contrato o de las normas legales del trabajo ante las autoridades competentes.\n3a. Conservar y restituir un buen estado, salvo el deterioro natural, los instrumentos y útiles que le hayan sido facilitados y las materias primas sobrantes.\n4a. Guardar rigurosamente la moral en las relaciones con sus superiores y compañeros.\n5a. Comunicar oportunamente al empleador las observaciones que estime conducentes a evitarle daños y perjuicios.\n6a. Prestar la colaboración posible en casos de siniestro o de riesgo inminente que afecten o amenacen las personas o cosas de la empresa o establecimiento.\n7a. Observar con suma diligencia y cuidado las instrucciones y órdenes preventivas de accidentes o de enfermedades profesionales.\n8a. La trabajadora en estado de embarazo debe empezar a disfrutar la licencia remunerada consagrada en el numeral 1 del artículo 236 , al menos una semana antes de la fecha probable del parto.",
+   "notes": [
+    "Numeral adicionado por el artículo 4o . de la Ley 1468 de 2011. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#58"
+  },
+  {
+   "number": "59",
+   "title": "Prohibiciones a los {empleadores}",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo V. Ejecucion Y Efecto Del Contrato."
+   ],
+   "text": "Se prohibe a los {empleadores}:\n1. Deducir, retener o compensar suma alguna del monto de los salarios y prestaciones en dinero que corresponda a los trabajadores, sin autorización previa escrita de éstos para cada caso, o sin mandamiento judicial, con excepción de los siguientes:\na). Respeto de salarios, pueden hacerse deducciones, retenciones o compensaciones en los casos autorizados por los artículos 113 , 150 , 151 , 152 y 400 .\nb). Las cooperativas pueden ordenar retenciones hasta de un cincuenta por ciento (50%) de salarios y prestaciones, para cubrir sus créditos, en la forma y en los casos en que la ley las autorice.\nc)\n2. Obligar en cualquier forma a los trabajadores a comprar mercancías o víveres en almacenes o proveedurías que establezca el {empleador}.\n3. Exigir o aceptar dinero del trabajador como gratificación para que se le admita en el trabajo o por otro motivo cualquiera que se refiera a las condiciones de éste.\n4. Limitar o presionar en cualquier forma a los trabajadores en el ejercicio de su derecho de asociación.\n5. Imponer a los trabajadores obligaciones de carácter religioso o político, o dificultarles o impedirles el ejercicio del derecho del sufragio.\n6. Hacer, autorizar, o tolerar propaganda política en los sitios de trabajo.\n7. Hacer o permitir todo género de rifas, colectas o suscripciones en los mismos sitios.\n8. Emplear en las certificaciones de que trata el ordinal 7o. del artículo 57 signos convencionales que tiendan a perjudicar a los interesados, o adoptar el sistema de \"lista negra\", cualquiera que sea la modalidad que utilicen, para que no se ocupe en otras empresas a los trabajadores que se separen o sean separados del servicio.\n9. Ejecutar o autorizar cualquier acto que vulnere o restrinja los derechos de los trabajadores o que ofenda su dignidad.\n10. Discriminar a las mujeres y las personas con identidades de género diversas con acciones directas u omisiones, que impidan la garantía de sus derechos en los ambientes laborales, con ocasión de sus nombres identitarios, orientación sexual o cualquier otro aspecto de su vida personal [que no esté relacionado o influya en su ejercicio laboral ] . Se prohíbe así mismo el racismo y la xenofobia, también cualquier forma de discriminación en razón de la ideología política, étnica, credo religioso, en el ámbito del trabajo. Se prohíbe también generar, inducir o promover prácticas discriminatorias hacia las personas trabajadoras que se identifiquen con otros géneros no binarios y diversas sexualidades, o cualquier otro aspecto de su vida personal [que no esté relacionado o influya en su ejercicio laboral] .\n11. Exigir a la persona en embarazo ejecutar tareas que requieran esfuerzos físicos que puedan producir el aborto o impedir el desarrollo normal del feto, conforme a las recomendaciones y/o restricciones médicas. La negativa de la trabajadora a llevar a cabo estas labores no puede ser razón para disminuir su salario, ni desmejorar sus condiciones de trabajo, por lo tanto, es obligación de los empleadores garantizar la permanencia y la reubicación en un puesto de trabajo acorde con su estado.\n12. Discriminar a personas trabajadoras víctimas de violencias basadas en género por causas asociadas a estas circunstancias.\n13. Despedir o presionar la renuncia de las personas trabajadoras por razones de carácter religioso, político, racial y/o étnico.\n14. Limitar o presionar en cualquier forma a las personas trabajadoras para dejar el ejercicio de su libertad religiosa o política, cuando esta no interfiera con las actividades propias del cargo.\n15. Despedir o presionar la renuncia de las personas trabajadoras por razones de carácter de enfermedad o afectaciones a la salud mental.",
+   "notes": [
+    "Literal INEXEQUIBLE",
+    "Apartes tachados INEXEQUIBLES",
+    "Numeral adicionado por el artículo 17 de la Ley 2466 de 2025. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#59"
+  },
+  {
+   "number": "59A",
+   "title": "Prohibición al empleador sobre maniobras de elusión",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo V. Ejecucion Y Efecto Del Contrato."
+   ],
+   "text": "En atención al principio de primacía de la realidad, se prohíbe al empleador el uso fraudulento de las prerrogativas diferenciadas otorgadas a determinados sectores productivos o a las microempresas y pequeñas empresas, con el propósito de desconocer o menoscabar los derechos laborales reconocidos al trabajador en la presente ley.\nSin perjuicio de las sanciones legales que correspondan ante la configuración de la conducta descrita en el presente artículo, el trabajador tendrá derecho a una indemnización equivalente al valor de un (1) día de salario por cada día de ejecución de la conducta, contado desde el inicio de la misma hasta la fecha de pago de la indemnización, sin que en ningún caso exceda el término de veinticuatro (24) meses.",
+   "notes": [
+    "Artículo adicionado por el artículo 48 de la Ley 2466 de 2025. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#59A"
+  },
+  {
+   "number": "60",
+   "title": "Prohibiciones a los trabajadores",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo V. Ejecucion Y Efecto Del Contrato."
+   ],
+   "text": "Se prohibe a los trabajadores:\n1. Sustraer de la fábrica, taller o establecimiento, los útiles de trabajo y las materias primas o productos elaborados. Sin permiso del {empleador}.\n2. Presentarse al trabajo en estado de embriaguez o bajo la influencia de narcóticos o drogas enervantes.\n3. Conservar armas de cualquier clase en el sitio del trabajo, a excepción de las que con autorización legal puedan llevar los celadores(D.2478/48).\n4. Faltar al trabajo sin justa causa de impedimento o sin permiso del {empleador}, excepto en los casos de huelga, en los cuales deben abandonar el lugar del trabajo.\n5. Disminuir intencionalmente el ritmo de ejecución del trabajo, suspender labores, promover suspensiones intempestivas del trabajo o excitar a su declaración o mantenimiento, sea que participe o nó en ellas.\n6. Hacer colectas, rifas y suscripciones o cualquier clase de propaganda en los lugares de trabajo.\n7. Coartar la libertad para trabajar o no trabajar, o para afiliarse o nó a un sindicato o permanecer en él o retirarse.\n8. Usar los útiles o herramientas suministradas por el {empleador} en objetos distintos del trabajo contratado.",
+   "notes": [
+    "Numeral CONDICIONALMENTE exequible"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#60"
+  },
+  {
+   "number": "61",
+   "title": "Terminacion del contrato",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Vi. Terminacion Del Contrato De Trabajo."
+   ],
+   "text": "1. El contrato de trabajo termina:\na). Por muerte del trabajador;\nb). Por mutuo consentimiento;\nc). Por expiración del plazo fijo pactado;\nd). Por terminación de la obra o labor contratada;\ne). Por liquidación o clausura definitiva de la empresa o establecimiento;\nf). Por suspensión de actividades por parte del empleador durante más de ciento veinte (120) días;\ng). Por sentencia ejecutoriada;\nh). Por decisión unilateral en los casos de los artículos 7o., del Decreto-ley 2351 de 1965, y 6o. de esta ley;\ni). Por no regresar el trabajador a su empleo, al desaparecer las causas de la suspensión del contrato.\n2. En los casos contemplados en los literales e) y f) de este artículo, el empleador deberá solicitar el correspondiente permiso al Ministerio de Trabajo y Seguridad Social e informar por escrito a sus trabajadores de este hecho. El Ministerio de Trabajo y Seguridad Social resolverá lo relacionado con el permiso en un plazo de dos (2) meses. El cumplimiento injustificado de este término hará incurrir al funcionario responsable en causal de mala conducta sancionable con arreglo al régimen disciplinario vigente.",
+   "notes": [
+    "Artículo subrogado por el artículo 5o. de la Ley 50 de 1990. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#61"
+  },
+  {
+   "number": "62",
+   "title": "Terminacion del contrato por justa causa",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Vi. Terminacion Del Contrato De Trabajo."
+   ],
+   "text": "Son justas causas para dar por terminado unilateralmente el contrato de trabajo:\nA). Por parte del {empleador}:\n1. El haber sufrido engaño por parte del trabajador, mediante la presentación de certificados falsos para su admisión o tendientes a obtener un provecho indebido.\n2. Todo acto de violencia, injuria, malos tratamientos o grave indisciplina en que incurra el trabajador en sus labores, contra el {empleador}, los miembros de su familia, el personal directivo o los compañeros de trabajo.\n3. Todo acto grave de violencia, injuria o malos tratamientos en que incurra el trabajador fuera del servicio, en contra del {empleador}, de los miembros de su familia o de sus representantes y socios, jefes de taller, vigilantes o celadores.\n4. Todo daño material causado intencionalmente a los edificios, obras, maquinarias y materias primas, instrumentos y demás objetos relacionados con el trabajo, y toda grave negligencia que ponga en peligro la seguridad de las personas o de las cosas.\n5. Todo acto inmoral o delictuoso que el trabajador cometa en el taller, establecimiento o lugar de trabajo o en el desempeño de sus labores.\n6. Cualquier violación grave de las obligaciones o prohibiciones especiales que incumben al trabajador de acuerdo con los artículos 58 y 60 del Código Sustantivo del Trabajo, o cualquier falta grave calificada como tal en pactos o convenciones colectivas, fallos arbitrales, contratos individuales o reglamentos.\n7. La detención preventiva del trabajador por más de treinta (30) días, a menos que posteriormente sea absuelto; o el arresto correccional que exceda de ocho (8) días, o aun por tiempo menor, cuando la causa de la sanción sea suficiente por sí misma para justificar la extinción del contrato .\n8. El que el trabajador revele los secretos técnicos o comerciales o dé a conocer asuntos de carácter reservado, con perjuicio de la empresa.\n9. El deficiente rendimiento en el trabajo en relación con la capacidad del trabajador y con el rendimiento promedio en labores análogas, cuando no se corrija en un plazo razonable a pesar del requerimiento del {empleador}.\n10. La sistemática inejecución, sin razones válidas, por parte del trabajador, de las obligaciones convencionales o legales.\n11. Todo vicio del trabajador que perturbe la disciplina del establecimiento.\n12. La renuencia sistemática del trabajador a aceptar las medidas preventivas, profilácticas o curativas, prescritas por el médico del {empleador} o por las autoridades para evitar enfermedades o accidentes.\n13. La ineptitud del trabajador para realizar la labor encomendada.\n14. El reconocimiento al trabajador de la pensión de la jubilación o invalidez estando al servicio de la empresa.\n15. La enfermedad contagiosa o crónica del trabajador, que no tenga carácter de profesional, así como cualquiera otra enfermedad o lesión que lo incapacite para el trabajo, cuya curación no haya sido posible durante ciento ochenta (180) días. El despido por esta causa no podrá efectuarse sino al vencimiento de dicho lapso y no exime al {empleador} de las prestaciones e indemnizaciones legales y convencionales derivadas de la enfermedad.\nEn los casos de los numerales 9 a 15 de este artículo, para la terminación del contrato, el {empleador} deberá dar aviso al trabajador con anticipación no menor de quince (15) días.\nB). Por parte del trabajador:\n1. El haber sufrido engaño por parte del {empleador}, respecto de las condiciones de trabajo.\n2. Todo acto de violencia, malos tratamientos o amenazas graves inferidas por el {empleador} contra el trabajador o los miembros de su familia, dentro o fuera del servicio, o inferidas dentro del servicio por los parientes, representantes o dependientes del {empleador} con el consentimiento o la tolerancia de éste.\n3. Cualquier acto del {empleador} o de sus representantes que induzca al trabajador a cometer un acto ilícito o contrario a sus convicciones políticas o religiosas.\n4. Todas las circunstancias que el trabajador no pueda prever al celebrar el contrato, y que pongan en peligro su seguridad o su salud, y que el {empleador} no se allane a modificar.\n5. Todo perjuicio causado maliciosamente por el {empleador} al trabajador en la prestación del servicio.\n6. El incumplimiento sistemático sin razones válidas por parte del {empleador}, de sus obligaciones convencionales o legales.\n7. La exigencia del {empleador}, sin razones válidas, de la prestación de un servicio distinto, o en lugares diversos de aquél para el cual se le contrató, y\n8. Cualquier violación grave de las obligaciones o prohibiciones que incumben al empleador, de acuerdo con los artículos 57 y 59 del Código Sustantivo del Trabajo, o cualquier falta grave calificada como tal en pactos o convenciones colectivas, fallos arbitrales, contratos individuales o reglamentos.\nPARAGRAFO. La parte que termina unilateralmente el contrato de trabajo debe manifestar a la otra, en el momento de la extinción, la causal o motivo de esa determinación. Posteriormente no pueden alegarse válidamente causales o motivos distintos.",
+   "notes": [
+    "Artículo modificado por el artículo 7o. del Decreto 2351 de 1965. El nuevo texto es el siguiente:",
+    "Ver Notas del Editor",
+    "Ver Notas del Editor. Aparte subrayado CONDICIONALMENTE EXEQUIBLE, ver Sentencia C-1443-00 de 25 de octubre de 2000",
+    "Numeral CONDICIONALMENTE exequible"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#62"
+  },
+  {
+   "number": "64",
+   "title": "Terminacion unilateral del contrato de trabajo sin justa causa",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Vi. Terminacion Del Contrato De Trabajo."
+   ],
+   "text": "En todo contrato de trabajo va envuelta la condición resolutoria por incumplimiento de lo pactado, con indemnización de perjuicios a cargo de la parte responsable. Esta indemnización comprende el lucro cesante y el daño emergente.\nEn caso de terminación unilateral del contrato de trabajo sin justa causa comprobada, por parte del empleador o si éste da lugar a la terminación unilateral por parte del trabajador por alguna de las justas causas contempladas en la ley, el primero deberá al segundo una indemnización en los términos que a continuación se señalan:\nEn los contratos a término fijo, el valor de los salarios correspondientes al tiempo que faltare para cumplir el plazo estipulado del contrato; o el del lapso determinado por la duración de la obra o la labor contratada, caso en el cual la indemnización no será inferior a quince (15) días.\nEn los contratos a término indefinido la indemnización se pagará así:\na) Para trabajadores que devenguen un salario inferior a diez (10) salarios mínimos mensuales legales:\n1. Treinta (30) días de salario cuando el trabajador tuviere un tiempo de servicio no mayor de un (1) año.\n2. Si el trabajador tuviere más de un (1) año de servicio continuo se le pagarán veinte (20) días adicionales de salario sobre los treinta (30) básicos del numeral 1, por cada uno de los años de servicio subsiguientes al primero y proporcionalmente por fracción;\nb) Para trabajadores que devenguen un salario igual o superior a diez (10), salarios mínimos legales mensuales.\n1. Veinte (20) días de salario cuando el trabajador tuviere un tiempo de servicio no mayor de un (1) año.\n2. Si el trabajador tuviere más de un (1) año de servicio continuo, se le pagarán quince (15) días adicionales de salario sobre los veinte (20) días básicos del numeral 1 anterior, por cada uno de los años de servicio subsiguientes al primero y proporcionalmente por fracción.\nPARÁGRAFO TRANSITORIO . Los trabajadores que al momento de entrar en vigencia la presente ley, tuvieren diez (10) o más años al servicio continuo del empleador, se les aplicará la tabla de indemnización establecida en los literales b), c) y d) del artículo 6o. de la Ley 50 de 1990, exceptuando el parágrafo transitorio, el cual se aplica únicamente para los trabajadores que tenían diez (10) o más años el primero de enero de 1991.",
+   "notes": [
+    "Artículo modificado por el artículo 28 de la Ley 789 de 2002. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#64"
+  },
+  {
+   "number": "65",
+   "title": "Indemnizacion por falta de pago",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Vi. Terminacion Del Contrato De Trabajo."
+   ],
+   "text": "1. Si a la terminación del contrato , el {empleador} no paga al trabajador los salarios y prestaciones debidos, salvo los casos de retención autorizados por la ley o convenidos por las partes , debe pagar al asalariado, como indemnización, una suma igual al último salario diario por cada día de retardo.\n1. Si a la terminación del contrato, el empleador no paga al trabajador los salarios y prestaciones debidas, salvo los casos de retención autorizados por la ley o convenidos por las partes, debe pagar al asalariado, como indemnización, una suma igual al último salario diario por cada día de retardo, hasta por veinticuatro (24) meses, o hasta cuando el pago se verifique si el período es menor. Si transcurridos veinticuatro (24) meses contados desde la fecha de terminación del contrato, el trabajador no ha iniciado su reclamación por la vía ordinaria o si presentara la demanda, no ha habido pronunciamiento judicial , el empleador deberá pagar al trabajador intereses moratorios a la tasa máxima de créditos de libre asignación certificados por la Superintendencia Bancaria, a partir de la iniciación del mes veinticinco (25) hasta cuando el pago se verifique.\nDichos intereses los pagará el empleador sobre las sumas adeudadas al trabajador por concepto de salarios y prestaciones en dinero .\n2. Si no hay acuerdo respecto del monto de la deuda, o si el trabajador se niega a recibir, el empleador cumple con sus obligaciones consignando ante el juez de trabajo y, en su defecto, ante la primera autoridad política del lugar, la suma que confiese deber, mientras la justicia de trabajo decide la controversia.\nPARÁGRAFO 1o. Para proceder a la terminación del contrato de trabajo establecido en el artículo 64 del Código Sustantivo del Trabajo, el empleador le deberá informar por escrito al trabajador, a la última dirección registrada, dentro de los sesenta (60) días siguientes a la terminación del contrato, el estado de pago de las cotizaciones de Seguridad Social y parafiscalidad sobre los salarios de los últimos tres meses anteriores a la terminación del contrato, adjuntando los comprobantes de pago que los certifiquen. Si el empleador no demuestra el pago de dichas cotizaciones, la terminación del contrato no producirá efecto. Sin embargo, el empleador podrá pagar las cotizaciones durante los sesenta (60) días siguientes, con los intereses de mora.\nPARÁGRAFO 2o. Lo dispuesto en el inciso 1o. de este artículo solo se aplicará a los trabajadores que devenguen más de un (1) salario mínimo mensual vigente . Para los demás seguirá en plena vigencia lo dispuesto en el artículo 65 del Código Sustantivo de Trabajo vigente.",
+   "notes": [
+    "Ver Notas del Editor",
+    "Texto original del inciso 1o. del Artículo 65 del Código Sustantivo del Trabajo, vigente para los trabajadores que devenguen un (1) salario mínimo mensual vigente:",
+    "Artículo modificado por el artículo 29 de la Ley 789 de 2002. El nuevo texto es el siguiente:",
+    "Aparte tachado INEXEQUIBLE. Para los trabajadores que devenguen menos de un (1) salario mínimo mensual vigente, continúa vigente el texto que puede leerse en los párrafos anteriores, para los demás casos el nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#65"
+  },
+  {
+   "number": "66",
+   "title": "Manifestacion del motivo de la terminacion",
+   "path": [
+    "Titulo I. Contrato Individual De Trabajo.",
+    "Capitulo Vi. Terminacion Del Contrato De Trabajo."
+   ],
+   "text": "La parte que termina unilateralmente el contrato de trabajo debe manifestar a la otra, en el momento de la extinción, la causal o motivo de esta determinación. Posteriormente no pueden alegarse validamente causales o motivos distintos.\nAnterior | Siguiente\nLas notas de vigencia, concordancias, notas del editor, forma de presentación y disposición de la compilación están protegidas por las normas sobre derecho de autor. En relación con estos valores jurídicos agregados, se encuentra prohibido por la normativa vigente su aprovechamiento en publicaciones similares y con fines comerciales, incluidas -pero no únicamente- la copia, adaptación, transformación, reproducción, utilización y divulgación masiva, así como todo otro uso prohibido expresamente por la normativa sobre derechos de autor, que sea contrario a la normativa sobre promoción de la competencia o que requiera autorización expresa y escrita de los autores y/o de los titulares de los derechos de autor. En caso de duda o solicitud de autorización puede comunicarse al teléfono 617-0729 en Bogotá, extensión 101. El ingreso a la página supone la aceptación sobre las normas de uso de la información aquí contenida.",
+   "notes": [
+    "Artículo modificado por el parágrafo del artículo 7o. del Decreto 2351 de 1965. El nuevo texto es el siguiente:"
+   ],
+   "status": "vigente",
+   "url": "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html#66"
+  }
+ ]
+}

@@ -18,8 +18,9 @@ def _corpus(args: argparse.Namespace) -> int:
 
     raw_dir = Path(args.raw_dir)
     if args.action == "fetch":
-        counts = fetch.fetch_all(raw_dir)
-        print(json.dumps({"pages": counts}))
+        counts, errors = fetch.fetch_all(raw_dir)
+        print(json.dumps({"pages": counts, "errors": errors}, ensure_ascii=False))
+        return 1 if errors else 0
     else:
         counts = fetch.build_all(raw_dir, get_settings().corpus_dir)
         print(json.dumps({"articles": counts}))

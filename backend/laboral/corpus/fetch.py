@@ -58,13 +58,20 @@ def fetch_source(spec: SourceSpec, raw_dir: Path, client: httpx.Client) -> list[
     return written
 
 
-def fetch_all(raw_dir: Path, sources: list[SourceSpec] | None = None) -> dict[str, int]:
-    counts = {}
+def fetch_all(
+    raw_dir: Path, sources: list[SourceSpec] | None = None
+) -> tuple[dict[str, int], dict[str, str]]:
+    """Download every source; one failing source does not stop the others."""
+    counts: dict[str, int] = {}
+    errors: dict[str, str] = {}
     headers = {"User-Agent": USER_AGENT}
     with httpx.Client(headers=headers, timeout=60, follow_redirects=True) as client:
         for spec in sources or load_sources():
-            counts[spec.code] = len(fetch_source(spec, raw_dir, client))
-    return counts
+            try:
+                counts[spec.code] = len(fetch_source(spec, raw_dir, client))
+            except httpx.HTTPError as exc:
+                errors[spec.code] = f"{type(exc).__name__}: {exc}"
+    return counts, errors
 
 
 def build_document(spec: SourceSpec, raw_dir: Path, retrieved_on: date | None) -> CorpusDocument:
@@ -87,6 +94,8 @@ def build_all(raw_dir: Path, out_dir: Path, retrieved_on: date | None = None) ->
     out_dir.mkdir(parents=True, exist_ok=True)
     counts = {}
     for spec in load_sources():
+        if not any((raw_dir / spec.code).glob("*.html")):
+            continue  # not downloaded; `corpus fetch` already reported why
         document = build_document(spec, raw_dir, retrieved_on or date.today())
         path = out_dir / f"{spec.code}.json"
         path.write_text(

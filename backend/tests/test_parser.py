@@ -92,3 +92,21 @@ def test_page_links():
 
 def test_empty_html():
     assert parse_html(["<html></html>"], base_url="x") == []
+
+
+def test_fetch_all_keeps_going_when_one_source_fails(tmp_path):
+    import httpx
+    import respx
+
+    from laboral.corpus.fetch import fetch_all
+    from laboral.corpus.schema import SourceSpec
+
+    ok = SourceSpec(code="OK", title="ok", url="https://example.test/ok.html")
+    down = SourceSpec(code="DOWN", title="down", url="https://example.test/down.html")
+    with respx.mock:
+        respx.get(ok.url).mock(return_value=httpx.Response(200, text="<p>hola</p>"))
+        respx.get(down.url).mock(side_effect=httpx.ConnectError("reset"))
+        counts, errors = fetch_all(tmp_path, [down, ok])
+    assert counts == {"OK": 1}
+    assert "ConnectError" in errors["DOWN"]
+    assert (tmp_path / "OK" / "000.html").read_text("utf-8").endswith("<p>hola</p>")

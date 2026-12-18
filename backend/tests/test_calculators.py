@@ -138,8 +138,9 @@ def test_severance_indefinite_high_salary():
             end_date=date(2024, 12, 31),
         )
     )
-    assert result.days_of_salary == 30
-    assert result.amount == Decimal("20000000")
+    # Art. 64 lit. b: 20 days for the first year plus 15 for each later year.
+    assert result.days_of_salary == 35
+    assert result.amount == Decimal("23333333")
     assert "10 SMMLV o más" in result.rule
 
 

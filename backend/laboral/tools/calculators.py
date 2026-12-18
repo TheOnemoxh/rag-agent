@@ -214,9 +214,9 @@ def calculate_severance(data: SeveranceInput) -> SeveranceResult:
                 "año adicional, proporcional por fracción."
             )
         else:
-            days = Decimal(15) + 15 * extra_years
+            days = Decimal(20) + 15 * extra_years
             rule = (
-                "Indefinido, salario de 10 SMMLV o más: 15 días por el primer año y 15 por cada "
+                "Indefinido, salario de 10 SMMLV o más: 20 días por el primer año y 15 por cada "
                 "año adicional, proporcional por fracción."
             )
     return SeveranceResult(

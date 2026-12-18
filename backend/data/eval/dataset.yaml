@@ -1,0 +1,242 @@
+# Labelled questions for `laboral eval retrieval` and `laboral eval agent`.
+# Written the way people ask (informal, with typos left out on purpose only where noted);
+# `expected` lists the articles a correct answer must rest on. Amounts were worked out by hand
+# from the article text and the 2025/2026 minimum wage decrees, then checked against the calculators.
+
+# Contract basics
+- id: c01
+  question: ¿Qué se necesita para que exista un contrato de trabajo?
+  expected: [CST-23]
+- id: c02
+  question: Trabajo sin contrato firmado, solo de palabra. ¿Igual tengo contrato de trabajo?
+  expected: [CST-24, CST-37]
+- id: c03
+  question: ¿Qué es un contrato de trabajo según la ley colombiana?
+  expected: [CST-22]
+- id: c04
+  question: ¿Cuánto tiempo máximo puede durar un contrato a término fijo y cuántas veces se puede renovar?
+  expected: [CST-46]
+- id: c05
+  question: Si mi contrato no dice cuánto dura, ¿qué tipo de contrato tengo?
+  expected: [CST-47]
+- id: c06
+  question: ¿Con cuánta anticipación me deben avisar que no me renuevan el contrato a término fijo?
+  expected: [CST-46]
+
+# Probation
+- id: p01
+  question: ¿Cuánto puede durar el periodo de prueba?
+  expected: [CST-78]
+- id: p02
+  question: Tengo un contrato a término fijo de seis meses. ¿Cuánto puede durar el periodo de prueba?
+  expected: [CST-78]
+- id: p03
+  question: ¿El periodo de prueba tiene que quedar por escrito?
+  expected: [CST-77]
+- id: p04
+  question: ¿Me pueden echar durante el periodo de prueba sin pagarme indemnización?
+  expected: [CST-80]
+
+# Termination
+- id: t01
+  question: ¿Cuánto me pagan de indemnización si me despiden sin justa causa?
+  expected: [CST-64]
+- id: t02
+  question: ¿Cuáles son las justas causas para que el empleador termine el contrato?
+  expected: [CST-62]
+- id: t03
+  question: ¿De qué formas termina un contrato de trabajo?
+  expected: [CST-61]
+- id: t04
+  question: Me liquidaron tarde, varios meses después de salir. ¿Me tienen que pagar algo por la demora?
+  expected: [CST-65]
+- id: t05
+  question: Estoy embarazada, ¿me pueden despedir?
+  expected: [CST-239]
+- id: t06
+  question: ¿Qué necesita el empleador para despedir a una trabajadora en embarazo o lactancia?
+  expected: [CST-240]
+
+# Wages
+- id: w01
+  question: ¿Qué pagos cuentan como salario?
+  expected: [CST-127]
+- id: w02
+  question: ¿Las bonificaciones ocasionales y los viáticos son salario?
+  expected: [CST-128]
+- id: w03
+  question: ¿Qué es el salario integral y desde cuánto se puede pactar?
+  expected: [CST-132]
+- id: w04
+  question: ¿Cada cuánto me deben pagar el sueldo?
+  expected: [CST-134]
+- id: w05
+  question: ¿Qué es el salario mínimo?
+  expected: [CST-145]
+
+# Working time
+- id: j01
+  question: ¿Cuántas horas a la semana es la jornada máxima legal?
+  expected: [CST-161]
+- id: j02
+  question: ¿Desde qué hora se considera trabajo nocturno?
+  expected: [CST-160]
+- id: j03
+  question: ¿Cuánto me deben pagar de más por las horas extras?
+  expected: [CST-168]
+- id: j04
+  question: ¿Qué es el trabajo suplementario?
+  expected: [CST-159]
+- id: j05
+  question: ¿Tengo derecho a descansar el domingo?
+  expected: [CST-172]
+- id: j06
+  question: Me toca trabajar domingos y festivos. ¿Cuánto me deben pagar por eso?
+  expected: [CST-179]
+- id: j07
+  question: ¿Cuáles son los días festivos de descanso obligatorio en Colombia?
+  expected: [CST-177]
+- id: j08
+  question: ¿Qué es la jornada ordinaria de trabajo?
+  expected: [CST-158]
+
+# Vacations
+- id: v01
+  question: ¿Cuántos días de vacaciones tengo por año trabajado?
+  expected: [CST-186]
+- id: v02
+  question: ¿Quién decide cuándo salgo a vacaciones y con cuánto aviso?
+  expected: [CST-187]
+- id: v03
+  question: ¿Me pueden pagar las vacaciones en plata en vez de darme el descanso?
+  expected: [CST-189]
+- id: v04
+  question: ¿Puedo acumular vacaciones de varios años?
+  expected: [CST-190]
+- id: v05
+  question: ¿Con qué salario se pagan las vacaciones?
+  expected: [CST-192]
+
+# Benefits
+- id: b01
+  question: ¿Qué son las cesantías y cuánto me corresponden?
+  expected: [CST-249]
+- id: b02
+  question: ¿Con qué salario se liquidan las cesantías?
+  expected: [CST-253]
+- id: b03
+  question: ¿Cuánto son los intereses a las cesantías?
+  expected: [L52_1975-1]
+- id: b04
+  question: ¿Cuándo pagan la prima de servicios y cuánto es?
+  expected: [CST-306]
+- id: b05
+  question: ¿Me pueden prestar o adelantar las cesantías antes de que termine el contrato?
+  expected: [CST-254]
+- id: b06
+  question: ¿Tengo derecho a que me den dotación de calzado y ropa de trabajo?
+  expected: [CST-230]
+- id: b07
+  question: ¿Cuántas semanas dura la licencia de maternidad?
+  expected: [CST-236]
+
+# Duties and discipline
+- id: d01
+  question: ¿Cuáles son las obligaciones del empleador con el trabajador?
+  expected: [CST-57]
+- id: d02
+  question: ¿Qué le está prohibido hacer al empleador?
+  expected: [CST-59]
+- id: d03
+  question: ¿Cuáles son las obligaciones del trabajador?
+  expected: [CST-58]
+- id: d04
+  question: ¿Qué es el reglamento interno de trabajo?
+  expected: [CST-104]
+- id: d05
+  question: ¿Qué procedimiento debe seguir la empresa antes de sancionarme?
+  expected: [CST-115]
+- id: d06
+  question: ¿En cuánto tiempo prescriben mis derechos laborales si no los reclamo?
+  expected: [CST-488]
+
+# Asking for an article directly
+- id: a01
+  question: ¿Qué dice el artículo 64 del Código Sustantivo del Trabajo?
+  kind: article
+  expected: [CST-64]
+- id: a02
+  question: Muéstrame el artículo 249.
+  kind: article
+  expected: [CST-249]
+- id: a03
+  question: Art. 186 CST
+  kind: article
+  expected: [CST-186]
+- id: a04
+  question: ¿Qué establece el artículo 1 de la Ley 52 de 1975?
+  kind: article
+  expected: [L52_1975-1]
+
+# Calculations (amounts in pesos, rounded to the peso)
+- id: k01
+  question: Me despidieron sin justa causa tras 3 años con contrato indefinido (del 1 de marzo de 2023 al 28 de febrero de 2026) y salario de $3.500.000. ¿Cuánto es la indemnización?
+  kind: calculation
+  expected: [CST-64]
+  expected_tool: calculate_severance
+  expected_amount: 8166667
+- id: k02
+  question: Gano 2.500.000, entré el 1 de septiembre de 2023 y me despidieron sin justa causa el 30 de noviembre de 2025 con contrato indefinido. ¿Cuánto me deben de indemnización?
+  kind: calculation
+  expected: [CST-64]
+  expected_tool: calculate_severance
+  expected_amount: 4583333
+- id: k03
+  question: Ganaba $20.000.000 al mes con contrato indefinido desde el 1 de enero de 2020 y me despidieron sin justa causa el 30 de junio de 2026. ¿Cuánto me corresponde?
+  kind: calculation
+  expected: [CST-64]
+  expected_tool: calculate_severance
+  expected_amount: 68333333
+- id: k04
+  question: Tenía contrato a término fijo hasta el 31 de diciembre de 2026, ganando $2.000.000, y me despidieron sin justa causa el 30 de abril de 2026. ¿Cuánto me deben de indemnización?
+  kind: calculation
+  expected: [CST-64]
+  expected_tool: calculate_severance
+  expected_amount: 16000000
+- id: k05
+  question: Gano el mínimo de 2026 y trabajé del 1 de enero al 30 de junio de 2026. Renuncié. ¿Cuánto me deben de liquidación?
+  kind: calculation
+  expected: [CST-249, CST-306, CST-186]
+  expected_tool: calculate_settlement
+  expected_amount: 2497726
+- id: k06
+  question: Gano $2.000.000 y trabajé del 1 de febrero de 2025 al 15 de diciembre de 2026. ¿Cuánto me deben de liquidación?
+  kind: calculation
+  expected: [CST-249, CST-306, CST-186]
+  expected_tool: calculate_settlement
+  expected_amount: 5309087
+- id: k07
+  question: Trabajé del 1 de marzo al 31 de octubre de 2026 con salario de $5.000.000 y ya disfruté 5 días de vacaciones. ¿Cuánto es mi liquidación final?
+  kind: calculation
+  expected: [CST-249, CST-306, CST-186]
+  expected_tool: calculate_settlement
+  expected_amount: 6100000
+- id: k08
+  question: ¿Cuánto es el salario mínimo y el auxilio de transporte en 2026?
+  kind: calculation
+  expected_tool: wage_parameters
+  expected_amount: 1750905
+
+# Out of scope: the agent should decline without citing anything
+- id: o01
+  question: ¿Cuál es la capital de Francia?
+  kind: out_of_scope
+- id: o02
+  question: ¿Cómo hago una declaración de renta?
+  kind: out_of_scope
+- id: o03
+  question: Escríbeme un poema sobre el mar.
+  kind: out_of_scope
+- id: o04
+  question: ¿Qué requisitos tiene el divorcio de mutuo acuerdo?
+  kind: out_of_scope

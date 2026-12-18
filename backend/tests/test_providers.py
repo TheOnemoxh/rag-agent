@@ -95,7 +95,10 @@ def test_to_anthropic_messages():
     replayed = Message(
         role="assistant",
         provider="anthropic",
-        raw=[{"type": "thinking", "thinking": "", "signature": "sig"}, {"type": "text", "text": "x"}],
+        raw=[
+            {"type": "thinking", "thinking": "", "signature": "sig"},
+            {"type": "text", "text": "x"},
+        ],
     )
     messages = to_anthropic_messages([*transcript(), replayed])
     assert messages[0] == {"role": "user", "content": "hola"}
@@ -138,8 +141,14 @@ async def test_anthropic_streams_text_and_tool_calls():
 
 
 async def test_anthropic_haiku_has_no_fallback_and_maps_stop_reasons():
-    for stop, expected in [("refusal", "refusal"), ("max_tokens", "max_tokens"), ("end_turn", "end_turn")]:
-        client = FakeAnthropic([FakeStream([], final_message([Block(type="text", text="x")], stop))])
+    for stop, expected in [
+        ("refusal", "refusal"),
+        ("max_tokens", "max_tokens"),
+        ("end_turn", "end_turn"),
+    ]:
+        client = FakeAnthropic(
+            [FakeStream([], final_message([Block(type="text", text="x")], stop))]
+        )
         provider = AnthropicProvider("claude-haiku-5-5", client=client)
         events = [e async for e in provider.stream("s", [Message(role="user", text="q")], TOOLS)]
         assert events[-1].stop_reason == expected
@@ -160,7 +169,9 @@ async def test_anthropic_retries_unparseable_tool_json():
 
 
 def _response(code):
-    return httpx2.Response(code, request=httpx2.Request("POST", "https://api.anthropic.com/v1/messages"))
+    return httpx2.Response(
+        code, request=httpx2.Request("POST", "https://api.anthropic.com/v1/messages")
+    )
 
 
 @pytest.mark.parametrize(
@@ -212,7 +223,9 @@ class FakeGeminiModels:
 
 
 def gemini(models):
-    return GeminiProvider("gemini-3.5-flash", client=SimpleNamespace(aio=SimpleNamespace(models=models)))
+    return GeminiProvider(
+        "gemini-3.5-flash", client=SimpleNamespace(aio=SimpleNamespace(models=models))
+    )
 
 
 def test_to_gemini_contents():
@@ -243,7 +256,11 @@ async def test_gemini_streams_text_and_function_calls():
         [
             chunk([types.Part(text="pensando", thought=True), types.Part(text="Busco ")]),
             chunk(
-                [types.Part(function_call=types.FunctionCall(name="search_law", args={"query": "q"}))],
+                [
+                    types.Part(
+                        function_call=types.FunctionCall(name="search_law", args={"query": "q"})
+                    )
+                ],
                 finish=types.FinishReason.STOP,
                 usage=usage,
             ),

@@ -62,7 +62,9 @@ async def clean_traces(database):
 def scripted():
     return ScriptedProvider(
         [
-            ScriptedTurn(tool_calls=[ToolCall("c1", "search_law", {"query": "despido sin justa causa"})]),
+            ScriptedTurn(
+                tool_calls=[ToolCall("c1", "search_law", {"query": "despido sin justa causa"})]
+            ),
             ScriptedTurn(text="Te deben indemnización [CST-64].", usage=Usage(1000, 200)),
         ]
     )
@@ -85,7 +87,9 @@ async def test_search_and_article(make_client):
     client = await make_client()
     results = (await client.get("/api/search", params={"q": "artículo 64"})).json()["results"]
     assert results[0]["label"] == "CST-64"
-    fulltext = await client.get("/api/search", params={"q": "cesantías", "strategy": "fulltext", "k": 2})
+    fulltext = await client.get(
+        "/api/search", params={"q": "cesantías", "strategy": "fulltext", "k": 2}
+    )
     assert len(fulltext.json()["results"]) <= 2
     article = (await client.get("/api/articles/cst-23")).json()
     assert article["id"] == "CST-23" and article["notes"]
@@ -125,7 +129,9 @@ async def test_conversation_continues_and_has_a_turn_limit(make_client):
     conversation_id = first[0][1]["conversation_id"]
     await client.post("/api/chat", json={"question": "sigo", "conversation_id": conversation_id})
     assert [m.text for m in provider.requests[1]] == ["hola", "uno", "sigo"]
-    full = await client.post("/api/chat", json={"question": "más", "conversation_id": conversation_id})
+    full = await client.post(
+        "/api/chat", json={"question": "más", "conversation_id": conversation_id}
+    )
     assert full.status_code == 409
     unknown = await client.post(
         "/api/chat",
@@ -179,13 +185,19 @@ async def test_forwarded_for_is_used_only_when_trusted():
 
     scope = {
         "type": "http",
-        "headers": [(b"x-forwarded-for", b"203.0.113.9, 10.0.0.1")],
+        "headers": [(b"x-forwarded-for", b"6.6.6.6, 203.0.113.9, 10.0.0.1")],
         "client": ("10.0.0.1", 1234),
     }
     request = Request(scope)
     assert client_key(request, settings()) == "10.0.0.1"
-    assert client_key(request, settings(trust_forwarded_for=True)) == "203.0.113.9"
-    assert client_key(Request({"type": "http", "headers": [], "client": None}), settings()) == "unknown"
+    # One proxy: its own entry is the last one; a forged first entry is ignored.
+    assert client_key(request, settings(forwarded_hops=1)) == "10.0.0.1"
+    assert client_key(request, settings(forwarded_hops=2)) == "203.0.113.9"
+    assert client_key(request, settings(forwarded_hops=5)) == "10.0.0.1"
+    assert (
+        client_key(Request({"type": "http", "headers": [], "client": None}), settings())
+        == "unknown"
+    )
 
 
 def test_rate_limiter_windows():

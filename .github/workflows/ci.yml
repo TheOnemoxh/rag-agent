@@ -1,0 +1,127 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: laboral
+          POSTGRES_PASSWORD: laboral
+          POSTGRES_DB: laboral_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U laboral" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen --extra local-embeddings
+      - name: Lint
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Type check
+        run: uv run mypy laboral
+      - name: Tests
+        run: uv run pytest --cov=laboral --cov-report=term --cov-fail-under=90
+      - name: Dependency audit
+        run: >-
+          uv export --frozen --no-dev --extra local-embeddings --no-hashes --no-emit-project
+          -o /tmp/requirements.txt && uvx pip-audit -r /tmp/requirements.txt
+
+  # The search quality gate: ingest the real corpus with the real embedding model and
+  # fail the build if hybrid recall@5 on the labelled questions drops below the bar.
+  retrieval-eval:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      LABORAL_DATABASE_URL: postgresql+asyncpg://laboral:laboral@localhost:5432/laboral
+      FASTEMBED_CACHE_PATH: /home/runner/.cache/fastembed
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: laboral
+          POSTGRES_PASSWORD: laboral
+          POSTGRES_DB: laboral
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U laboral" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen --extra local-embeddings
+      - uses: actions/cache@v4
+        with:
+          path: /home/runner/.cache/fastembed
+          key: fastembed-paraphrase-multilingual-minilm-l12-v2
+      - name: Ingest the corpus
+        run: uv run alembic upgrade head && uv run laboral ingest
+      - name: Retrieval evaluation
+        run: uv run laboral eval retrieval --output /tmp/retrieval.json --min-recall 0.85
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retrieval-report
+          path: /tmp/retrieval.json
+          if-no-files-found: ignore
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Dependency audit
+        run: npm audit --omit=dev --audit-level=high
+
+  compose:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the stack
+        run: docker compose up -d --build
+      - name: Ask a question through the web proxy
+        run: scripts/smoke.sh
+      - name: Logs
+        if: failure()
+        run: docker compose logs --tail 200
+      - name: Scan the backend image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: laboral-co-backend
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"

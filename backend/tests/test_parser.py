@@ -15,7 +15,19 @@ def articles():
 
 
 def test_parses_every_article_in_order(articles):
-    assert list(articles) == ["22", "23", "64", "65", "99", "186", "189", "249", "253", "306", "161A"]
+    assert list(articles) == [
+        "22",
+        "23",
+        "64",
+        "65",
+        "99",
+        "186",
+        "189",
+        "249",
+        "253",
+        "306",
+        "161A",
+    ]
 
 
 def test_title_path_and_url(articles):
@@ -58,7 +70,8 @@ def test_navigation_is_ignored():
 
 
 @pytest.mark.parametrize(
-    ("raw", "expected"), [("1o", "1"), ("64", "64"), ("161 A", "161A"), ("161-A", "161A"), ("2º", "2")]
+    ("raw", "expected"),
+    [("1o", "1"), ("64", "64"), ("161 A", "161A"), ("161-A", "161A"), ("2º", "2")],
 )
 def test_normalize_number(raw, expected):
     assert normalize_number(raw) == expected

@@ -57,9 +57,8 @@ def test_build_embedder():
 
 
 async def test_local_embedder_wraps_fastembed(monkeypatch):
-    import numpy as np
-
     import fastembed
+    import numpy as np
 
     class FakeTextEmbedding:
         def __init__(self, model_name):

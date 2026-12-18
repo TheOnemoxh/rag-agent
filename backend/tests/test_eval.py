@@ -21,7 +21,13 @@ def test_metrics():
 
 def test_load_dataset():
     items = evaluation.load_dataset(DATASET)
-    assert [i.kind for i in items] == ["concept", "article", "concept", "calculation", "out_of_scope"]
+    assert [i.kind for i in items] == [
+        "concept",
+        "article",
+        "concept",
+        "calculation",
+        "out_of_scope",
+    ]
 
 
 async def test_retrieval_eval(database, embedder, tmp_path):
@@ -54,7 +60,11 @@ async def test_agent_eval_with_judge(database, tmp_path, monkeypatch):
                 ToolCall(
                     "c1",
                     "calculate_severance",
-                    {"monthly_salary": 2500000, "start_date": "2023-09-01", "end_date": "2025-11-30"},
+                    {
+                        "monthly_salary": 2500000,
+                        "start_date": "2023-09-01",
+                        "end_date": "2025-11-30",
+                    },
                 )
             ]
         ),

@@ -87,10 +87,26 @@ def test_ingest_and_eval_commands(database, corpus_dir, monkeypatch, capsys, tmp
         assert cli.main(["ingest"]) == 0
         assert json.loads(capsys.readouterr().out)["chunks_embedded"] == 0
         output = tmp_path / "r.json"
-        args = ["eval", "retrieval", "--dataset", str(FIXTURES / "dataset.yaml"), "--output", str(output)]
+        args = [
+            "eval",
+            "retrieval",
+            "--dataset",
+            str(FIXTURES / "dataset.yaml"),
+            "--output",
+            str(output),
+        ]
         assert cli.main(args) == 0
         assert cli.main([*args, "--min-recall", "1.01"]) == 1
-        agent_args = ["eval", "agent", "--dataset", str(FIXTURES / "dataset.yaml"), "--output", str(tmp_path / "a.json"), "--limit", "1"]
+        agent_args = [
+            "eval",
+            "agent",
+            "--dataset",
+            str(FIXTURES / "dataset.yaml"),
+            "--output",
+            str(tmp_path / "a.json"),
+            "--limit",
+            "1",
+        ]
         assert cli.main(agent_args) == 0
         assert cli.main(["ask", "¿Qué dice el artículo 64?"]) == 0
         assert "CST-64" in capsys.readouterr().out

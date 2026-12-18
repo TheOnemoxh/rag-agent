@@ -15,7 +15,9 @@ def ctx(session, embedder):
 
 async def collect(provider, ctx, question, history=None, max_steps=6):
     run = AgentRun()
-    events = [e async for e in run_agent(provider, ctx, history or [], question, run, max_steps=max_steps)]
+    events = [
+        e async for e in run_agent(provider, ctx, history or [], question, run, max_steps=max_steps)
+    ]
     return run, events
 
 
@@ -73,7 +75,11 @@ async def test_calculator_legal_basis_counts_as_a_source(ctx):
                     ToolCall(
                         "c1",
                         "calculate_severance",
-                        {"monthly_salary": 2500000, "start_date": "2023-09-01", "end_date": "2025-11-30"},
+                        {
+                            "monthly_salary": 2500000,
+                            "start_date": "2023-09-01",
+                            "end_date": "2025-11-30",
+                        },
                     )
                 ]
             ),
@@ -100,14 +106,17 @@ async def test_tool_errors_go_back_to_the_model(ctx):
 
 
 async def test_step_limit(ctx):
-    looping = [ScriptedTurn(tool_calls=[ToolCall(f"c{i}", "wage_parameters", {"year": 2025})]) for i in range(3)]
+    looping = [
+        ScriptedTurn(tool_calls=[ToolCall(f"c{i}", "wage_parameters", {"year": 2025})])
+        for i in range(3)
+    ]
     run, events = await collect(ScriptedProvider(looping), ctx, "loop", max_steps=2)
     assert run.status == "error"
     assert any(e.type == "error" and "límite" in e.data["message"] for e in events)
 
 
 async def test_refusal_and_truncation(ctx):
-    run, events = await collect(
+    run, _events = await collect(
         ScriptedProvider([ScriptedTurn(stop_reason="refusal")]), ctx, "algo prohibido"
     )
     assert run.status == "refused"
@@ -140,7 +149,9 @@ async def test_history_is_prepended(ctx):
 
 
 async def test_offline_provider_answers_with_articles(ctx):
-    run, events = await collect(OfflineProvider(), ctx, "¿cuántos días de vacaciones me corresponden?")
+    run, _events = await collect(
+        OfflineProvider(), ctx, "¿cuántos días de vacaciones me corresponden?"
+    )
     assert run.status == "ok"
     assert run.citations
     assert "modo sin modelo" in run.answer

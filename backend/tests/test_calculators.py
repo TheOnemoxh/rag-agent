@@ -121,7 +121,9 @@ def test_severance_indefinite_below_ten_minimum_wages():
 def test_severance_indefinite_first_year_is_thirty_days_even_if_shorter():
     result = calculate_severance(
         SeveranceInput(
-            monthly_salary=Decimal("3000000"), start_date=date(2025, 1, 1), end_date=date(2025, 3, 31)
+            monthly_salary=Decimal("3000000"),
+            start_date=date(2025, 1, 1),
+            end_date=date(2025, 3, 31),
         )
     )
     assert result.days_of_salary == 30

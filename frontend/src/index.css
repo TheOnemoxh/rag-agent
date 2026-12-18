@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/public-sans';
+@import '@fontsource-variable/source-serif-4';
+
+/* Laboral CO: the look of a well-kept case file. Institutional ink blue, paper, and one
+   highlighter yellow that only ever marks a citation the reader can open. */
+@theme {
+  --font-sans: 'Public Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
+  --color-ink: #17202b;
+  --color-muted: #566476;
+  --color-faint: #8a96a6;
+  --color-paper: #f6f8fb;
+  --color-sheet: #ffffff;
+  --color-rule: #d8dee7;
+  --color-navy: #1d3557;
+  --color-navy-soft: #e6ecf4;
+  --color-marker: #f5c518;
+  --color-marker-soft: #fdf1bf;
+  --color-ok: #2f7d4f;
+  --color-warn: #a4441c;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
+}
+
+/* A citation is a highlighter stroke, slightly uneven, like one drawn by hand. */
+.cite {
+  background: linear-gradient(
+    100deg,
+    transparent 0.2em,
+    var(--color-marker-soft) 0.2em,
+    var(--color-marker) 55%,
+    var(--color-marker-soft) calc(100% - 0.25em),
+    transparent calc(100% - 0.25em)
+  );
+  border-radius: 0.2em;
+  padding: 0 0.35em;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-answer p {
+  margin: 0 0 0.85em;
+  line-height: 1.65;
+}
+.prose-answer ul,
+.prose-answer ol {
+  margin: 0 0 0.85em 1.25em;
+  line-height: 1.6;
+}
+.prose-answer ul {
+  list-style: disc;
+}
+.prose-answer ol {
+  list-style: decimal;
+}
+.prose-answer li {
+  margin: 0.2em 0;
+}
+.prose-answer table {
+  border-collapse: collapse;
+  margin: 0 0 1em;
+  font-variant-numeric: tabular-nums;
+}
+.prose-answer th,
+.prose-answer td {
+  border-bottom: 1px solid var(--color-rule);
+  padding: 0.35em 0.75em 0.35em 0;
+  text-align: left;
+}
+.prose-answer em {
+  color: var(--color-muted);
+}
+
+/* Dotted leaders between a concept and its amount, as on a payslip. */
+.leader {
+  background-image: radial-gradient(circle, var(--color-faint) 0.6px, transparent 0.7px);
+  background-size: 6px 6px;
+  background-position: 0 70%;
+  background-repeat: repeat-x;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.caret::after {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 1.05em;
+  margin-left: 0.1em;
+  vertical-align: text-bottom;
+  background: var(--color-navy);
+  animation: caret 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

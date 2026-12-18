@@ -1,0 +1,62 @@
+name: laboral-co
+
+x-backend: &backend
+  build: ./backend
+  image: laboral-co-backend
+  environment: &env
+    LABORAL_ENVIRONMENT: ${LABORAL_ENVIRONMENT:-development}
+    LABORAL_DATABASE_URL: postgresql+asyncpg://laboral:${POSTGRES_PASSWORD:-laboral}@postgres:5432/laboral
+    # offline (no model, retrieval only), gemini or anthropic
+    LABORAL_LLM_PROVIDER: ${LABORAL_LLM_PROVIDER:-offline}
+    LABORAL_GEMINI_API_KEY: ${LABORAL_GEMINI_API_KEY:-}
+    LABORAL_ANTHROPIC_API_KEY: ${LABORAL_ANTHROPIC_API_KEY:-}
+    LABORAL_DAILY_TOKEN_BUDGET: ${LABORAL_DAILY_TOKEN_BUDGET:-2000000}
+    # Proxies that append to X-Forwarded-For in front of the API: nginx in the web
+    # container (1); set 2 when another reverse proxy such as Caddy sits in front of it.
+    LABORAL_FORWARDED_HOPS: ${LABORAL_FORWARDED_HOPS:-1}
+    LABORAL_CORS_ORIGINS: '["http://localhost:8080"]'
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: laboral
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-laboral}
+      POSTGRES_DB: laboral
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U laboral"]
+      interval: 5s
+      retries: 10
+
+  migrate:
+    <<: *backend
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  # Loads backend/data/corpus/*.json; unchanged articles are skipped, so reruns are cheap.
+  ingest:
+    <<: *backend
+    command: ["laboral", "ingest"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  api:
+    <<: *backend
+    restart: unless-stopped
+    command: ["laboral", "api"]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      ingest: { condition: service_completed_successfully }
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  pgdata:

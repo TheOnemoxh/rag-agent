@@ -1,9 +1,9 @@
 import pytest
 
 from laboral import retrieval
+from laboral.corpus.fetch import load_corpus
 from laboral.embeddings import HashingEmbedder
 from laboral.ingest import IngestReport, chunk_article, ingest_corpus, split_article
-from laboral.corpus.fetch import load_corpus
 
 
 async def test_ingest_is_idempotent(session, corpus_dir, embedder):
@@ -91,7 +91,9 @@ async def test_fulltext_handles_missing_accents(session, embedder):
 
 
 async def test_vector_and_hybrid_find_severance_terms(session, embedder):
-    vector = await retrieval.search(session, embedder, "auxilio de cesantía un mes de salario", strategy="vector")
+    vector = await retrieval.search(
+        session, embedder, "auxilio de cesantía un mes de salario", strategy="vector"
+    )
     assert "CST-249" in [h.label for h in vector[:3]]
     hybrid = await retrieval.search(session, embedder, "intereses sobre las cesantías 12% anual")
     assert hybrid[0].label == "L52_1975-1"

@@ -47,7 +47,10 @@ class Settings(BaseSettings):
     rate_limit_per_minute: int = 6
     rate_limit_per_day: int = 60
     daily_token_budget: int = 2_000_000
-    trust_forwarded_for: bool = False
+    # Reverse proxies in front of the API that append to X-Forwarded-For (0 = trust none).
+    # The client address is read that many entries from the right, so a forged header
+    # sent by the client cannot change it.
+    forwarded_hops: int = Field(default=0, ge=0, le=5)
     cors_origins: list[str] = ["http://localhost:5173", "http://localhost:8080"]
 
     log_level: str = "INFO"

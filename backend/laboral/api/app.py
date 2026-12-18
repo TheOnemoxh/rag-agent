@@ -50,10 +50,11 @@ def sse(event: str, data: dict[str, Any]) -> str:
 
 
 def client_key(request: Request, settings: Settings) -> str:
-    if settings.trust_forwarded_for:
-        forwarded = request.headers.get("x-forwarded-for", "")
-        if forwarded:
-            return forwarded.split(",")[0].strip()
+    if settings.forwarded_hops:
+        hops = [h.strip() for h in request.headers.get("x-forwarded-for", "").split(",")]
+        hops = [h for h in hops if h]
+        if len(hops) >= settings.forwarded_hops:
+            return hops[-settings.forwarded_hops]
     return request.client.host if request.client else "unknown"
 
 

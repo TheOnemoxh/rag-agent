@@ -103,6 +103,8 @@ def build_all(raw_dir: Path, out_dir: Path, retrieved_on: date | None = None) ->
             "utf-8",
         )
         counts[spec.code] = len(document.articles)
+    if not counts:
+        raise FileNotFoundError(f"no downloaded pages in {raw_dir}; run `laboral corpus fetch`")
     return counts
 
 

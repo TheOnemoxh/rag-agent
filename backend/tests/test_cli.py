@@ -61,7 +61,7 @@ def test_corpus_fetch_follows_pages(tmp_path, monkeypatch, capsys):
         return_value=httpx.Response(200, content="página".encode("windows-1252"))
     )
     assert cli.main(["corpus", "fetch", "--raw-dir", str(tmp_path)]) == 0
-    assert json.loads(capsys.readouterr().out) == {"pages": {"CST": 2}}
+    assert json.loads(capsys.readouterr().out) == {"pages": {"CST": 2}, "errors": {}}
     assert "índice" in (tmp_path / "CST" / "000.html").read_text("utf-8")
     assert "página" in (tmp_path / "CST" / "001.html").read_text("utf-8")
 

@@ -1,0 +1,20 @@
+- id: t1
+  question: ¿Cuánto me pagan de indemnización si me despiden sin justa causa?
+  kind: concept
+  expected: [CST-64]
+- id: t2
+  question: ¿Qué dice el artículo 249?
+  kind: article
+  expected: [CST-249]
+- id: t3
+  question: ¿Cuántos días de vacaciones tengo por año trabajado?
+  expected: [CST-186]
+- id: t4
+  question: Gano 2.500.000, entré el 1 de septiembre de 2023 y me despidieron sin justa causa el 30 de noviembre de 2025 con contrato indefinido. ¿Cuánto me deben de indemnización?
+  kind: calculation
+  expected: [CST-64]
+  expected_tool: calculate_severance
+  expected_amount: 4583333
+- id: t5
+  question: ¿Cuál es la capital de Francia?
+  kind: out_of_scope

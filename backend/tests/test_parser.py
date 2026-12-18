@@ -1,0 +1,81 @@
+from pathlib import Path
+
+import pytest
+
+from laboral.corpus.fetch import page_links
+from laboral.corpus.parser import fold, html_blocks, normalize_number, parse_html
+
+RAW = Path(__file__).parent / "fixtures" / "raw"
+
+
+@pytest.fixture(scope="module")
+def articles():
+    pages = [p.read_text("utf-8") for p in sorted((RAW / "CST").glob("*.html"))]
+    return {a.number: a for a in parse_html(pages, base_url="https://example.test/cst.html")}
+
+
+def test_parses_every_article_in_order(articles):
+    assert list(articles) == ["22", "23", "64", "65", "99", "186", "189", "249", "253", "306", "161A"]
+
+
+def test_title_path_and_url(articles):
+    article = articles["64"]
+    assert article.title == "Terminacion unilateral del contrato sin justa causa"
+    assert article.path[-1] == "Capitulo Vi. Terminacion Del Contrato De Trabajo"
+    assert article.path[0] == "Parte Primera. Derecho Individual Del Trabajo"
+    assert article.url == "https://example.test/cst.html#64"
+
+
+def test_multi_paragraph_body_is_kept(articles):
+    text = articles["64"].text
+    assert text.startswith("En todo contrato de trabajo")
+    assert "treinta (30) días de salario" in text
+    assert "PARAGRAFO TRANSITORIO" in text
+
+
+def test_editorial_notes_are_separated_and_old_text_dropped(articles):
+    article = articles["23"]
+    assert "Artículo modificado por el artículo 1 de la Ley 50 de 1990" in article.notes[0]
+    assert "<" not in article.text
+    assert "TEXTO ANTIGUO" not in article.text
+    assert any("Diario Oficial" in note for note in article.notes)
+
+
+def test_repealed_article(articles):
+    assert articles["99"].status == "derogado"
+    assert articles["99"].title == "Derogado"
+    assert articles["64"].status == "vigente"
+
+
+def test_headings_reset_deeper_levels(articles):
+    assert articles["186"].path[1] == "Titulo Vii. Descansos Obligatorios"
+    assert articles["249"].path[1] == "Titulo Viii. Prestaciones Patronales Comunes"
+
+
+def test_navigation_is_ignored():
+    blocks = html_blocks((RAW / "CST" / "000.html").read_text("utf-8"))
+    assert not any("Menu link" in b for b in blocks)
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"), [("1o", "1"), ("64", "64"), ("161 A", "161A"), ("161-A", "161A"), ("2º", "2")]
+)
+def test_normalize_number(raw, expected):
+    assert normalize_number(raw) == expected
+
+
+def test_fold():
+    assert fold("  Legislación Anterior ") == "legislacion anterior"
+
+
+def test_page_links():
+    html = '<a href="codigo_sustantivo_trabajo_pr002.html">2</a><a href="codigo_sustantivo_trabajo_pr001.html">1</a><a href="otro.html">x</a>'
+    base = "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html"
+    assert page_links(html, base) == [
+        "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo_pr001.html",
+        "https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo_pr002.html",
+    ]
+
+
+def test_empty_html():
+    assert parse_html(["<html></html>"], base_url="x") == []

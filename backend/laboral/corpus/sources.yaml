@@ -1,0 +1,13 @@
+# Official texts published by the Secretaría General del Senado de la República.
+# `laboral corpus fetch` downloads them; `laboral corpus build` turns them into
+# data/corpus/<CODE>.json, which is committed so ingestion never needs the network.
+- code: CST
+  title: Código Sustantivo del Trabajo
+  url: http://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html
+  follow_pages: true
+- code: L52_1975
+  title: Ley 52 de 1975 (intereses a las cesantías)
+  url: http://www.secretariasenado.gov.co/senado/basedoc/ley_0052_1975.html
+- code: L2466_2025
+  title: Ley 2466 de 2025 (reforma laboral)
+  url: http://www.secretariasenado.gov.co/senado/basedoc/ley_2466_2025.html

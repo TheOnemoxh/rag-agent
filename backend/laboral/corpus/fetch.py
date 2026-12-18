@@ -1,0 +1,104 @@
+"""Download the official pages listed in ``sources.yaml`` and build the snapshot."""
+
+from __future__ import annotations
+
+import json
+import re
+from datetime import date
+from pathlib import Path
+from urllib.parse import urljoin
+
+import httpx
+import yaml
+
+from laboral.corpus.parser import parse_html
+from laboral.corpus.schema import CorpusDocument, SourceSpec
+
+SOURCES_FILE = Path(__file__).with_name("sources.yaml")
+USER_AGENT = "laboral-co-corpus/0.1 (+portfolio project; polite, cached downloads)"
+
+
+def load_sources(path: Path = SOURCES_FILE) -> list[SourceSpec]:
+    return [SourceSpec.model_validate(item) for item in yaml.safe_load(path.read_text("utf-8"))]
+
+
+def page_links(index_html: str, index_url: str) -> list[str]:
+    """Continuation pages of a long code: ``codigo_x_pr001.html``, ``_pr002`` ..."""
+    stem = index_url.rsplit("/", 1)[-1].removesuffix(".html")
+    pattern = re.compile(rf'href="([^"]*{re.escape(stem)}_pr\d+\.html)"', re.IGNORECASE)
+    links = {urljoin(index_url, match) for match in pattern.findall(index_html)}
+    return sorted(links)
+
+
+def _decode(response: httpx.Response) -> str:
+    if response.charset_encoding:
+        return response.text
+    try:
+        return response.content.decode("utf-8")
+    except UnicodeDecodeError:
+        return response.content.decode("windows-1252")
+
+
+def fetch_source(spec: SourceSpec, raw_dir: Path, client: httpx.Client) -> list[Path]:
+    target = raw_dir / spec.code
+    target.mkdir(parents=True, exist_ok=True)
+    response = client.get(spec.url)
+    response.raise_for_status()
+    pages = [(spec.url, _decode(response))]
+    if spec.follow_pages:
+        for link in page_links(pages[0][1], spec.url):
+            page = client.get(link)
+            page.raise_for_status()
+            pages.append((link, _decode(page)))
+    written = []
+    for index, (url, html) in enumerate(pages):
+        path = target / f"{index:03d}.html"
+        path.write_text(f"<!-- source: {url} -->\n{html}", "utf-8")
+        written.append(path)
+    return written
+
+
+def fetch_all(raw_dir: Path, sources: list[SourceSpec] | None = None) -> dict[str, int]:
+    counts = {}
+    headers = {"User-Agent": USER_AGENT}
+    with httpx.Client(headers=headers, timeout=60, follow_redirects=True) as client:
+        for spec in sources or load_sources():
+            counts[spec.code] = len(fetch_source(spec, raw_dir, client))
+    return counts
+
+
+def build_document(spec: SourceSpec, raw_dir: Path, retrieved_on: date | None) -> CorpusDocument:
+    pages = sorted((raw_dir / spec.code).glob("*.html"))
+    if not pages:
+        raise FileNotFoundError(f"no downloaded pages for {spec.code}; run `laboral corpus fetch`")
+    html = [page.read_text("utf-8") for page in pages]
+    base_url = spec.url.replace("http://", "https://", 1)
+    articles = parse_html(html, base_url=base_url)
+    return CorpusDocument(
+        code=spec.code,
+        title=spec.title,
+        source_url=base_url,
+        retrieved_on=retrieved_on,
+        articles=articles,
+    )
+
+
+def build_all(raw_dir: Path, out_dir: Path, retrieved_on: date | None = None) -> dict[str, int]:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    counts = {}
+    for spec in load_sources():
+        document = build_document(spec, raw_dir, retrieved_on or date.today())
+        path = out_dir / f"{spec.code}.json"
+        path.write_text(
+            json.dumps(document.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",
+            "utf-8",
+        )
+        counts[spec.code] = len(document.articles)
+    return counts
+
+
+def load_corpus(corpus_dir: Path) -> list[CorpusDocument]:
+    return [
+        CorpusDocument.model_validate_json(path.read_text("utf-8"))
+        for path in sorted(corpus_dir.glob("*.json"))
+    ]

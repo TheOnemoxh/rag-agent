@@ -155,6 +155,10 @@ def calculate_settlement(data: SettlementInput) -> SettlementResult:
     )
 
 
+# Ley 789 de 2002 took effect on 2002-12-27; ten years of service before that keep the old table.
+TRANSITIONAL_CUTOFF = date(1992, 12, 27)
+
+
 class SeveranceInput(BaseModel):
     monthly_salary: Decimal = Field(gt=0, le=Decimal("1000000000"))
     start_date: date
@@ -218,6 +222,13 @@ def calculate_severance(data: SeveranceInput) -> SeveranceResult:
             rule = (
                 "Indefinido, salario de 10 SMMLV o más: 20 días por el primer año y 15 por cada "
                 "año adicional, proporcional por fracción."
+            )
+        if data.start_date <= TRANSITIONAL_CUTOFF:
+            rule += (
+                " Atención: quien tenía 10 o más años de servicio al 27 de diciembre de 2002"
+                " se rige"
+                " por la tabla de la Ley 50 de 1990 (parágrafo transitorio del art. 64); este"
+                " cálculo no la aplica."
             )
     return SeveranceResult(
         days_of_salary=days.quantize(Decimal("0.01")),

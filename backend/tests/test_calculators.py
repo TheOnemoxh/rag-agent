@@ -206,3 +206,14 @@ def test_wage_parameters():
     assert params.transport_allowance == Decimal("249095")
     with pytest.raises(ValueError, match="no wage data"):
         wage_parameters(1990)
+
+
+def test_severance_flags_the_transitional_paragraph():
+    result = calculate_severance(
+        SeveranceInput(
+            monthly_salary=Decimal("3000000"),
+            start_date=date(1990, 5, 1),
+            end_date=date(2026, 5, 1),
+        )
+    )
+    assert "Ley 50 de 1990" in result.rule

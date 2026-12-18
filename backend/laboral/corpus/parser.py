@@ -45,6 +45,17 @@ _EDITORIAL = (
 _KEEP_NOTES_UNDER = ("notas de vigencia",)
 _INLINE_NOTE = re.compile(r"<\s*([^<>]{8,400})\s*>")
 _REPEALED = re.compile(r"derogad[oa]", re.IGNORECASE)
+_ROMAN = re.compile(r"^[ivxlc]+\.?$", re.IGNORECASE)
+
+
+def heading_case(text: str) -> str:
+    """ "CAPITULO VI. TERMINACION DEL CONTRATO" -> "Capitulo VI. Terminacion del contrato"."""
+    words = normalize_space(text).lower().split(" ")
+    words = [w.upper() if _ROMAN.match(w) and len(w) <= 6 else w for w in words]
+    sentences = " ".join(words).split(". ")
+    return ". ".join(part[:1].upper() + part[1:] for part in sentences)
+
+
 _MAX_NOTE = 300
 
 
@@ -136,6 +147,10 @@ def parse_blocks(blocks: list[str], *, base_url: str) -> list[ParsedArticle]:
         title = draft.title or ("Derogado" if repealed else body.split(".")[0][:80])
         if not body and repealed:
             body = "Artículo derogado."
+        elif not body and draft.notes:
+            # Only an editor's note is left, e.g. "subrogado por el art. 7 del Decreto 2351 de
+            # 1965. Ver artículo 62": the text now lives elsewhere, so the article is not in force.
+            body, repealed = f"Sin texto vigente. {draft.notes[0]}", True
         if body:
             articles.append(
                 ParsedArticle(
@@ -159,15 +174,15 @@ def parse_blocks(blocks: list[str], *, base_url: str) -> list[ParsedArticle]:
             editorial = None
             level = fold(heading.group("level")).upper()
             name = normalize_space(heading.group("name"))
-            label = f"{heading.group('level').title()} {heading.group('ord').title()}"
-            path[level] = f"{label}. {name.title()}" if name else label
+            label = heading_case(f"{heading.group('level')} {heading.group('ord')}")
+            path[level] = heading_case(f"{label}. {name}") if name else label
             for deeper in _LEVELS[_LEVELS.index(level) + 1 :]:
                 path.pop(deeper, None)
             pending_heading = None if name else level
             continue
 
         if pending_heading and block.isupper() and len(block) < 160:
-            path[pending_heading] = f"{path[pending_heading]}. {block.title()}"
+            path[pending_heading] = heading_case(f"{path[pending_heading]}. {block}")
             pending_heading = None
             continue
         pending_heading = None

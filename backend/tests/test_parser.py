@@ -33,8 +33,8 @@ def test_parses_every_article_in_order(articles):
 def test_title_path_and_url(articles):
     article = articles["64"]
     assert article.title == "Terminacion unilateral del contrato sin justa causa"
-    assert article.path[-1] == "Capitulo Vi. Terminacion Del Contrato De Trabajo"
-    assert article.path[0] == "Parte Primera. Derecho Individual Del Trabajo"
+    assert article.path[-1] == "Capitulo VI. Terminacion del contrato de trabajo"
+    assert article.path[0] == "Parte primera. Derecho individual del trabajo"
     assert article.url == "https://example.test/cst.html#64"
 
 
@@ -60,8 +60,8 @@ def test_repealed_article(articles):
 
 
 def test_headings_reset_deeper_levels(articles):
-    assert articles["186"].path[1] == "Titulo Vii. Descansos Obligatorios"
-    assert articles["249"].path[1] == "Titulo Viii. Prestaciones Patronales Comunes"
+    assert articles["186"].path[1] == "Titulo VII. Descansos obligatorios"
+    assert articles["249"].path[1] == "Titulo VIII. Prestaciones patronales comunes"
 
 
 def test_navigation_is_ignored():
@@ -110,3 +110,14 @@ def test_fetch_all_keeps_going_when_one_source_fails(tmp_path):
     assert counts == {"OK": 1}
     assert "ConnectError" in errors["DOWN"]
     assert (tmp_path / "OK" / "000.html").read_text("utf-8").endswith("<p>hola</p>")
+
+
+def test_article_left_with_only_an_editor_note_is_not_in_force():
+    html = (
+        "<p>ARTICULO 63. TERMINACION CON PREVIO AVISO. &lt;Artículo subrogado por el Artículo 7o."
+        " del Decreto 2351 de 1965. Ver artículo 62&gt;</p><p>ARTICULO 64. OTRO. Texto.</p>"
+    )
+    articles = {a.number: a for a in parse_html([html], base_url="https://x.test/c.html")}
+    assert articles["63"].status == "derogado"
+    assert articles["63"].text.startswith("Sin texto vigente. Artículo subrogado")
+    assert articles["64"].status == "vigente"

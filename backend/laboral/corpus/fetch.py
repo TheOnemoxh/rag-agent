@@ -15,6 +15,7 @@ from laboral.corpus.parser import parse_html
 from laboral.corpus.schema import CorpusDocument, SourceSpec
 
 SOURCES_FILE = Path(__file__).with_name("sources.yaml")
+MAX_PAGES = 80
 USER_AGENT = "laboral-co-corpus/0.1 (+portfolio project; polite, cached downloads)"
 
 
@@ -46,10 +47,21 @@ def fetch_source(spec: SourceSpec, raw_dir: Path, client: httpx.Client) -> list[
     response.raise_for_status()
     pages = [(spec.url, _decode(response))]
     if spec.follow_pages:
-        for link in page_links(pages[0][1], spec.url):
+        # Long codes are split into _pr001, _pr002 ... pages that each link onwards, so keep
+        # following links until no page reveals a new one.
+        seen = {spec.url}
+        queue = page_links(pages[0][1], spec.url)
+        while queue and len(pages) < MAX_PAGES:
+            link = queue.pop(0)
+            if link in seen:
+                continue
+            seen.add(link)
             page = client.get(link)
             page.raise_for_status()
-            pages.append((link, _decode(page)))
+            html = _decode(page)
+            pages.append((link, html))
+            queue.extend(found for found in page_links(html, spec.url) if found not in seen)
+        pages[1:] = sorted(pages[1:], key=lambda item: item[0])
     written = []
     for index, (url, html) in enumerate(pages):
         path = target / f"{index:03d}.html"

@@ -15,6 +15,9 @@ class SourceSpec(BaseModel):
     title: str
     url: str
     follow_pages: bool = False  # the Senado splits long codes into _prNNN pages
+    # Articles that only rewrite a CST article ("Modifíquese el artículo 161 del Código
+    # Sustantivo del Trabajo...") duplicate the consolidated CST text, so they are left out.
+    drop_cst_amendments: bool = False
 
 
 class ParsedArticle(BaseModel):

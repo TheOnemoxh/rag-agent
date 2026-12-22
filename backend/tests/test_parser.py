@@ -127,3 +127,14 @@ def test_court_replacement_braces_are_removed():
     html = "<p>ARTICULO 249. REGLA GENERAL. Todo {empleador} esta obligado a pagar.</p>"
     [article] = parse_html([html], base_url="https://x.test/c.html")
     assert article.text == "Todo empleador esta obligado a pagar."
+
+
+def test_amendments_to_the_cst_are_recognised():
+    from laboral.corpus.fetch import _CST_AMENDMENT
+
+    assert _CST_AMENDMENT.match(
+        'Modifíquese el artículo 161 del Código Sustantivo del Trabajo, el cual quedará así: "'
+    )
+    assert _CST_AMENDMENT.match("Adiciónese el artículo 81A del Código Sustantivo del Trabajo")
+    assert not _CST_AMENDMENT.match("Modifíquese el artículo 22 de la Ley 50 de 1990")
+    assert not _CST_AMENDMENT.match("Las empresas de plataformas digitales de reparto deberán")

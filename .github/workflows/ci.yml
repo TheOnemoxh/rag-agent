@@ -40,10 +40,13 @@ jobs:
         run: uv run mypy laboral
       - name: Tests
         run: uv run pytest --cov=laboral --cov-report=term --cov-fail-under=90
+      # CVE-2026-137940 is in Pillow's image decoders, pulled in by fastembed; this app never
+      # loads images, and no fixed Pillow release exists yet.
       - name: Dependency audit
         run: >-
           uv export --frozen --no-dev --extra local-embeddings --no-hashes --no-emit-project
           -o /tmp/requirements.txt && uvx pip-audit -r /tmp/requirements.txt
+          --ignore-vuln CVE-2026-137940
 
   # The search quality gate: ingest the real corpus with the real embedding model and
   # fail the build if hybrid recall@5 on the labelled questions drops below the bar.
@@ -74,7 +77,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: /home/runner/.cache/fastembed
-          key: fastembed-paraphrase-multilingual-minilm-l12-v2
+          key: fastembed-jina-embeddings-v2-base-es
       - name: Ingest the corpus
         run: uv run alembic upgrade head && uv run laboral ingest
       - name: Retrieval evaluation

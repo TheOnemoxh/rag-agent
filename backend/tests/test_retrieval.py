@@ -1,6 +1,7 @@
 import pytest
 
 from laboral import retrieval
+from laboral.config import get_settings
 from laboral.corpus.fetch import load_corpus
 from laboral.embeddings import HashingEmbedder
 from laboral.ingest import IngestReport, chunk_article, ingest_corpus, split_article
@@ -14,13 +15,13 @@ async def test_ingest_is_idempotent(session, corpus_dir, embedder):
 
 
 async def test_changing_the_model_reembeds(session, corpus_dir):
-    other = HashingEmbedder(384)
+    other = HashingEmbedder(get_settings().embedding_dim)
     other.name = "hashing-other"
     report = await ingest_corpus(session, corpus_dir, other)
     assert report.chunks_unchanged == 0
     assert report.chunks_embedded >= report.articles
     # restore the original embeddings for the other tests
-    await ingest_corpus(session, corpus_dir, HashingEmbedder(384))
+    await ingest_corpus(session, corpus_dir, HashingEmbedder(get_settings().embedding_dim))
 
 
 async def test_removed_articles_are_deleted(session, corpus_dir, embedder, tmp_path):

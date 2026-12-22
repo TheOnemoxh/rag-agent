@@ -16,6 +16,11 @@ from laboral.corpus.schema import CorpusDocument, SourceSpec
 
 SOURCES_FILE = Path(__file__).with_name("sources.yaml")
 MAX_PAGES = 80
+_CST_AMENDMENT = re.compile(
+    r"^(Modif[ií]quese|Adici[oó]nese|Se adiciona|Sustit[uú]yase|Der[oó]guese)\b[^\n]{0,200}?"
+    r"C[oó]digo Sustantivo del Trabajo",
+    re.IGNORECASE,
+)
 USER_AGENT = "laboral-co-corpus/0.1 (+portfolio project; polite, cached downloads)"
 
 
@@ -93,6 +98,8 @@ def build_document(spec: SourceSpec, raw_dir: Path, retrieved_on: date | None) -
     html = [page.read_text("utf-8") for page in pages]
     base_url = spec.url.replace("http://", "https://", 1)
     articles = parse_html(html, base_url=base_url)
+    if spec.drop_cst_amendments:
+        articles = [a for a in articles if not _CST_AMENDMENT.match(a.text)]
     return CorpusDocument(
         code=spec.code,
         title=spec.title,

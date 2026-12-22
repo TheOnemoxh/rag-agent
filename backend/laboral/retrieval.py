@@ -109,13 +109,18 @@ async def _exact_ranks(
     return [row.id for row in await session.execute(query)]
 
 
+# An explicit "art. 64" in the question is a near-certain match. Full-text search over
+# conversational questions is noisy (measured: recall@5 0.41 vs 0.73 for vectors), so it
+# only breaks ties and rescues exact legal terms instead of competing as an equal.
+RRF_WEIGHTS = {"exact": 2.0, "vector": 1.0, "fulltext": 0.5}
+
+
 def rrf(rankings: dict[str, list[int]], k: int) -> dict[int, tuple[float, dict[str, int]]]:
     fused: dict[int, tuple[float, dict[str, int]]] = {}
     for signal, ids in rankings.items():
         for rank, chunk_id in enumerate(ids, start=1):
             score, signals = fused.get(chunk_id, (0.0, {}))
-            # An explicit "art. 64" in the question is a near-certain match: weight it 2x.
-            weight = 2.0 if signal == "exact" else 1.0
+            weight = RRF_WEIGHTS.get(signal, 1.0)
             fused[chunk_id] = (score + weight / (k + rank), {**signals, signal: rank})
     return fused
 

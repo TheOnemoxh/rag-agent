@@ -24,8 +24,8 @@ class Settings(BaseSettings):
 
     # Retrieval
     embedding_provider: EmbeddingProvider = "local"
-    embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-    embedding_dim: int = 384
+    embedding_model: str = "jinaai/jina-embeddings-v2-base-es"
+    embedding_dim: int = 768
     corpus_dir: Path = DATA_DIR / "corpus"
     retrieval_top_k: int = Field(default=6, ge=1, le=20)
     rrf_k: int = 60

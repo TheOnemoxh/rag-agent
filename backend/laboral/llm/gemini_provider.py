@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import uuid
 from collections.abc import AsyncIterator, Sequence
 from typing import Any
@@ -22,6 +23,8 @@ from laboral.llm.base import (
 )
 
 NAME = "gemini"
+
+log = logging.getLogger(__name__)
 
 
 def to_gemini_contents(messages: Sequence[Message]) -> list[types.Content]:
@@ -69,9 +72,14 @@ class GeminiProvider:
         *,
         api_key: str | None = None,
         max_tokens: int = 8192,
+        fallback_models: Sequence[str] = (),
         client: Any = None,
     ) -> None:
         self.model = model
+        # Tried in order when the current model is overloaded (5xx) or out of free quota
+        # (429) before it has written anything. The first one that answers becomes the
+        # current model, so later requests do not wait on a model that is down.
+        self.fallback_models = [m for m in fallback_models if m != model]
         self.max_tokens = max_tokens
         self._client = client or genai.Client(api_key=api_key)
 
@@ -100,34 +108,46 @@ class GeminiProvider:
         parts: list[types.Part] = []
         usage = Usage()
         finish: str | None = None
-        try:
-            stream = await self._client.aio.models.generate_content_stream(
-                model=self.model,
-                contents=to_gemini_contents(messages),
-                config=self._config(system, tools),
-            )
-            async for chunk in stream:
-                if chunk.usage_metadata is not None:
-                    usage = Usage(
-                        chunk.usage_metadata.prompt_token_count or 0,
-                        (chunk.usage_metadata.candidates_token_count or 0)
-                        + (chunk.usage_metadata.thoughts_token_count or 0),
-                    )
-                if not chunk.candidates:
+        candidates = [self.model, *(m for m in self.fallback_models if m != self.model)]
+        for index, model in enumerate(candidates):
+            last = index == len(candidates) - 1
+            try:
+                stream = await self._client.aio.models.generate_content_stream(
+                    model=model,
+                    contents=to_gemini_contents(messages),
+                    config=self._config(system, tools),
+                )
+                async for chunk in stream:
+                    if chunk.usage_metadata is not None:
+                        usage = Usage(
+                            chunk.usage_metadata.prompt_token_count or 0,
+                            (chunk.usage_metadata.candidates_token_count or 0)
+                            + (chunk.usage_metadata.thoughts_token_count or 0),
+                        )
+                    if not chunk.candidates:
+                        continue
+                    candidate = chunk.candidates[0]
+                    if candidate.finish_reason is not None:
+                        finish = str(candidate.finish_reason.value)
+                    for part in (candidate.content.parts if candidate.content else None) or []:
+                        parts.append(part)
+                        if part.text and not part.thought:
+                            yield TextDelta(part.text)
+            except (errors.ClientError, errors.ServerError) as exc:
+                retryable = isinstance(exc, errors.ServerError) or exc.code == 429
+                log.warning("gemini %s failed with %s: %s", model, exc.code, exc.message)
+                if retryable and not parts and not last:
                     continue
-                candidate = chunk.candidates[0]
-                if candidate.finish_reason is not None:
-                    finish = str(candidate.finish_reason.value)
-                for part in (candidate.content.parts if candidate.content else None) or []:
-                    parts.append(part)
-                    if part.text and not part.thought:
-                        yield TextDelta(part.text)
-        except errors.ClientError as exc:
-            if exc.code == 429:
-                raise ProviderError("Gemini quota reached; try again later") from exc
-            raise ProviderError(f"Gemini rejected the request ({exc.code})") from exc
-        except errors.ServerError as exc:
-            raise ProviderError(f"Gemini is unavailable ({exc.code})") from exc
+                if isinstance(exc, errors.ServerError):
+                    detail = f"{exc.code}: {exc.message[:160]}" if exc.message else str(exc.code)
+                    raise ProviderError(f"Gemini is unavailable ({detail})") from exc
+                if exc.code == 429:
+                    raise ProviderError("Gemini quota reached; try again later") from exc
+                raise ProviderError(f"Gemini rejected the request ({exc.code})") from exc
+            if model != self.model:
+                log.warning("gemini: switching from %s to %s", self.model, model)
+                self.model = model
+            break
 
         calls = [
             ToolCall(

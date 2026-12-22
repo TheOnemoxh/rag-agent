@@ -38,7 +38,11 @@ def build_provider(settings: Settings) -> LLMProvider:
         from laboral.llm.gemini_provider import GeminiProvider
 
         key = settings.gemini_api_key.get_secret_value() if settings.gemini_api_key else None
-        return GeminiProvider(settings.gemini_model, api_key=key)
+        return GeminiProvider(
+            settings.gemini_model,
+            api_key=key,
+            fallback_models=settings.gemini_fallback_models,
+        )
     from laboral.llm.offline import OfflineProvider
 
     return OfflineProvider()

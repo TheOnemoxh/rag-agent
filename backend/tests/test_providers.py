@@ -207,13 +207,16 @@ def chunk(parts, finish=None, usage=None):
 
 
 class FakeGeminiModels:
-    def __init__(self, chunks=None, error=None):
+    def __init__(self, chunks=None, error=None, errors_by_model=None):
         self.chunks, self.error, self.calls = chunks or [], error, []
+        self.errors_by_model = errors_by_model or {}
 
     async def generate_content_stream(self, model, contents, config):
         self.calls.append((model, contents, config))
         if self.error:
             raise self.error
+        if model in self.errors_by_model:
+            raise self.errors_by_model[model]
 
         async def gen():
             for c in self.chunks:
@@ -222,9 +225,11 @@ class FakeGeminiModels:
         return gen()
 
 
-def gemini(models):
+def gemini(models, fallback_models=()):
     return GeminiProvider(
-        "gemini-3.5-flash", client=SimpleNamespace(aio=SimpleNamespace(models=models))
+        "gemini-3.5-flash",
+        fallback_models=fallback_models,
+        client=SimpleNamespace(aio=SimpleNamespace(models=models)),
     )
 
 
@@ -303,6 +308,47 @@ async def test_gemini_errors(error, message):
         _ = [e async for e in gemini(FakeGeminiModels(error=error)).stream("s", [], TOOLS)]
 
 
+@pytest.mark.parametrize(
+    "error",
+    [
+        errors.ServerError(503, {"error": {"message": "overloaded"}}),
+        errors.ClientError(429, {"error": {"message": "quota"}}),
+    ],
+)
+async def test_gemini_falls_back_and_keeps_the_model_that_answered(error):
+    models = FakeGeminiModels(
+        [chunk([types.Part(text="hola")], finish=types.FinishReason.STOP)],
+        errors_by_model={"gemini-3.5-flash": error, "backup-1": error},
+    )
+    provider = gemini(models, fallback_models=["gemini-3.5-flash", "backup-1", "backup-2"])
+    events = [e async for e in provider.stream("s", [], TOOLS)]
+    assert events[0] == TextDelta("hola")
+    assert [c[0] for c in models.calls] == ["gemini-3.5-flash", "backup-1", "backup-2"]
+    assert provider.model == "backup-2"
+    # The next request starts with the model that worked.
+    _ = [e async for e in provider.stream("s", [], TOOLS)]
+    assert models.calls[-1][0] == "backup-2"
+
+
+async def test_gemini_does_not_fall_back_on_a_rejected_request():
+    models = FakeGeminiModels(
+        errors_by_model={"gemini-3.5-flash": errors.ClientError(400, {"error": {"message": "x"}})}
+    )
+    provider = gemini(models, fallback_models=["backup-1"])
+    with pytest.raises(ProviderError, match="400"):
+        _ = [e async for e in provider.stream("s", [], TOOLS)]
+    assert [c[0] for c in models.calls] == ["gemini-3.5-flash"]
+
+
+async def test_gemini_reports_the_last_error_when_every_model_fails():
+    down = errors.ServerError(503, {"error": {"message": "overloaded"}})
+    models = FakeGeminiModels(errors_by_model={"gemini-3.5-flash": down, "backup-1": down})
+    provider = gemini(models, fallback_models=["backup-1"])
+    with pytest.raises(ProviderError, match="unavailable"):
+        _ = [e async for e in provider.stream("s", [], TOOLS)]
+    assert provider.model == "gemini-3.5-flash"
+
+
 # ---------------------------------------------------------------- factory and prices
 
 
@@ -311,7 +357,8 @@ def test_build_provider():
     claude = build_provider(Settings(llm_provider="anthropic", anthropic_api_key="k"))
     assert isinstance(claude, AnthropicProvider) and claude.model == "claude-opus-5-5"
     gem = build_provider(Settings(llm_provider="gemini", gemini_api_key="k"))
-    assert isinstance(gem, GeminiProvider)
+    assert isinstance(gem, GeminiProvider) and gem.model == "gemini-3.8-flash"
+    assert gem.fallback_models == ["gemini-3.6-flash", "gemini-3.5-flash-lite"]
 
 
 def test_cost():

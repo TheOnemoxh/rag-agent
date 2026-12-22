@@ -6,7 +6,8 @@ import type { AgentReport, RetrievalReport, StrategyMetrics } from '../lib/types
 const STRATEGIES: Record<string, string> = {
   vector: 'Solo vectores',
   fulltext: 'Solo texto completo',
-  hybrid: 'Híbrida (RRF)',
+  hybrid: 'Vectores + texto + artículo exacto (RRF)',
+  vector_exact: 'Vectores + artículo exacto (la que usa el agente)',
 }
 
 const COLUMNS: { key: keyof StrategyMetrics; label: string }[] = [

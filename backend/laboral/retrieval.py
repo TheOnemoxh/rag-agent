@@ -19,7 +19,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from laboral.embeddings import Embedder
 from laboral.models import Article, Chunk, Document
 
-Strategy = Literal["vector", "fulltext", "hybrid"]
+Strategy = Literal["vector", "fulltext", "hybrid", "vector_exact"]
+# Chosen by measurement (see data/eval/retrieval.json): vectors plus the exact article
+# match beat every fusion with full text on conversational questions.
+DEFAULT_STRATEGY: Strategy = "vector_exact"
 CANDIDATES = 30
 
 # "art. 64", "artículo 249", "articulo 161-A", "arts 64 y 65"
@@ -133,19 +136,19 @@ async def search(
     query_text: str,
     *,
     top_k: int = 6,
-    strategy: Strategy = "hybrid",
+    strategy: Strategy = DEFAULT_STRATEGY,
     include_repealed: bool = False,
     codes: list[str] | None = None,
     rrf_k: int = 60,
 ) -> list[Hit]:
     rankings: dict[str, list[int]] = {}
-    if strategy in ("vector", "hybrid"):
+    if strategy in ("vector", "hybrid", "vector_exact"):
         vector = await embedder.embed_query(query_text)
         rankings["vector"] = await _vector_ranks(session, vector, include_repealed, codes)
     if strategy in ("fulltext", "hybrid"):
         ranks = await _fulltext_ranks(session, query_text, include_repealed, codes)
         rankings["fulltext"] = ranks if strategy == "fulltext" else ranks[:FULLTEXT_TOP]
-    if strategy == "hybrid":
+    if strategy in ("hybrid", "vector_exact"):
         rankings["exact"] = await _exact_ranks(session, query_text, include_repealed, codes)
 
     fused = rrf(rankings, rrf_k)

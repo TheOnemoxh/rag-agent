@@ -68,6 +68,7 @@ async def _ask_async(question: str) -> int:
 
 
 def _eval(args: argparse.Namespace) -> int:
+    from laboral import retrieval
     from laboral.eval import run as eval_run
 
     output = Path(args.output or DATA_DIR / "eval" / f"{args.kind}.json")
@@ -75,8 +76,9 @@ def _eval(args: argparse.Namespace) -> int:
         report = asyncio.run(eval_run.retrieval_eval(Path(args.dataset), output))
         print(eval_run.format_retrieval(report))
         threshold = args.min_recall
-        if threshold is not None and report["strategies"]["hybrid"]["recall@5"] < threshold:
-            print(f"hybrid recall@5 below {threshold}", file=sys.stderr)
+        default = report["strategies"][retrieval.DEFAULT_STRATEGY]
+        if threshold is not None and default["recall@5"] < threshold:
+            print(f"{retrieval.DEFAULT_STRATEGY} recall@5 below {threshold}", file=sys.stderr)
             return 1
         return 0
     report = asyncio.run(eval_run.agent_eval(Path(args.dataset), output, args.limit))

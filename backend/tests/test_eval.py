@@ -34,7 +34,7 @@ async def test_retrieval_eval(database, embedder, tmp_path):
     output = tmp_path / "retrieval.json"
     report = await evaluation.retrieval_eval(DATASET, output, embedder)
     assert report["questions"] == 4
-    assert set(report["strategies"]) == {"vector", "fulltext", "hybrid"}
+    assert set(report["strategies"]) == {"vector", "fulltext", "hybrid", "vector_exact"}
     assert report["strategies"]["hybrid"]["recall@10"] == 1.0
     assert output.exists()
     table = evaluation.format_retrieval(report)

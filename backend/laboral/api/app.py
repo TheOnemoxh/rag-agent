@@ -149,7 +149,7 @@ def create_app(
     async def search(
         request: Request,
         q: str = Query(min_length=2, max_length=300),
-        strategy: retrieval.Strategy = "hybrid",
+        strategy: retrieval.Strategy = retrieval.DEFAULT_STRATEGY,
         k: int = Query(default=6, ge=1, le=20),
         include_repealed: bool = False,
         session: AsyncSession = Depends(session_scope),

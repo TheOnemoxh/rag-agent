@@ -28,7 +28,7 @@ from laboral.llm import build_provider
 from laboral.llm.base import LLMProvider, Message, TextDelta, TurnComplete
 from laboral.tools.registry import ToolContext
 
-STRATEGIES: tuple[retrieval.Strategy, ...] = ("vector", "fulltext", "hybrid")
+STRATEGIES: tuple[retrieval.Strategy, ...] = ("vector", "fulltext", "hybrid", "vector_exact")
 KS = (1, 3, 5, 10)
 
 

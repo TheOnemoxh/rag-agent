@@ -2,7 +2,8 @@ name: Record demo GIF
 
 # Asks the live demo real questions in a headless browser, fails if an answer is not
 # written by Gemini or has no verified citation, and turns the recording into the
-# README GIF (uploaded as an artifact; commit it to docs/img/demo.gif).
+# README GIF. When the answers pass, the GIF is committed to docs/img/demo.gif on the
+# branch the run is for (a pull request's branch, or the branch it was started on).
 on:
   workflow_dispatch:
     inputs:
@@ -15,7 +16,7 @@ on:
       - .github/workflows/demo-gif.yml
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: demo-gif
@@ -29,6 +30,8 @@ jobs:
       DEMO_URL: ${{ inputs.url || 'https://laboral.157-137-213-33.sslip.io' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -55,3 +58,13 @@ jobs:
             demo-out/demo.gif
             demo-out/answers.json
           if-no-files-found: ignore
+      - name: Commit the GIF
+        if: success() && (github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository)
+        run: |
+          mkdir -p docs/img
+          cp demo-out/demo.gif docs/img/demo.gif
+          git add docs/img/demo.gif
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Update the demo GIF from the live site"
+          git push

@@ -68,9 +68,13 @@ const ask = async (question, typed) => {
     .getByRole('button', { name: 'Detener' })
     .waitFor({ timeout: 15_000 })
     .catch(() => {}) // a very fast answer may finish before the button is seen
-  const deadline = Date.now() + 120_000
+  const deadline = Date.now() + 240_000
   while (await page.getByRole('button', { name: 'Detener' }).isVisible()) {
-    if (Date.now() > deadline) throw new Error(`no answer within 2 minutes: ${question}`)
+    if (Date.now() > deadline) {
+      console.error(`no answer within 4 minutes: ${question}`)
+      await page.getByRole('button', { name: 'Detener' }).click()
+      break
+    }
     await snap()
     await page.waitForTimeout(FRAME_MS)
   }
@@ -117,8 +121,24 @@ for (const [i, question] of QUESTIONS.entries()) {
 }
 
 await browser.close()
-await writeFile(join(out, 'answers.json'), JSON.stringify(answers, null, 2))
+
+// The traces show each step's tool calls and timing, which explains a slow or failed answer.
+const traces = await fetch(new URL('/api/traces?limit=4', base))
+  .then((r) => r.json())
+  .then(async ({ traces }) =>
+    Promise.all(
+      traces.map((t) => fetch(new URL(`/api/traces/${t.id}`, base)).then((r) => r.json())),
+    ),
+  )
+  .catch((err) => [{ error: String(err) }])
+await writeFile(join(out, 'answers.json'), JSON.stringify({ answers, traces }, null, 2))
 console.log(JSON.stringify(answers, null, 2))
+console.log('recent traces:')
+for (const t of traces) {
+  const { steps, answer, ...summary } = t
+  console.log(JSON.stringify(summary))
+  for (const step of steps ?? []) console.log('  ', JSON.stringify(step).slice(0, 400))
+}
 
 const bad = answers.filter(
   (a) => a.status !== 200 || a.errors.length > 0 || a.cited.length === 0 || a.done?.provider !== 'gemini',

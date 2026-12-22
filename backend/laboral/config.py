@@ -35,7 +35,9 @@ class Settings(BaseSettings):
     anthropic_model: str = "claude-opus-5-5"
     anthropic_api_key: SecretStr | None = None
     anthropic_effort: Literal["low", "medium", "high", "xhigh", "max"] = "medium"
-    gemini_model: str = "gemini-3.5-flash"
+    gemini_model: str = "gemini-3.8-flash"
+    # Used in order when the main model is overloaded or out of free quota.
+    gemini_fallback_models: list[str] = ["gemini-3.6-flash", "gemini-3.5-flash-lite"]
     gemini_embedding_model: str = "gemini-embedding-2"
     gemini_api_key: SecretStr | None = None
     max_output_tokens: int = 16000

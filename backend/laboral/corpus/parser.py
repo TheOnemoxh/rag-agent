@@ -57,6 +57,7 @@ def heading_case(text: str) -> str:
 
 
 _MAX_NOTE = 300
+_BRACED = re.compile(r"\{([^{}]{1,60})\}")
 
 
 def fold(text: str) -> str:
@@ -128,7 +129,8 @@ def _clean_body(text: str, draft: _Draft) -> str:
             draft.repealed = draft.repealed or not draft.lines
         return " "
 
-    return normalize_space(_INLINE_NOTE.sub(_note, text))
+    # The Senate marks words replaced by court rulings with braces: "Todo {empleador} esta".
+    return normalize_space(_BRACED.sub(r"\1", _INLINE_NOTE.sub(_note, text)))
 
 
 def parse_blocks(blocks: list[str], *, base_url: str) -> list[ParsedArticle]:

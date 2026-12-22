@@ -121,3 +121,9 @@ def test_article_left_with_only_an_editor_note_is_not_in_force():
     assert articles["63"].status == "derogado"
     assert articles["63"].text.startswith("Sin texto vigente. Artículo subrogado")
     assert articles["64"].status == "vigente"
+
+
+def test_court_replacement_braces_are_removed():
+    html = "<p>ARTICULO 249. REGLA GENERAL. Todo {empleador} esta obligado a pagar.</p>"
+    [article] = parse_html([html], base_url="https://x.test/c.html")
+    assert article.text == "Todo empleador esta obligado a pagar."

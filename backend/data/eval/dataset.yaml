@@ -126,7 +126,7 @@
   expected: [CST-253]
 - id: b03
   question: ¿Cuánto son los intereses a las cesantías?
-  expected: [L52_1975-1]
+  expected: [L50_1990-99]
 - id: b04
   question: ¿Cuándo pagan la prima de servicios y cuánto es?
   expected: [CST-306]
@@ -174,9 +174,9 @@
   kind: article
   expected: [CST-186]
 - id: a04
-  question: ¿Qué establece el artículo 1 de la Ley 52 de 1975?
+  question: ¿Qué establece el artículo 99 de la Ley 50 de 1990?
   kind: article
-  expected: [L52_1975-1]
+  expected: [L50_1990-99]
 
 # Calculations (amounts in pesos, rounded to the peso)
 - id: k01

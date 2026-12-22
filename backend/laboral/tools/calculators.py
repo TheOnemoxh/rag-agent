@@ -114,7 +114,7 @@ def calculate_settlement(data: SettlementInput) -> SettlementResult:
                 base=pesos(cesantias),
                 amount=pesos(interest),
                 formula="cesantías × días × 12% / 360",
-                legal_basis=["L52_1975-1"],
+                legal_basis=["L50_1990-99"],
             )
         )
         prima = base * prima_days / 360

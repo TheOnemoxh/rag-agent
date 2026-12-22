@@ -1,0 +1,39 @@
+# Public demo on the shared Oracle VM:
+#   docker compose -p laboral-co -f docker-compose.yml -f deploy/compose.demo.yml up -d --build
+# Orders Platform's Caddy terminates HTTPS and proxies laboral.<domain> to host port 8098;
+# the cloud firewall keeps 8098 closed to the internet. Values come from /opt/laboral-co/.env,
+# which deploy.sh writes on the VM.
+x-ops: &ops
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+
+x-demo-env: &demo-env
+  LABORAL_ENVIRONMENT: production
+  LABORAL_LLM_PROVIDER: gemini
+  LABORAL_GEMINI_MODEL: ${LABORAL_GEMINI_MODEL:-gemini-3.8-flash}
+  LABORAL_GEMINI_API_KEY: ${LABORAL_GEMINI_API_KEY:?set LABORAL_GEMINI_API_KEY}
+  # Caddy and the web container's nginx both append to X-Forwarded-For.
+  LABORAL_FORWARDED_HOPS: "2"
+  LABORAL_CORS_ORIGINS: '["https://${DEMO_DOMAIN:?set DEMO_DOMAIN}"]'
+
+services:
+  postgres:
+    <<: *ops
+    mem_limit: 512m
+  migrate:
+    environment: *demo-env
+  ingest:
+    environment: *demo-env
+    mem_limit: 2g
+  api:
+    <<: *ops
+    environment: *demo-env
+    mem_limit: 1536m
+    ports: !reset []
+  web:
+    <<: *ops
+    mem_limit: 64m
+    ports: !override
+      - "8098:8080"

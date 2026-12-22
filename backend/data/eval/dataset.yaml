@@ -124,9 +124,6 @@
 - id: b02
   question: ¿Con qué salario se liquidan las cesantías?
   expected: [CST-253]
-- id: b03
-  question: ¿Cuánto son los intereses a las cesantías?
-  expected: [L50_1990-99]
 - id: b04
   question: ¿Cuándo pagan la prima de servicios y cuánto es?
   expected: [CST-306]
@@ -173,10 +170,6 @@
   question: Art. 186 CST
   kind: article
   expected: [CST-186]
-- id: a04
-  question: ¿Qué establece el artículo 99 de la Ley 50 de 1990?
-  kind: article
-  expected: [L50_1990-99]
 
 # Calculations (amounts in pesos, rounded to the peso)
 - id: k01

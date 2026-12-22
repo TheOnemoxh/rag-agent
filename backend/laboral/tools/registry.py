@@ -52,9 +52,9 @@ class GetArticleArgs(_Args):
     number: str = Field(
         pattern=r"^\d{1,4}\s*-?\s*[A-Za-z]?$", description="Número del artículo, p. ej. 64 o 161A."
     )
-    law: Literal["CST", "L50_1990", "L2466_2025"] = Field(
+    law: Literal["CST", "L2466_2025"] = Field(
         default="CST",
-        description="CST, L50_1990 (cesantías e intereses, art. 99) o L2466_2025 (reforma).",
+        description="CST (Código Sustantivo del Trabajo) o L2466_2025 (reforma laboral de 2025).",
     )
 
 

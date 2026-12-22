@@ -113,8 +113,10 @@ def calculate_settlement(data: SettlementInput) -> SettlementResult:
                 days=Decimal(cesantias_days),
                 base=pesos(cesantias),
                 amount=pesos(interest),
-                formula="cesantías × días × 12% / 360",
-                legal_basis=["L50_1990-99"],
+                # Ley 52 de 1975, art. 1. The Senate base does not publish that law, so it
+                # is named in the formula instead of cited as a corpus article.
+                formula="cesantías × días × 12% / 360 (Ley 52 de 1975)",
+                legal_basis=[],
             )
         )
         prima = base * prima_days / 360

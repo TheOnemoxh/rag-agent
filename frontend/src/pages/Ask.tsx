@@ -18,7 +18,6 @@ export const EXAMPLES = [
 
 const LAWS: Record<string, string> = {
   CST: 'del Código Sustantivo del Trabajo',
-  L50_1990: 'de la Ley 50 de 1990',
   L2466_2025: 'de la Ley 2466 de 2025',
 }
 

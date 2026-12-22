@@ -52,7 +52,7 @@ def test_settlement_minimum_wage_includes_transport_allowance():
         "Vacaciones no disfrutadas": Decimal("326219"),
     }
     assert result.total == Decimal("1314187")
-    assert {"CST-249", "CST-306", "CST-186", "L50_1990-99"} <= {
+    assert {"CST-249", "CST-306", "CST-186"} <= {
         label for item in result.items for label in item.legal_basis
     }
 

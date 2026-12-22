@@ -1,0 +1,67 @@
+name: Refresh corpus
+
+# Downloads the official texts listed in backend/laboral/corpus/sources.yaml, archives the raw
+# pages on refs/snapshots/corpus-raw (so parser changes can be checked against them) and
+# commits the rebuilt JSON snapshot when it changed.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/corpus.yml
+      - backend/laboral/corpus/**
+
+permissions:
+  contents: write
+
+concurrency:
+  group: corpus
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+
+      - name: Download the official pages
+        id: fetch
+        continue-on-error: true
+        run: uv run laboral corpus fetch --raw-dir data/raw
+
+      - name: Archive the raw pages
+        if: hashFiles('backend/data/raw/**') != ''
+        working-directory: backend/data/raw
+        run: |
+          find . -type f | sort
+          git init -q -b snapshot
+          git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
+            commit -q -m "Raw pages $(date -u +%F)"
+          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            HEAD:refs/snapshots/corpus-raw
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Build the JSON snapshot
+        run: uv run laboral corpus build --raw-dir data/raw
+
+      - name: Commit it if it changed
+        working-directory: .
+        run: |
+          git add backend/data/corpus
+          if git diff --cached --quiet; then echo "corpus unchanged"; exit 0; fi
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
+            commit -q -m "Refresh corpus snapshot ($(date -u +%F))"
+          git push
+
+      - name: Fail if a source could not be downloaded
+        if: steps.fetch.outcome == 'failure'
+        run: exit 1

@@ -1,0 +1,2684 @@
+{
+ "generated_at": "2026-12-22T13:48:16+00:00",
+ "embedding_model": "jinaai/jina-embeddings-v2-base-es",
+ "corpus": {
+  "CST": 491,
+  "L2466_2025": 52
+ },
+ "questions": 56,
+ "strategies": {
+  "vector": {
+   "recall@1": 0.598,
+   "recall@3": 0.795,
+   "recall@5": 0.866,
+   "recall@10": 0.926,
+   "mrr": 0.727,
+   "ndcg@10": 0.77,
+   "latency_ms": 55.228
+  },
+  "fulltext": {
+   "recall@1": 0.196,
+   "recall@3": 0.375,
+   "recall@5": 0.464,
+   "recall@10": 0.518,
+   "mrr": 0.307,
+   "ndcg@10": 0.359,
+   "latency_ms": 15.001
+  },
+  "hybrid": {
+   "recall@1": 0.5,
+   "recall@3": 0.795,
+   "recall@5": 0.848,
+   "recall@10": 0.926,
+   "mrr": 0.661,
+   "ndcg@10": 0.723,
+   "latency_ms": 69.241
+  },
+  "vector_exact": {
+   "recall@1": 0.634,
+   "recall@3": 0.812,
+   "recall@5": 0.884,
+   "recall@10": 0.926,
+   "mrr": 0.752,
+   "ndcg@10": 0.789,
+   "latency_ms": 55.039
+  }
+ },
+ "per_question": [
+  {
+   "id": "c01",
+   "question": "¿Qué se necesita para que exista un contrato de trabajo?",
+   "expected": [
+    "CST-23"
+   ],
+   "vector": {
+    "top5": [
+     "CST-42",
+     "CST-23",
+     "CST-39",
+     "CST-55",
+     "CST-41"
+    ],
+    "rank": 2
+   },
+   "fulltext": {
+    "top5": [
+     "CST-47",
+     "CST-39",
+     "CST-60",
+     "CST-23",
+     "CST-57"
+    ],
+    "rank": 4
+   },
+   "hybrid": {
+    "top5": [
+     "CST-23",
+     "CST-39",
+     "CST-42",
+     "CST-55",
+     "CST-41"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-42",
+     "CST-23",
+     "CST-39",
+     "CST-55",
+     "CST-41"
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "id": "c02",
+   "question": "Trabajo sin contrato firmado, solo de palabra. ¿Igual tengo contrato de trabajo?",
+   "expected": [
+    "CST-24",
+    "CST-37"
+   ],
+   "vector": {
+    "top5": [
+     "CST-37",
+     "CST-39",
+     "CST-42",
+     "CST-98",
+     "CST-31"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-47",
+     "CST-39",
+     "CST-60",
+     "L2466_2025-29",
+     "CST-57"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-39",
+     "CST-37",
+     "CST-42",
+     "CST-98",
+     "CST-31"
+    ],
+    "rank": 2
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-37",
+     "CST-39",
+     "CST-42",
+     "CST-98",
+     "CST-31"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "c03",
+   "question": "¿Qué es un contrato de trabajo según la ley colombiana?",
+   "expected": [
+    "CST-22"
+   ],
+   "vector": {
+    "top5": [
+     "L2466_2025-37",
+     "L2466_2025-4",
+     "L2466_2025-1",
+     "CST-23",
+     "CST-22"
+    ],
+    "rank": 5
+   },
+   "fulltext": {
+    "top5": [
+     "CST-47",
+     "CST-39",
+     "CST-57",
+     "CST-60",
+     "L2466_2025-29"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-39",
+     "L2466_2025-37",
+     "L2466_2025-4",
+     "L2466_2025-1",
+     "CST-23"
+    ],
+    "rank": 6
+   },
+   "vector_exact": {
+    "top5": [
+     "L2466_2025-37",
+     "L2466_2025-4",
+     "L2466_2025-1",
+     "CST-23",
+     "CST-22"
+    ],
+    "rank": 5
+   }
+  },
+  {
+   "id": "c04",
+   "question": "¿Cuánto tiempo máximo puede durar un contrato a término fijo y cuántas veces se puede renovar?",
+   "expected": [
+    "CST-46"
+   ],
+   "vector": {
+    "top5": [
+     "CST-46",
+     "CST-78",
+     "CST-45",
+     "CST-87",
+     "CST-47"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-46",
+     "CST-47",
+     "CST-64",
+     "CST-78",
+     "CST-39"
+    ],
+    "rank": 1
+   },
+   "hybrid": {
+    "top5": [
+     "CST-46",
+     "CST-47",
+     "CST-78",
+     "CST-45",
+     "CST-87"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-46",
+     "CST-78",
+     "CST-45",
+     "CST-87",
+     "CST-47"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "c05",
+   "question": "Si mi contrato no dice cuánto dura, ¿qué tipo de contrato tengo?",
+   "expected": [
+    "CST-47"
+   ],
+   "vector": {
+    "top5": [
+     "CST-46",
+     "CST-45",
+     "CST-87",
+     "CST-47",
+     "CST-65"
+    ],
+    "rank": 4
+   },
+   "fulltext": {
+    "top5": [
+     "CST-46",
+     "CST-39",
+     "CST-64",
+     "CST-47",
+     "CST-267"
+    ],
+    "rank": 4
+   },
+   "hybrid": {
+    "top5": [
+     "CST-46",
+     "CST-39",
+     "CST-45",
+     "CST-87",
+     "CST-47"
+    ],
+    "rank": 5
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-46",
+     "CST-45",
+     "CST-87",
+     "CST-47",
+     "CST-65"
+    ],
+    "rank": 4
+   }
+  },
+  {
+   "id": "c06",
+   "question": "¿Con cuánta anticipación me deben avisar que no me renuevan el contrato a término fijo?",
+   "expected": [
+    "CST-46"
+   ],
+   "vector": {
+    "top5": [
+     "CST-46",
+     "CST-478",
+     "CST-47",
+     "CST-65",
+     "CST-466"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-46",
+     "CST-47",
+     "CST-64",
+     "CST-39",
+     "CST-41"
+    ],
+    "rank": 1
+   },
+   "hybrid": {
+    "top5": [
+     "CST-46",
+     "CST-47",
+     "CST-478",
+     "CST-65",
+     "CST-466"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-46",
+     "CST-478",
+     "CST-47",
+     "CST-65",
+     "CST-466"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "p01",
+   "question": "¿Cuánto puede durar el periodo de prueba?",
+   "expected": [
+    "CST-78"
+   ],
+   "vector": {
+    "top5": [
+     "CST-78",
+     "CST-79",
+     "CST-76",
+     "CST-112",
+     "CST-478"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-78",
+     "CST-241A",
+     "CST-79",
+     "CST-134",
+     "CST-80"
+    ],
+    "rank": 1
+   },
+   "hybrid": {
+    "top5": [
+     "CST-78",
+     "CST-79",
+     "CST-80",
+     "CST-76",
+     "CST-112"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-78",
+     "CST-79",
+     "CST-76",
+     "CST-112",
+     "CST-478"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "p02",
+   "question": "Tengo un contrato a término fijo de seis meses. ¿Cuánto puede durar el periodo de prueba?",
+   "expected": [
+    "CST-78"
+   ],
+   "vector": {
+    "top5": [
+     "CST-78",
+     "CST-46",
+     "CST-79",
+     "CST-76",
+     "CST-88"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-46",
+     "CST-78",
+     "CST-47",
+     "CST-64",
+     "CST-88"
+    ],
+    "rank": 2
+   },
+   "hybrid": {
+    "top5": [
+     "CST-78",
+     "CST-46",
+     "CST-79",
+     "CST-76",
+     "CST-88"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-78",
+     "CST-46",
+     "CST-79",
+     "CST-76",
+     "CST-88"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "p03",
+   "question": "¿El periodo de prueba tiene que quedar por escrito?",
+   "expected": [
+    "CST-77"
+   ],
+   "vector": {
+    "top5": [
+     "CST-77",
+     "CST-79",
+     "CST-78",
+     "CST-76",
+     "CST-80"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-241A",
+     "CST-78",
+     "CST-134",
+     "CST-79",
+     "CST-80"
+    ],
+    "rank": 9
+   },
+   "hybrid": {
+    "top5": [
+     "CST-79",
+     "CST-78",
+     "CST-80",
+     "CST-77",
+     "CST-76"
+    ],
+    "rank": 4
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-77",
+     "CST-79",
+     "CST-78",
+     "CST-76",
+     "CST-80"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "p04",
+   "question": "¿Me pueden echar durante el periodo de prueba sin pagarme indemnización?",
+   "expected": [
+    "CST-80"
+   ],
+   "vector": {
+    "top5": [
+     "CST-281",
+     "CST-65",
+     "CST-80",
+     "CST-79",
+     "CST-328"
+    ],
+    "rank": 3
+   },
+   "fulltext": {
+    "top5": [
+     "CST-65",
+     "CST-134",
+     "CST-78",
+     "CST-241A",
+     "CST-64"
+    ],
+    "rank": 8
+   },
+   "hybrid": {
+    "top5": [
+     "CST-65",
+     "CST-78",
+     "CST-281",
+     "CST-80",
+     "CST-79"
+    ],
+    "rank": 4
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-281",
+     "CST-65",
+     "CST-80",
+     "CST-79",
+     "CST-328"
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "id": "t01",
+   "question": "¿Cuánto me pagan de indemnización si me despiden sin justa causa?",
+   "expected": [
+    "CST-64"
+   ],
+   "vector": {
+    "top5": [
+     "CST-64",
+     "CST-65",
+     "CST-410",
+     "CST-328",
+     "CST-62"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-64",
+     "CST-65",
+     "CST-267",
+     "CST-408",
+     "CST-173"
+    ],
+    "rank": 1
+   },
+   "hybrid": {
+    "top5": [
+     "CST-64",
+     "CST-65",
+     "CST-408",
+     "CST-267",
+     "CST-410"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-64",
+     "CST-65",
+     "CST-410",
+     "CST-328",
+     "CST-62"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "t02",
+   "question": "¿Cuáles son las justas causas para que el empleador termine el contrato?",
+   "expected": [
+    "CST-62"
+   ],
+   "vector": {
+    "top5": [
+     "CST-62",
+     "CST-410",
+     "CST-64",
+     "CST-61",
+     "CST-47"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-47",
+     "CST-64",
+     "CST-46",
+     "CST-51",
+     "CST-62"
+    ],
+    "rank": 5
+   },
+   "hybrid": {
+    "top5": [
+     "CST-64",
+     "CST-47",
+     "CST-62",
+     "CST-410",
+     "CST-61"
+    ],
+    "rank": 3
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-62",
+     "CST-410",
+     "CST-64",
+     "CST-61",
+     "CST-47"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "t03",
+   "question": "¿De qué formas termina un contrato de trabajo?",
+   "expected": [
+    "CST-61"
+   ],
+   "vector": {
+    "top5": [
+     "CST-61",
+     "CST-47",
+     "CST-46",
+     "CST-65",
+     "CST-436"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-47",
+     "CST-46",
+     "CST-39",
+     "CST-51",
+     "L2466_2025-29"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-47",
+     "CST-46",
+     "CST-61",
+     "CST-65",
+     "CST-436"
+    ],
+    "rank": 3
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-61",
+     "CST-47",
+     "CST-46",
+     "CST-65",
+     "CST-436"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "t04",
+   "question": "Me liquidaron tarde, varios meses después de salir. ¿Me tienen que pagar algo por la demora?",
+   "expected": [
+    "CST-65"
+   ],
+   "vector": {
+    "top5": [
+     "CST-65",
+     "CST-298",
+     "CST-281",
+     "CST-134",
+     "CST-253"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-65",
+     "CST-134",
+     "CST-138",
+     "CST-292",
+     "CST-298"
+    ],
+    "rank": 1
+   },
+   "hybrid": {
+    "top5": [
+     "CST-65",
+     "CST-134",
+     "CST-298",
+     "CST-281",
+     "CST-253"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-65",
+     "CST-298",
+     "CST-281",
+     "CST-134",
+     "CST-253"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "t05",
+   "question": "Estoy embarazada, ¿me pueden despedir?",
+   "expected": [
+    "CST-239"
+   ],
+   "vector": {
+    "top5": [
+     "CST-239",
+     "CST-240",
+     "CST-241",
+     "CST-236",
+     "CST-59"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-241A",
+     "CST-240",
+     "CST-239",
+     "CST-59",
+     "CST-69"
+    ],
+    "rank": 3
+   },
+   "hybrid": {
+    "top5": [
+     "CST-239",
+     "CST-240",
+     "CST-59",
+     "CST-241A",
+     "CST-241"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-239",
+     "CST-240",
+     "CST-241",
+     "CST-236",
+     "CST-59"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "t06",
+   "question": "¿Qué necesita el empleador para despedir a una trabajadora en embarazo o lactancia?",
+   "expected": [
+    "CST-240"
+   ],
+   "vector": {
+    "top5": [
+     "CST-239",
+     "CST-240",
+     "CST-236",
+     "CST-57",
+     "CST-59"
+    ],
+    "rank": 2
+   },
+   "fulltext": {
+    "top5": [
+     "CST-60",
+     "CST-47",
+     "CST-51",
+     "CST-162",
+     "CST-240"
+    ],
+    "rank": 5
+   },
+   "hybrid": {
+    "top5": [
+     "CST-240",
+     "CST-239",
+     "CST-236",
+     "CST-57",
+     "CST-59"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-239",
+     "CST-240",
+     "CST-236",
+     "CST-57",
+     "CST-59"
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "id": "w01",
+   "question": "¿Qué pagos cuentan como salario?",
+   "expected": [
+    "CST-127"
+   ],
+   "vector": {
+    "top5": [
+     "CST-134",
+     "CST-174",
+     "CST-128",
+     "CST-218",
+     "CST-133"
+    ],
+    "rank": 10
+   },
+   "fulltext": {
+    "top5": [
+     "CST-64",
+     "CST-65",
+     "CST-134",
+     "L2466_2025-64",
+     "CST-129"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-134",
+     "CST-65",
+     "CST-174",
+     "CST-128",
+     "CST-218"
+    ],
+    "rank": 10
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-134",
+     "CST-174",
+     "CST-128",
+     "CST-218",
+     "CST-133"
+    ],
+    "rank": 10
+   }
+  },
+  {
+   "id": "w02",
+   "question": "¿Las bonificaciones ocasionales y los viáticos son salario?",
+   "expected": [
+    "CST-128"
+   ],
+   "vector": {
+    "top5": [
+     "CST-130",
+     "CST-128",
+     "CST-192",
+     "CST-133",
+     "CST-174"
+    ],
+    "rank": 2
+   },
+   "fulltext": {
+    "top5": [
+     "CST-64",
+     "CST-128",
+     "CST-129",
+     "CST-130",
+     "CST-132"
+    ],
+    "rank": 2
+   },
+   "hybrid": {
+    "top5": [
+     "CST-130",
+     "CST-128",
+     "CST-132",
+     "CST-192",
+     "CST-133"
+    ],
+    "rank": 2
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-130",
+     "CST-128",
+     "CST-192",
+     "CST-133",
+     "CST-174"
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "id": "w03",
+   "question": "¿Qué es el salario integral y desde cuánto se puede pactar?",
+   "expected": [
+    "CST-132"
+   ],
+   "vector": {
+    "top5": [
+     "CST-141",
+     "CST-132",
+     "CST-64",
+     "CST-174",
+     "CST-189"
+    ],
+    "rank": 2
+   },
+   "fulltext": {
+    "top5": [
+     "CST-64",
+     "CST-129",
+     "CST-132",
+     "CST-113",
+     "CST-59"
+    ],
+    "rank": 3
+   },
+   "hybrid": {
+    "top5": [
+     "CST-132",
+     "CST-64",
+     "CST-141",
+     "CST-174",
+     "CST-189"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-141",
+     "CST-132",
+     "CST-64",
+     "CST-174",
+     "CST-189"
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "id": "w04",
+   "question": "¿Cada cuánto me deben pagar el sueldo?",
+   "expected": [
+    "CST-134"
+   ],
+   "vector": {
+    "top5": [
+     "CST-134",
+     "CST-65",
+     "CST-174",
+     "CST-306",
+     "CST-249"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-65",
+     "CST-134",
+     "CST-138",
+     "CST-212",
+     "CST-300"
+    ],
+    "rank": 2
+   },
+   "hybrid": {
+    "top5": [
+     "CST-134",
+     "CST-65",
+     "CST-174",
+     "CST-306",
+     "CST-249"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-134",
+     "CST-65",
+     "CST-174",
+     "CST-306",
+     "CST-249"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "w05",
+   "question": "¿Qué es el salario mínimo?",
+   "expected": [
+    "CST-145"
+   ],
+   "vector": {
+    "top5": [
+     "CST-145",
+     "CST-147",
+     "CST-146",
+     "CST-65",
+     "CST-64"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-81",
+     "CST-64",
+     "CST-394",
+     "CST-129",
+     "CST-132"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-64",
+     "CST-132",
+     "CST-145",
+     "CST-147",
+     "CST-146"
+    ],
+    "rank": 3
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-145",
+     "CST-147",
+     "CST-146",
+     "CST-65",
+     "CST-64"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "j01",
+   "question": "¿Cuántas horas a la semana es la jornada máxima legal?",
+   "expected": [
+    "CST-161"
+   ],
+   "vector": {
+    "top5": [
+     "CST-161",
+     "CST-165",
+     "L2466_2025-13",
+     "CST-167",
+     "CST-166"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-161",
+     "CST-108",
+     "CST-236",
+     "CST-147",
+     "CST-162"
+    ],
+    "rank": 1
+   },
+   "hybrid": {
+    "top5": [
+     "CST-161",
+     "CST-165",
+     "L2466_2025-13",
+     "CST-167",
+     "CST-166"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-161",
+     "CST-165",
+     "L2466_2025-13",
+     "CST-167",
+     "CST-166"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "j02",
+   "question": "¿Desde qué hora se considera trabajo nocturno?",
+   "expected": [
+    "CST-160"
+   ],
+   "vector": {
+    "top5": [
+     "CST-160",
+     "CST-169",
+     "CST-161",
+     "CST-167",
+     "CST-168"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-162",
+     "CST-161",
+     "CST-60",
+     "L2466_2025-29",
+     "CST-47"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-161",
+     "CST-160",
+     "CST-162",
+     "CST-169",
+     "CST-167"
+    ],
+    "rank": 2
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-160",
+     "CST-169",
+     "CST-161",
+     "CST-167",
+     "CST-168"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "j03",
+   "question": "¿Cuánto me deben pagar de más por las horas extras?",
+   "expected": [
+    "CST-168"
+   ],
+   "vector": {
+    "top5": [
+     "CST-162",
+     "CST-168",
+     "L2466_2025-13",
+     "CST-159",
+     "CST-165"
+    ],
+    "rank": 2
+   },
+   "fulltext": {
+    "top5": [
+     "CST-65",
+     "CST-108",
+     "CST-134",
+     "CST-162",
+     "CST-161"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-162",
+     "CST-134",
+     "CST-168",
+     "L2466_2025-13",
+     "CST-159"
+    ],
+    "rank": 3
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-162",
+     "CST-168",
+     "L2466_2025-13",
+     "CST-159",
+     "CST-165"
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "id": "j04",
+   "question": "¿Qué es el trabajo suplementario?",
+   "expected": [
+    "CST-159"
+   ],
+   "vector": {
+    "top5": [
+     "CST-159",
+     "CST-162",
+     "L2466_2025-13",
+     "CST-167",
+     "CST-164"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-60",
+     "CST-162",
+     "L2466_2025-29",
+     "CST-47",
+     "CST-179"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-162",
+     "CST-159",
+     "L2466_2025-13",
+     "CST-167",
+     "CST-164"
+    ],
+    "rank": 2
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-159",
+     "CST-162",
+     "L2466_2025-13",
+     "CST-167",
+     "CST-164"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "j05",
+   "question": "¿Tengo derecho a descansar el domingo?",
+   "expected": [
+    "CST-172"
+   ],
+   "vector": {
+    "top5": [
+     "CST-185",
+     "CST-181",
+     "CST-182",
+     "CST-180",
+     "CST-177"
+    ],
+    "rank": null
+   },
+   "fulltext": {
+    "top5": [
+     "CST-179",
+     "CST-177",
+     "CST-181",
+     "CST-180",
+     "CST-185"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-181",
+     "CST-180",
+     "CST-177",
+     "CST-179",
+     "CST-185"
+    ],
+    "rank": null
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-185",
+     "CST-181",
+     "CST-182",
+     "CST-180",
+     "CST-177"
+    ],
+    "rank": null
+   }
+  },
+  {
+   "id": "j06",
+   "question": "Me toca trabajar domingos y festivos. ¿Cuánto me deben pagar por eso?",
+   "expected": [
+    "CST-179"
+   ],
+   "vector": {
+    "top5": [
+     "CST-185",
+     "CST-173",
+     "CST-177",
+     "CST-181",
+     "CST-174"
+    ],
+    "rank": 6
+   },
+   "fulltext": {
+    "top5": [
+     "CST-60",
+     "L2466_2025-29",
+     "CST-47",
+     "CST-65",
+     "CST-23"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-185",
+     "CST-173",
+     "CST-177",
+     "CST-65",
+     "CST-181"
+    ],
+    "rank": 7
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-185",
+     "CST-173",
+     "CST-177",
+     "CST-181",
+     "CST-174"
+    ],
+    "rank": 6
+   }
+  },
+  {
+   "id": "j07",
+   "question": "¿Cuáles son los días festivos de descanso obligatorio en Colombia?",
+   "expected": [
+    "CST-177"
+   ],
+   "vector": {
+    "top5": [
+     "CST-177",
+     "CST-181",
+     "CST-185",
+     "CST-179",
+     "CST-186"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-179",
+     "CST-177",
+     "CST-173",
+     "CST-108",
+     "CST-174"
+    ],
+    "rank": 2
+   },
+   "hybrid": {
+    "top5": [
+     "CST-177",
+     "CST-179",
+     "CST-181",
+     "CST-173",
+     "CST-185"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-177",
+     "CST-181",
+     "CST-185",
+     "CST-179",
+     "CST-186"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "j08",
+   "question": "¿Qué es la jornada ordinaria de trabajo?",
+   "expected": [
+    "CST-158"
+   ],
+   "vector": {
+    "top5": [
+     "CST-158",
+     "CST-161",
+     "CST-179",
+     "CST-172",
+     "CST-180"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-161",
+     "CST-60",
+     "L2466_2025-29",
+     "CST-47",
+     "CST-179"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-161",
+     "CST-158",
+     "CST-179",
+     "CST-172",
+     "CST-180"
+    ],
+    "rank": 2
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-158",
+     "CST-161",
+     "CST-179",
+     "CST-172",
+     "CST-180"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "v01",
+   "question": "¿Cuántos días de vacaciones tengo por año trabajado?",
+   "expected": [
+    "CST-186"
+   ],
+   "vector": {
+    "top5": [
+     "CST-186",
+     "CST-102",
+     "CST-190",
+     "CST-177",
+     "CST-161"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-64",
+     "CST-47",
+     "CST-60",
+     "CST-179",
+     "L2466_2025-29"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-179",
+     "CST-186",
+     "CST-102",
+     "CST-190",
+     "CST-177"
+    ],
+    "rank": 2
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-186",
+     "CST-102",
+     "CST-190",
+     "CST-177",
+     "CST-161"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "v02",
+   "question": "¿Quién decide cuándo salgo a vacaciones y con cuánto aviso?",
+   "expected": [
+    "CST-187"
+   ],
+   "vector": {
+    "top5": [
+     "CST-187",
+     "CST-192",
+     "CST-177",
+     "CST-236",
+     "CST-191"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-102",
+     "CST-187",
+     "CST-190",
+     "CST-52",
+     "CST-189"
+    ],
+    "rank": 2
+   },
+   "hybrid": {
+    "top5": [
+     "CST-187",
+     "CST-192",
+     "CST-189",
+     "CST-177",
+     "CST-236"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-187",
+     "CST-192",
+     "CST-177",
+     "CST-236",
+     "CST-191"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "v03",
+   "question": "¿Me pueden pagar las vacaciones en plata en vez de darme el descanso?",
+   "expected": [
+    "CST-189"
+   ],
+   "vector": {
+    "top5": [
+     "CST-189",
+     "CST-134",
+     "CST-174",
+     "CST-177",
+     "CST-180"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-179",
+     "CST-65",
+     "CST-238",
+     "CST-108",
+     "CST-177"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-177",
+     "CST-189",
+     "CST-134",
+     "CST-174",
+     "CST-180"
+    ],
+    "rank": 2
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-189",
+     "CST-134",
+     "CST-174",
+     "CST-177",
+     "CST-180"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "v04",
+   "question": "¿Puedo acumular vacaciones de varios años?",
+   "expected": [
+    "CST-190"
+   ],
+   "vector": {
+    "top5": [
+     "CST-190",
+     "CST-102",
+     "CST-186",
+     "CST-187",
+     "CST-310"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-190",
+     "CST-171",
+     "CST-267",
+     "CST-187",
+     "CST-102"
+    ],
+    "rank": 1
+   },
+   "hybrid": {
+    "top5": [
+     "CST-190",
+     "CST-187",
+     "CST-102",
+     "CST-267",
+     "CST-186"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-190",
+     "CST-102",
+     "CST-186",
+     "CST-187",
+     "CST-310"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "v05",
+   "question": "¿Con qué salario se pagan las vacaciones?",
+   "expected": [
+    "CST-192"
+   ],
+   "vector": {
+    "top5": [
+     "CST-192",
+     "CST-189",
+     "CST-177",
+     "CST-310",
+     "CST-102"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-64",
+     "CST-65",
+     "CST-134",
+     "CST-129",
+     "CST-132"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-134",
+     "CST-192",
+     "CST-189",
+     "CST-177",
+     "CST-310"
+    ],
+    "rank": 2
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-192",
+     "CST-189",
+     "CST-177",
+     "CST-310",
+     "CST-102"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "b01",
+   "question": "¿Qué son las cesantías y cuánto me corresponden?",
+   "expected": [
+    "CST-249"
+   ],
+   "vector": {
+    "top5": [
+     "CST-252",
+     "CST-310",
+     "CST-253",
+     "CST-102",
+     "CST-249"
+    ],
+    "rank": 5
+   },
+   "fulltext": {
+    "top5": [
+     "L2466_2025-64",
+     "CST-252",
+     "CST-256",
+     "CST-69",
+     "CST-102"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-252",
+     "CST-102",
+     "CST-69",
+     "CST-256",
+     "CST-310"
+    ],
+    "rank": 8
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-252",
+     "CST-310",
+     "CST-253",
+     "CST-102",
+     "CST-249"
+    ],
+    "rank": 5
+   }
+  },
+  {
+   "id": "b02",
+   "question": "¿Con qué salario se liquidan las cesantías?",
+   "expected": [
+    "CST-253"
+   ],
+   "vector": {
+    "top5": [
+     "CST-253",
+     "CST-252",
+     "CST-310",
+     "CST-57",
+     "CST-132"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "L2466_2025-64",
+     "CST-64",
+     "CST-252",
+     "CST-129",
+     "CST-132"
+    ],
+    "rank": 6
+   },
+   "hybrid": {
+    "top5": [
+     "CST-252",
+     "L2466_2025-64",
+     "CST-253",
+     "CST-310",
+     "CST-57"
+    ],
+    "rank": 3
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-253",
+     "CST-252",
+     "CST-310",
+     "CST-57",
+     "CST-132"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "b04",
+   "question": "¿Cuándo pagan la prima de servicios y cuánto es?",
+   "expected": [
+    "CST-306"
+   ],
+   "vector": {
+    "top5": [
+     "CST-306",
+     "CST-252",
+     "CST-249",
+     "CST-310",
+     "CST-292"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-64",
+     "CST-306",
+     "L2466_2025-45",
+     "CST-65",
+     "CST-308"
+    ],
+    "rank": 2
+   },
+   "hybrid": {
+    "top5": [
+     "CST-306",
+     "CST-308",
+     "CST-252",
+     "CST-249",
+     "CST-65"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-306",
+     "CST-252",
+     "CST-249",
+     "CST-310",
+     "CST-292"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "b05",
+   "question": "¿Me pueden prestar o adelantar las cesantías antes de que termine el contrato?",
+   "expected": [
+    "CST-254"
+   ],
+   "vector": {
+    "top5": [
+     "CST-254",
+     "CST-256",
+     "CST-255",
+     "CST-79",
+     "CST-252"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-46",
+     "CST-47",
+     "CST-64",
+     "CST-39",
+     "CST-78"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-46",
+     "CST-254",
+     "CST-256",
+     "CST-255",
+     "CST-79"
+    ],
+    "rank": 2
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-254",
+     "CST-256",
+     "CST-255",
+     "CST-79",
+     "CST-252"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "b06",
+   "question": "¿Tengo derecho a que me den dotación de calzado y ropa de trabajo?",
+   "expected": [
+    "CST-230"
+   ],
+   "vector": {
+    "top5": [
+     "CST-230",
+     "CST-233",
+     "CST-232",
+     "CST-283",
+     "CST-486"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-47",
+     "CST-60",
+     "L2466_2025-4",
+     "L2466_2025-29",
+     "CST-179"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-230",
+     "CST-233",
+     "CST-232",
+     "CST-283",
+     "CST-486"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-230",
+     "CST-233",
+     "CST-232",
+     "CST-283",
+     "CST-486"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "b07",
+   "question": "¿Cuántas semanas dura la licencia de maternidad?",
+   "expected": [
+    "CST-236"
+   ],
+   "vector": {
+    "top5": [
+     "CST-236",
+     "CST-239",
+     "CST-57",
+     "CST-237",
+     "CST-238"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-236",
+     "CST-239",
+     "CST-57",
+     "CST-279",
+     "CST-161"
+    ],
+    "rank": 1
+   },
+   "hybrid": {
+    "top5": [
+     "CST-236",
+     "CST-239",
+     "CST-57",
+     "CST-237",
+     "CST-238"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-236",
+     "CST-239",
+     "CST-57",
+     "CST-237",
+     "CST-238"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "d01",
+   "question": "¿Cuáles son las obligaciones del empleador con el trabajador?",
+   "expected": [
+    "CST-57"
+   ],
+   "vector": {
+    "top5": [
+     "CST-57",
+     "CST-56",
+     "CST-58",
+     "CST-69",
+     "CST-483"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-51",
+     "CST-60",
+     "CST-47",
+     "CST-162",
+     "L2466_2025-29"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-57",
+     "CST-56",
+     "CST-58",
+     "CST-69",
+     "CST-483"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-57",
+     "CST-56",
+     "CST-58",
+     "CST-69",
+     "CST-483"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "d02",
+   "question": "¿Qué le está prohibido hacer al empleador?",
+   "expected": [
+    "CST-59"
+   ],
+   "vector": {
+    "top5": [
+     "CST-126",
+     "CST-59",
+     "CST-60",
+     "CST-379",
+     "CST-149"
+    ],
+    "rank": 2
+   },
+   "fulltext": {
+    "top5": [
+     "CST-51",
+     "CST-62",
+     "CST-69",
+     "CST-59",
+     "CST-60"
+    ],
+    "rank": 4
+   },
+   "hybrid": {
+    "top5": [
+     "CST-60",
+     "CST-59",
+     "CST-126",
+     "CST-379",
+     "CST-149"
+    ],
+    "rank": 2
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-126",
+     "CST-59",
+     "CST-60",
+     "CST-379",
+     "CST-149"
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "id": "d03",
+   "question": "¿Cuáles son las obligaciones del trabajador?",
+   "expected": [
+    "CST-58"
+   ],
+   "vector": {
+    "top5": [
+     "CST-57",
+     "CST-58",
+     "CST-483",
+     "CST-56",
+     "CST-476"
+    ],
+    "rank": 2
+   },
+   "fulltext": {
+    "top5": [
+     "CST-60",
+     "CST-47",
+     "L2466_2025-29",
+     "CST-162",
+     "CST-51"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-57",
+     "CST-58",
+     "CST-483",
+     "CST-56",
+     "CST-476"
+    ],
+    "rank": 2
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-57",
+     "CST-58",
+     "CST-483",
+     "CST-56",
+     "CST-476"
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "id": "d04",
+   "question": "¿Qué es el reglamento interno de trabajo?",
+   "expected": [
+    "CST-104"
+   ],
+   "vector": {
+    "top5": [
+     "CST-104",
+     "CST-115",
+     "CST-108",
+     "CST-119",
+     "CST-362"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-60",
+     "L2466_2025-29",
+     "CST-47",
+     "CST-23",
+     "CST-162"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-104",
+     "CST-115",
+     "CST-108",
+     "CST-119",
+     "CST-362"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-104",
+     "CST-115",
+     "CST-108",
+     "CST-119",
+     "CST-362"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "d05",
+   "question": "¿Qué procedimiento debe seguir la empresa antes de sancionarme?",
+   "expected": [
+    "CST-115"
+   ],
+   "vector": {
+    "top5": [
+     "CST-115",
+     "CST-466",
+     "CST-381",
+     "CST-380",
+     "CST-450"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "L2466_2025-45",
+     "CST-115",
+     "CST-300",
+     "CST-466",
+     "CST-81"
+    ],
+    "rank": 2
+   },
+   "hybrid": {
+    "top5": [
+     "CST-115",
+     "CST-466",
+     "CST-381",
+     "CST-380",
+     "CST-450"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-115",
+     "CST-466",
+     "CST-381",
+     "CST-380",
+     "CST-450"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "d06",
+   "question": "¿En cuánto tiempo prescriben mis derechos laborales si no los reclamo?",
+   "expected": [
+    "CST-488"
+   ],
+   "vector": {
+    "top5": [
+     "CST-488",
+     "CST-65",
+     "CST-466",
+     "CST-366",
+     "CST-267"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "L2466_2025-41",
+     "CST-81",
+     "CST-267",
+     "L2466_2025-4",
+     "CST-173"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-267",
+     "CST-488",
+     "CST-65",
+     "CST-466",
+     "CST-366"
+    ],
+    "rank": 2
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-488",
+     "CST-65",
+     "CST-466",
+     "CST-366",
+     "CST-267"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "a01",
+   "question": "¿Qué dice el artículo 64 del Código Sustantivo del Trabajo?",
+   "expected": [
+    "CST-64"
+   ],
+   "vector": {
+    "top5": [
+     "CST-108",
+     "CST-59",
+     "CST-60",
+     "CST-468",
+     "CST-62"
+    ],
+    "rank": 10
+   },
+   "fulltext": {
+    "top5": [
+     "CST-47",
+     "CST-60",
+     "L2466_2025-29",
+     "L2466_2025-4",
+     "CST-179"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-64",
+     "CST-60",
+     "CST-108",
+     "CST-59",
+     "CST-468"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-64",
+     "CST-108",
+     "CST-59",
+     "CST-60",
+     "CST-468"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "a02",
+   "question": "Muéstrame el artículo 249.",
+   "expected": [
+    "CST-249"
+   ],
+   "vector": {
+    "top5": [
+     "CST-251",
+     "CST-249",
+     "L2466_2025-48",
+     "CST-489",
+     "CST-299"
+    ],
+    "rank": 2
+   },
+   "fulltext": {
+    "top5": [
+     "CST-132",
+     "CST-342",
+     "L2466_2025-45",
+     "CST-163",
+     "CST-226"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-249",
+     "CST-251",
+     "L2466_2025-48",
+     "CST-489",
+     "CST-299"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-249",
+     "CST-251",
+     "L2466_2025-48",
+     "CST-489",
+     "CST-299"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "a03",
+   "question": "Art. 186 CST",
+   "expected": [
+    "CST-186"
+   ],
+   "vector": {
+    "top5": [
+     "CST-186",
+     "CST-286",
+     "CST-176",
+     "CST-220",
+     "CST-312"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-265"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-186",
+     "CST-286",
+     "CST-176",
+     "CST-220",
+     "CST-312"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-186",
+     "CST-286",
+     "CST-176",
+     "CST-220",
+     "CST-312"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "k01",
+   "question": "Me despidieron sin justa causa tras 3 años con contrato indefinido (del 1 de marzo de 2023 al 28 de febrero de 2026) y salario de $3.500.000. ¿Cuánto es la indemnización?",
+   "expected": [
+    "CST-64"
+   ],
+   "vector": {
+    "top5": [
+     "CST-64",
+     "CST-65",
+     "CST-328",
+     "CST-267",
+     "CST-62"
+    ],
+    "rank": 1
+   },
+   "fulltext": {
+    "top5": [
+     "CST-64",
+     "CST-47",
+     "CST-267",
+     "CST-46",
+     "CST-39"
+    ],
+    "rank": 1
+   },
+   "hybrid": {
+    "top5": [
+     "CST-64",
+     "CST-267",
+     "CST-47",
+     "CST-65",
+     "CST-328"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-64",
+     "CST-65",
+     "CST-328",
+     "CST-267",
+     "CST-62"
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "id": "k02",
+   "question": "Gano 2.500.000, entré el 1 de septiembre de 2023 y me despidieron sin justa causa el 30 de noviembre de 2025 con contrato indefinido. ¿Cuánto me deben de indemnización?",
+   "expected": [
+    "CST-64"
+   ],
+   "vector": {
+    "top5": [
+     "CST-65",
+     "CST-328",
+     "CST-267",
+     "CST-64",
+     "CST-252"
+    ],
+    "rank": 4
+   },
+   "fulltext": {
+    "top5": [
+     "CST-64",
+     "CST-47",
+     "CST-46",
+     "CST-39",
+     "L2466_2025-45"
+    ],
+    "rank": 1
+   },
+   "hybrid": {
+    "top5": [
+     "CST-64",
+     "CST-65",
+     "CST-47",
+     "CST-328",
+     "CST-267"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-65",
+     "CST-328",
+     "CST-267",
+     "CST-64",
+     "CST-252"
+    ],
+    "rank": 4
+   }
+  },
+  {
+   "id": "k03",
+   "question": "Ganaba $20.000.000 al mes con contrato indefinido desde el 1 de enero de 2020 y me despidieron sin justa causa el 30 de junio de 2026. ¿Cuánto me corresponde?",
+   "expected": [
+    "CST-64"
+   ],
+   "vector": {
+    "top5": [
+     "CST-65",
+     "CST-64",
+     "CST-267",
+     "CST-328",
+     "CST-252"
+    ],
+    "rank": 2
+   },
+   "fulltext": {
+    "top5": [
+     "CST-47",
+     "CST-64",
+     "CST-46",
+     "CST-39",
+     "CST-57"
+    ],
+    "rank": 2
+   },
+   "hybrid": {
+    "top5": [
+     "CST-64",
+     "CST-65",
+     "CST-267",
+     "CST-328",
+     "CST-252"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-65",
+     "CST-64",
+     "CST-267",
+     "CST-328",
+     "CST-252"
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "id": "k04",
+   "question": "Tenía contrato a término fijo hasta el 31 de diciembre de 2026, ganando $2.000.000, y me despidieron sin justa causa el 30 de abril de 2026. ¿Cuánto me deben de indemnización?",
+   "expected": [
+    "CST-64"
+   ],
+   "vector": {
+    "top5": [
+     "CST-65",
+     "CST-64",
+     "CST-298",
+     "CST-328",
+     "CST-267"
+    ],
+    "rank": 2
+   },
+   "fulltext": {
+    "top5": [
+     "CST-64",
+     "CST-46",
+     "CST-47",
+     "CST-39",
+     "CST-61"
+    ],
+    "rank": 1
+   },
+   "hybrid": {
+    "top5": [
+     "CST-64",
+     "CST-65",
+     "CST-47",
+     "CST-298",
+     "CST-328"
+    ],
+    "rank": 1
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-65",
+     "CST-64",
+     "CST-298",
+     "CST-328",
+     "CST-267"
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "id": "k05",
+   "question": "Gano el mínimo de 2026 y trabajé del 1 de enero al 30 de junio de 2026. Renuncié. ¿Cuánto me deben de liquidación?",
+   "expected": [
+    "CST-249",
+    "CST-306",
+    "CST-186"
+   ],
+   "vector": {
+    "top5": [
+     "CST-253",
+     "CST-65",
+     "CST-252",
+     "CST-279",
+     "CST-267"
+    ],
+    "rank": null
+   },
+   "fulltext": {
+    "top5": [
+     "CST-64",
+     "CST-60",
+     "L2466_2025-29",
+     "CST-47",
+     "L2466_2025-4"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-64",
+     "CST-253",
+     "CST-65",
+     "CST-252",
+     "CST-279"
+    ],
+    "rank": null
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-253",
+     "CST-65",
+     "CST-252",
+     "CST-279",
+     "CST-267"
+    ],
+    "rank": null
+   }
+  },
+  {
+   "id": "k06",
+   "question": "Gano $2.000.000 y trabajé del 1 de febrero de 2025 al 15 de diciembre de 2026. ¿Cuánto me deben de liquidación?",
+   "expected": [
+    "CST-249",
+    "CST-306",
+    "CST-186"
+   ],
+   "vector": {
+    "top5": [
+     "CST-65",
+     "CST-253",
+     "CST-252",
+     "CST-279",
+     "CST-402"
+    ],
+    "rank": null
+   },
+   "fulltext": {
+    "top5": [
+     "CST-64",
+     "CST-60",
+     "L2466_2025-29",
+     "CST-23",
+     "CST-47"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-64",
+     "CST-65",
+     "CST-253",
+     "CST-252",
+     "CST-279"
+    ],
+    "rank": null
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-65",
+     "CST-253",
+     "CST-252",
+     "CST-279",
+     "CST-402"
+    ],
+    "rank": null
+   }
+  },
+  {
+   "id": "k07",
+   "question": "Trabajé del 1 de marzo al 31 de octubre de 2026 con salario de $5.000.000 y ya disfruté 5 días de vacaciones. ¿Cuánto es mi liquidación final?",
+   "expected": [
+    "CST-249",
+    "CST-306",
+    "CST-186"
+   ],
+   "vector": {
+    "top5": [
+     "CST-253",
+     "CST-177",
+     "CST-310",
+     "CST-64",
+     "CST-192"
+    ],
+    "rank": 10
+   },
+   "fulltext": {
+    "top5": [
+     "CST-64",
+     "CST-179",
+     "CST-60",
+     "CST-51",
+     "CST-173"
+    ],
+    "rank": null
+   },
+   "hybrid": {
+    "top5": [
+     "CST-64",
+     "CST-253",
+     "CST-177",
+     "CST-310",
+     "CST-192"
+    ],
+    "rank": 10
+   },
+   "vector_exact": {
+    "top5": [
+     "CST-253",
+     "CST-177",
+     "CST-310",
+     "CST-64",
+     "CST-192"
+    ],
+    "rank": 10
+   }
+  }
+ ]
+}

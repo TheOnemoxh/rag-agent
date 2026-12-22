@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "claude/**"]
   pull_request:
 
 permissions:
@@ -79,6 +79,9 @@ jobs:
         run: uv run alembic upgrade head && uv run laboral ingest
       - name: Retrieval evaluation
         run: uv run laboral eval retrieval --output /tmp/retrieval.json --min-recall 0.85
+      - name: Print the report
+        if: always()
+        run: cat /tmp/retrieval.json || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

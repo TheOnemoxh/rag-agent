@@ -10,7 +10,9 @@
 
 It is a retrieval-augmented agent built without an agent framework: a hand-written tool loop over a provider-neutral interface (Claude, Gemini, or a no-model mode), hybrid search over the Código Sustantivo del Trabajo in PostgreSQL, answers streamed token by token, and an evaluation suite that runs in CI so a change to the prompt or the search cannot quietly make answers worse.
 
-<!-- demo GIF: docs/img/demo.gif -->
+![Laboral CO answering a severance question, citing the articles it used and opening one](docs/img/demo.gif)
+
+Live demo: **https://laboral.157-137-213-33.sslip.io** (answers by Gemini's free tier, with per-IP and daily token limits).
 
 ## Highlights
 

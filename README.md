@@ -16,14 +16,14 @@ It is a retrieval-augmented agent built without an agent framework: a hand-writt
 
 | Area | What it does | How |
 | --- | --- | --- |
-| **Corpus** | The official text, kept current | A [parser](backend/laboral/corpus/parser.py) for the Senate's consolidated codes: one record per article with its Libro > Título > Capítulo path, repeal status and the editorial "notas de vigencia"; snapshots are committed as JSON so ingestion never needs the network |
-| **Search** | Finds the right article for how people actually ask | Article-level chunks, multilingual embeddings in pgvector (HNSW) and Spanish full-text search with accent folding, fused with Reciprocal Rank Fusion; an explicit "artículo 64" in the question is matched exactly and weighted up |
+| **Corpus** | The official text, kept current | A [parser](backend/laboral/corpus/parser.py) for the Senate's consolidated pages: 491 CST articles plus Ley 2466 de 2025, each with its Título > Capítulo path, repeal status and "notas de vigencia". An [on-demand workflow](.github/workflows/corpus.yml) downloads the pages, archives them and commits the JSON snapshot, so ingestion never needs the network |
+| **Search** | Finds the right article for how people actually ask | Article-level chunks with Spanish embeddings (`jina-embeddings-v2-base-es`) in pgvector (HNSW), plus exact matching when the question names an article. Spanish full-text search and RRF fusion are implemented and evaluated too; the default was chosen by the numbers below |
 | **Agent** | Looks things up before it answers | A [tool loop](backend/laboral/agent.py) with six tools: search the law, read an article, compute final pay, compute severance, count business days with Colombian holidays, look up the minimum wage of any year |
 | **Citation check** | No invented articles | The agent may only cite articles its tools returned during that answer; anything else is stripped from the sources and shown struck through in the UI |
 | **Calculators** | Exact pesos | [Cesantías, interest, prima, vacations and art. 64 severance](backend/laboral/tools/calculators.py) on the 360-day commercial year, with the transport allowance rule and the minimum wage tables from 2020 to 2026; each line carries its formula and legal basis |
 | **Streaming** | Answers appear as they are written | Server-sent events carry tokens, tool calls, tool results and verified citations; the UI renders calculations as a payslip while the model is still writing |
 | **Providers** | Swap the model with one variable | Adapters for the Anthropic and Google SDKs behind one interface, with the provider's raw turns stored so conversations replay exactly; a no-model mode returns the most relevant articles when no key is configured or the daily budget is spent |
-| **Evaluation** | Quality you can measure | Retrieval metrics (recall@k, MRR, nDCG) per search strategy on 63 labelled questions, and an agent evaluation for citation recall, tool choice, exact amounts, refusals and LLM-judged faithfulness |
+| **Evaluation** | Quality you can measure | Retrieval metrics (recall@k, MRR, nDCG) per search strategy on 61 labelled questions, and an agent evaluation for citation recall, tool choice, exact amounts, refusals and LLM-judged faithfulness |
 | **Cost control** | Safe to leave public | Per-IP rate limits, question length caps, a daily token budget with automatic fallback, per-question cost and latency traces |
 
 ## Architecture
@@ -52,9 +52,24 @@ One question goes through the loop like this:
 
 ## Evaluation
 
-Run `laboral eval retrieval` and `laboral eval agent` (see [the dataset](backend/data/eval/dataset.yaml)). The retrieval gate in CI fails the build if hybrid recall@5 drops below 0.85.
+[The dataset](backend/data/eval/dataset.yaml) has 61 questions written the way people ask them ("me despidieron sin justa causa tras 3 años..."), each labelled with the articles a correct answer must rest on, plus calculation cases with amounts worked out by hand and out-of-scope prompts the agent should decline.
 
-<!-- results table: filled from data/eval/retrieval.json and agent.json -->
+**Retrieval** on the 56 questions with a labelled article, 543 articles in the index ([report](backend/data/eval/retrieval.json)):
+
+| Strategy | Recall@1 | Recall@5 | Recall@10 | MRR | nDCG@10 | p50 latency |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vectors | 0.60 | 0.87 | 0.93 | 0.73 | 0.77 | 55 ms |
+| Spanish full text | 0.20 | 0.46 | 0.52 | 0.31 | 0.36 | 15 ms |
+| Vectors + full text + exact article (RRF) | 0.50 | 0.85 | 0.93 | 0.66 | 0.72 | 69 ms |
+| **Vectors + exact article (default)** | **0.63** | **0.88** | **0.93** | **0.75** | **0.79** | 55 ms |
+
+What the numbers changed along the way:
+
+- The first run used `paraphrase-multilingual-MiniLM-L12-v2` and equal-weight fusion: hybrid recall@5 was **0.64**. Switching to a Spanish embedding model took vectors from 0.73 to 0.87.
+- Full-text search matches the stop-word-heavy way people ask ("¿cuántos días me tocan...?") poorly, and in an equal fusion it pushed correct vector hits down. Reducing its weight recovered recall@5 but still cost recall@1, so the agent searches with vectors plus the exact-article signal, and full text stays in the evaluation as a baseline.
+- Ley 2466 de 2025 repeats the text of the CST articles it rewrites; those 19 articles are dropped at build time because the consolidated CST already contains them.
+
+CI runs this evaluation against the real corpus and embedding model on every push and fails the build if recall@5 of the default strategy falls below 0.85. `laboral eval agent` scores answers end to end (citation recall, tool choice, exact amounts, refusals, LLM-judged faithfulness); it calls a paid or rate-limited model, so it runs on demand rather than in CI.
 
 ## Running it locally
 
@@ -108,6 +123,10 @@ backend/
   alembic/        database migrations
 frontend/         React app (ask, traces, evaluation)
 ```
+
+## Data source
+
+The law text comes from the consolidated pages published by the Secretaría General del Senado de la República. Ley 52 de 1975 (interest on cesantías) is not published there, so the calculators name it in the formula instead of citing it as an article.
 
 ## Disclaimer
 

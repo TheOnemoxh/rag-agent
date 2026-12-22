@@ -6,7 +6,7 @@ name: Refresh corpus
 on:
   workflow_dispatch:
   push:
-    branches: [claude/project-thread-czqfzv]
+    branches: [main]
     paths:
       - .github/workflows/corpus.yml
       - backend/laboral/corpus/**

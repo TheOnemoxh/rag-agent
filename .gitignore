@@ -11,3 +11,4 @@ htmlcov/
 node_modules/
 dist/
 backend/data/raw/
+node_modules/

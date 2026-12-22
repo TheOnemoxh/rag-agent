@@ -110,9 +110,11 @@ async def _exact_ranks(
 
 
 # An explicit "art. 64" in the question is a near-certain match. Full-text search over
-# conversational questions is noisy (measured: recall@5 0.41 vs 0.73 for vectors), so it
-# only breaks ties and rescues exact legal terms instead of competing as an equal.
-RRF_WEIGHTS = {"exact": 2.0, "vector": 1.0, "fulltext": 0.5}
+# conversational questions is noisy (measured on the eval set: recall@5 0.41 against 0.87
+# for vectors, and equal-weight fusion pulled hybrid down to 0.75), so only its top few
+# results count, at a weight that reorders close vector candidates but cannot outvote them.
+RRF_WEIGHTS = {"exact": 2.0, "vector": 1.0, "fulltext": 0.15}
+FULLTEXT_TOP = 5
 
 
 def rrf(rankings: dict[str, list[int]], k: int) -> dict[int, tuple[float, dict[str, int]]]:
@@ -141,7 +143,8 @@ async def search(
         vector = await embedder.embed_query(query_text)
         rankings["vector"] = await _vector_ranks(session, vector, include_repealed, codes)
     if strategy in ("fulltext", "hybrid"):
-        rankings["fulltext"] = await _fulltext_ranks(session, query_text, include_repealed, codes)
+        ranks = await _fulltext_ranks(session, query_text, include_repealed, codes)
+        rankings["fulltext"] = ranks if strategy == "fulltext" else ranks[:FULLTEXT_TOP]
     if strategy == "hybrid":
         rankings["exact"] = await _exact_ranks(session, query_text, include_repealed, codes)
 

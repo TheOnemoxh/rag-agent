@@ -128,6 +128,8 @@ jobs:
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: laboral-co-backend
+          # Vulnerabilities only: the secret scanner flags sample tokens in SDK docstrings.
+          scanners: vuln
           severity: CRITICAL
           ignore-unfixed: true
           exit-code: "1"

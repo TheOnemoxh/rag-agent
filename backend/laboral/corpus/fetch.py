@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from datetime import date
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 import httpx
 import yaml
@@ -23,10 +24,36 @@ _CST_AMENDMENT = re.compile(
     re.IGNORECASE,
 )
 USER_AGENT = "laboral-co-corpus/0.1 (+portfolio project; polite, cached downloads)"
+# Only the Senate's official compilation is a trusted source of law text.
+OFFICIAL_HOSTS = frozenset({"www.secretariasenado.gov.co"})
+PAUSE_SECONDS = 1.0  # between pages of the same law, to go easy on the server
+RETRIES = 3
 
 
 def load_sources(path: Path = SOURCES_FILE) -> list[SourceSpec]:
-    return [SourceSpec.model_validate(item) for item in yaml.safe_load(path.read_text("utf-8"))]
+    specs = [SourceSpec.model_validate(item) for item in yaml.safe_load(path.read_text("utf-8"))]
+    for spec in specs:
+        url = urlsplit(spec.url)
+        if url.scheme != "https" or url.hostname not in OFFICIAL_HOSTS:
+            raise ValueError(f"{spec.code}: sources must be https URLs on {sorted(OFFICIAL_HOSTS)}")
+    return specs
+
+
+def _get(client: httpx.Client, url: str, host: str | None) -> httpx.Response:
+    """GET with a few retries on network errors and 5xx, refusing redirects off the host."""
+    for attempt in range(RETRIES):
+        try:
+            response = client.get(url)
+            if response.status_code < 500 or attempt == RETRIES - 1:
+                break
+        except httpx.TransportError:
+            if attempt == RETRIES - 1:
+                raise
+        time.sleep(PAUSE_SECONDS * 2**attempt)
+    response.raise_for_status()
+    if response.url.host != host:
+        raise httpx.HTTPError(f"{url} redirected to another host: {response.url.host}")
+    return response
 
 
 def page_links(index_html: str, index_url: str) -> list[str]:
@@ -49,8 +76,8 @@ def _decode(response: httpx.Response) -> str:
 def fetch_source(spec: SourceSpec, raw_dir: Path, client: httpx.Client) -> list[Path]:
     target = raw_dir / spec.code
     target.mkdir(parents=True, exist_ok=True)
-    response = client.get(spec.url)
-    response.raise_for_status()
+    host = urlsplit(spec.url).hostname
+    response = _get(client, spec.url, host)
     pages = [(spec.url, _decode(response))]
     if spec.follow_pages:
         # Long codes are split into _pr001, _pr002 ... pages that each link onwards, so keep
@@ -62,9 +89,10 @@ def fetch_source(spec: SourceSpec, raw_dir: Path, client: httpx.Client) -> list[
             if link in seen:
                 continue
             seen.add(link)
-            page = client.get(link)
-            page.raise_for_status()
-            html = _decode(page)
+            if urlsplit(link).hostname != host:
+                continue  # page links only ever point at the same compilation
+            time.sleep(PAUSE_SECONDS)
+            html = _decode(_get(client, link, host))
             pages.append((link, html))
             queue.extend(found for found in page_links(html, spec.url) if found not in seen)
         pages[1:] = sorted(pages[1:], key=lambda item: item[0])
@@ -97,7 +125,7 @@ def build_document(spec: SourceSpec, raw_dir: Path, retrieved_on: date | None) -
     if not pages:
         raise FileNotFoundError(f"no downloaded pages for {spec.code}; run `laboral corpus fetch`")
     html = [page.read_text("utf-8") for page in pages]
-    base_url = spec.url.replace("http://", "https://", 1)
+    base_url = spec.url.replace("http://", "https://", 1)  # older specs used http
     articles = parse_html(html, base_url=base_url)
     if spec.drop_cst_amendments:
         articles = [a for a in articles if not _CST_AMENDMENT.match(a.text)]

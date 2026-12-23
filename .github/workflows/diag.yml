@@ -1,0 +1,23 @@
+name: Time a demo answer (temporary)
+# Public endpoints only: asks the live demo one question and prints when each event arrives.
+on:
+  push:
+    branches: ["claude/diag-demo-*"]
+permissions:
+  contents: read
+jobs:
+  time-answer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          curl -sS https://laboral.157-137-213-33.sslip.io/api/meta | jq '{provider, model, budget}'
+          curl -sS -o /dev/null -w "readyz %{http_code}\n" https://laboral.157-137-213-33.sslip.io/readyz || true
+          start=$(date +%s)
+          curl -sN --max-time 300 -X POST https://laboral.157-137-213-33.sslip.io/api/chat \
+            -H 'Content-Type: application/json' \
+            -d '{"question":"¿Cuántos días de vacaciones me corresponden por año trabajado?"}' \
+            | while IFS= read -r line; do
+                case "$line" in event:*) echo "+$(( $(date +%s) - start ))s $line";; data:*) echo "    ${line:0:300}";; esac
+              done || true
+          echo "total $(( $(date +%s) - start ))s"

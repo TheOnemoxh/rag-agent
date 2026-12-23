@@ -5,7 +5,7 @@
 ### Security and privacy
 - Traces are private: each browser sees its own questions; the full list needs an admin token. Questions are deleted after 30 days.
 - Rate limits on read endpoints and in nginx; security headers kept in every nginx location; compose defaults to production.
-- Corpus sources must be https on the Senate's site; the refresh workflow opens a pull request instead of pushing to `main`. Actions pinned by commit SHA; Dependabot and CodeQL enabled.
+- Corpus sources must be on the Senate's site (http: its https port does not answer from GitHub's runners) and redirects to other hosts are refused; the refresh workflow opens a pull request instead of pushing to `main`, so new law text is reviewed. Actions pinned by commit SHA; Dependabot and CodeQL enabled.
 
 ### Fixes
 - Cancelled or failed answers count against the daily budget; parallel answers reserve tokens and are capped.

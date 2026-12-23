@@ -34,8 +34,11 @@ def load_sources(path: Path = SOURCES_FILE) -> list[SourceSpec]:
     specs = [SourceSpec.model_validate(item) for item in yaml.safe_load(path.read_text("utf-8"))]
     for spec in specs:
         url = urlsplit(spec.url)
-        if url.scheme != "https" or url.hostname not in OFFICIAL_HOSTS:
-            raise ValueError(f"{spec.code}: sources must be https URLs on {sorted(OFFICIAL_HOSTS)}")
+        # The Senate's https port does not answer from GitHub's runners (connection timeouts
+        # on 2026-12-23), so http is accepted for its host; every refresh is reviewed in a
+        # pull request before the demo uses it, and citations link to the https pages.
+        if url.scheme not in ("http", "https") or url.hostname not in OFFICIAL_HOSTS:
+            raise ValueError(f"{spec.code}: sources must be URLs on {sorted(OFFICIAL_HOSTS)}")
     return specs
 
 

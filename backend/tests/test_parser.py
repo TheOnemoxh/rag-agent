@@ -184,13 +184,13 @@ def test_split_article_words_parts_and_braced_titles():
     assert articles["42"].status == "derogado"
 
 
-def test_official_sources_are_https_on_the_senate(tmp_path):
+def test_official_sources_are_on_the_senate(tmp_path):
     from laboral.corpus.fetch import load_sources
 
-    assert all(s.url.startswith("https://www.secretariasenado.gov.co/") for s in load_sources())
+    assert all("://www.secretariasenado.gov.co/" in s.url for s in load_sources())
     bad = tmp_path / "sources.yaml"
-    bad.write_text("- {code: X, title: x, url: 'http://evil.test/x.html'}\n", "utf-8")
-    with pytest.raises(ValueError, match="https"):
+    bad.write_text("- {code: X, title: x, url: 'https://evil.test/x.html'}\n", "utf-8")
+    with pytest.raises(ValueError, match="secretariasenado"):
         load_sources(bad)
 
 

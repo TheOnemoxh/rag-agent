@@ -65,6 +65,13 @@ async def test_business_days_tool(ctx):
     assert added.data["result_date"] == "2026-01-13"
     neither = await run_tool(ctx, "count_business_days", {"start_date": "2026-01-09"})
     assert neither.is_error
+    # Huge ranges would walk millions of days: bounded to ten years and 1900-2100.
+    huge = await run_tool(
+        ctx, "count_business_days", {"start_date": "1900-01-01", "end_date": "2100-12-31"}
+    )
+    assert huge.is_error
+    far = await run_tool(ctx, "count_business_days", {"start_date": "0001-01-01", "add_days": 1})
+    assert far.is_error
 
 
 async def test_wage_tool(ctx):

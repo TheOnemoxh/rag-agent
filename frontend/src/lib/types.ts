@@ -9,6 +9,7 @@ export interface Meta {
     max_turns_per_conversation: number
     per_minute: number
     per_day: number
+    retention_days?: number
   }
   budget: { daily_tokens: number; used_today: number; exhausted: boolean }
 }

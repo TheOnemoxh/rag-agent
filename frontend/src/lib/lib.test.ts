@@ -1,9 +1,11 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { citationFromHref, linkCitations } from './citations'
 import { articleName, formatCop, formatDays, formatMs, formatPct, formatUsd } from './format'
 import { createSseParser } from './sse'
 import type { Turn } from './types'
-import { reduceTurn } from './useChat'
+import { ApiError, streamChat } from './api'
+import { forgetTraces, myTraceIds, rememberTrace } from './myTraces'
+import { errorMessage, reduceTurn } from './useChat'
 
 describe('createSseParser', () => {
   it('parses events split across chunks', () => {
@@ -105,5 +107,44 @@ describe('reduceTurn', () => {
     ].reduce(reduceTurn, start)
     expect(turn.answer).toBe('Voy a buscar.\n\nListo.')
     expect(turn.error).toBe('falló')
+  })
+})
+
+describe('myTraces', () => {
+  afterEach(() => forgetTraces())
+
+  it('keeps the newest 50 ids, without repeats', () => {
+    for (let i = 0; i < 55; i++) rememberTrace(`t${i}`)
+    rememberTrace('t54')
+    const ids = myTraceIds()
+    expect(ids).toHaveLength(50)
+    expect(ids[0]).toBe('t54')
+    expect(new Set(ids).size).toBe(50)
+  })
+
+  it('survives garbage in storage', () => {
+    localStorage.setItem('laboral.traces', '{not json')
+    expect(myTraceIds()).toEqual([])
+  })
+})
+
+describe('errorMessage', () => {
+  it('explains each refusal in plain words', () => {
+    expect(errorMessage(new ApiError(503, 'busy'))).toMatch(/otras preguntas/)
+    expect(errorMessage(new ApiError(413, 'x'))).toMatch(/demasiado larga/)
+    expect(errorMessage(new TypeError('Failed to fetch'))).toBe('No se pudo conectar con el servidor.')
+    expect(errorMessage(new ApiError(500, 'boom'))).toBe('boom')
+  })
+})
+
+describe('streamChat', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('skips a garbled event instead of failing the whole answer', async () => {
+    const body = 'event: token\ndata: {"text":"ho\n\nevent: token\ndata: {"text":"la"}\n\n'
+    vi.stubGlobal('fetch', () => Promise.resolve(new Response(body, { status: 200 })))
+    const events = []
+    for await (const e of streamChat('hola', null)) events.push(e)
+    expect(events).toEqual([{ type: 'token', data: { text: 'la' } }])
   })
 })

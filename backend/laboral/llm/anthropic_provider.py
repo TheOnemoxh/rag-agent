@@ -98,6 +98,9 @@ class AnthropicProvider:
                 }
                 for t in tools
             ],
+            # Caches the system prompt, tools and conversation so far: each agent step
+            # re-sends them, and cached reads cost a tenth of the input price.
+            "cache_control": {"type": "ephemeral"},
             "thinking": {"type": "adaptive"},
             "output_config": {"effort": self.effort},
         }
@@ -156,5 +159,10 @@ class AnthropicProvider:
         yield TurnComplete(
             message=Message(role="assistant", text=text, tool_calls=calls, provider=NAME, raw=raw),
             stop_reason=stop_reason,
-            usage=Usage(final.usage.input_tokens or 0, final.usage.output_tokens or 0),
+            usage=Usage(
+                final.usage.input_tokens or 0,
+                final.usage.output_tokens or 0,
+                cache_read_tokens=final.usage.cache_read_input_tokens or 0,
+                cache_write_tokens=final.usage.cache_creation_input_tokens or 0,
+            ),
         )

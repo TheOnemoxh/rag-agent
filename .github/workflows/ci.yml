@@ -40,6 +40,11 @@ jobs:
         run: uv run mypy laboral
       - name: Tests
         run: uv run pytest --cov=laboral --cov-report=term --cov-fail-under=90
+      - name: Models match the migrations
+        # The tests leave the database at the latest migration.
+        env:
+          LABORAL_DATABASE_URL: postgresql+asyncpg://laboral:laboral@localhost:5432/laboral_test
+        run: uv run alembic check
       # CVE-2026-137940 is in Pillow's image decoders, pulled in by fastembed; this app never
       # loads images, and no fixed Pillow release exists yet.
       - name: Dependency audit

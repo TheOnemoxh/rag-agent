@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from datetime import date, datetime
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
+from zoneinfo import ZoneInfo
 
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -48,7 +50,22 @@ class Settings(BaseSettings):
     max_turns_per_conversation: int = 10
     rate_limit_per_minute: int = 6
     rate_limit_per_day: int = 60
+    # Search, article and trace reads: cheaper than a question but they run embeddings.
+    read_limit_per_minute: int = 60
+    read_limit_per_day: int = 5000
     daily_token_budget: int = 2_000_000
+    # Tokens set aside when an answer starts, so concurrent answers cannot all pass the
+    # budget check at once; the real usage replaces it when the answer ends.
+    budget_reservation_tokens: int = 30_000
+    # Answers a paid model may write at the same time; more get 503 with Retry-After.
+    max_concurrent_answers: int = Field(default=4, ge=1, le=64)
+    # Questions and answers are kept this long, then deleted (traces and conversations).
+    retention_days: int = Field(default=30, ge=1)
+    # Lists every trace at GET /api/traces when sent as "Authorization: Bearer <token>".
+    # Without it, a visitor can read only the traces whose ids their browser kept.
+    admin_token: SecretStr | None = None
+    # "Today" for the agent and the calculators.
+    timezone: str = "America/Bogota"
     # Reverse proxies in front of the API that append to X-Forwarded-For (0 = trust none).
     # The client address is read that many entries from the right, so a forged header
     # sent by the client cannot change it.
@@ -61,3 +78,9 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
+
+
+def local_today(settings: Settings | None = None) -> date:
+    """Today's date where the users are (America/Bogota by default), not the server's UTC."""
+    tz = ZoneInfo((settings or get_settings()).timezone)
+    return datetime.now(tz).date()

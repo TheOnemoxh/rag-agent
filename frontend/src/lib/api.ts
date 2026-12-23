@@ -51,7 +51,13 @@ export async function* streamChat(
     const { value, done } = await reader.read()
     if (done) break
     for (const e of parse(decoder.decode(value, { stream: true }))) {
-      yield { type: e.event, data: JSON.parse(e.data) as Record<string, unknown> }
+      let data: Record<string, unknown>
+      try {
+        data = JSON.parse(e.data) as Record<string, unknown>
+      } catch {
+        continue // a garbled event is skipped; the missing "done" is reported by the caller
+      }
+      yield { type: e.event, data }
     }
   }
 }

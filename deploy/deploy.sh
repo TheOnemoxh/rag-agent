@@ -13,6 +13,8 @@ if [[ ! -f .env ]]; then
   # First deploy: the database password is generated once and never leaves the VM.
   echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" > .env
 fi
+# The admin token for the full trace list is generated on the VM too and never leaves it.
+grep -q '^LABORAL_ADMIN_TOKEN=' .env || echo "LABORAL_ADMIN_TOKEN=$(openssl rand -hex 24)" >> .env
 # The key and domain are rewritten on every deploy so that rotating the secret is enough.
 grep -vE '^(LABORAL_GEMINI_API_KEY|DEMO_DOMAIN)=' .env > .env.new || true
 {

@@ -54,7 +54,7 @@ function TurnView({ turn, onOpen, last }: { turn: Turn; onOpen: (l: string) => v
           {turn.error}
         </p>
       )}
-      {turn.stats && (
+      {typeof turn.stats?.input_tokens === 'number' && (
         <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-faint">
           <span>{formatMs(turn.stats.latency_ms)}</span>
           <span>
@@ -136,6 +136,10 @@ export function Ask() {
                 .
               </p>
             )}
+            <p className="text-sm text-faint">
+              No escribas nombres, cédulas ni datos de tu empleador: las preguntas se guardan{' '}
+              {meta.data?.limits.retention_days ?? 30} días para medir calidad y costo, y luego se borran.
+            </p>
           </div>
         ) : (
           <div className="flex-1 space-y-8 pb-6">

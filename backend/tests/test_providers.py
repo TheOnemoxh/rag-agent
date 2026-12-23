@@ -87,7 +87,12 @@ def final_message(blocks, stop_reason="end_turn"):
     return SimpleNamespace(
         content=blocks,
         stop_reason=stop_reason,
-        usage=SimpleNamespace(input_tokens=120, output_tokens=30),
+        usage=SimpleNamespace(
+            input_tokens=120,
+            output_tokens=30,
+            cache_read_input_tokens=None,
+            cache_creation_input_tokens=None,
+        ),
     )
 
 
@@ -138,6 +143,7 @@ async def test_anthropic_streams_text_and_tool_calls():
     assert request["output_config"] == {"effort": "medium"}
     assert request["fallbacks"] == "default"
     assert request["tools"][0]["eager_input_streaming"] is True
+    assert request["cache_control"] == {"type": "ephemeral"}
 
 
 async def test_anthropic_haiku_has_no_fallback_and_maps_stop_reasons():
@@ -287,7 +293,11 @@ async def test_gemini_streams_text_and_function_calls():
 
 @pytest.mark.parametrize(
     ("finish", "expected"),
-    [(types.FinishReason.SAFETY, "refusal"), (types.FinishReason.MAX_TOKENS, "max_tokens")],
+    [
+        (types.FinishReason.SAFETY, "refusal"),
+        (types.FinishReason.MAX_TOKENS, "max_tokens"),
+        (types.FinishReason.MALFORMED_FUNCTION_CALL, "error"),
+    ],
 )
 async def test_gemini_finish_reasons(finish, expected):
     models = FakeGeminiModels([chunk([types.Part(text="x")], finish=finish)])
@@ -359,9 +369,13 @@ def test_build_provider():
     gem = build_provider(Settings(llm_provider="gemini", gemini_api_key="k"))
     assert isinstance(gem, GeminiProvider) and gem.model == "gemini-3.8-flash"
     assert gem.fallback_models == ["gemini-3.6-flash", "gemini-3.5-flash-lite"]
+    assert gem.max_tokens == Settings().max_output_tokens
 
 
 def test_cost():
     assert cost_usd("claude-haiku-5-5", Usage(1_000_000, 1_000_000)) == Decimal("0.60")
     assert cost_usd("claude-opus-5-5", Usage(24_000, 1_500)) == Decimal("0.126")
     assert cost_usd("gemini-3.5-flash", Usage(10, 10)) == 0
+    # 1M cached reads at a tenth of $4 plus 1M cache writes at 1.25 x $4.
+    cached = Usage(0, 0, cache_read_tokens=1_000_000, cache_write_tokens=1_000_000)
+    assert cost_usd("claude-opus-5-5", cached) == Decimal("5.4")

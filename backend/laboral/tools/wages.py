@@ -1,9 +1,19 @@
-"""Statutory monthly minimum wage (SMMLV) and transport allowance, in COP."""
+"""Statutory monthly minimum wage (SMMLV) and transport allowance, in COP.
+
+The figures live in ``data/wages.yaml`` so that the yearly update is a data change.
+"""
 
 from __future__ import annotations
 
 from decimal import Decimal
+from functools import cache
 from typing import NamedTuple
+
+import yaml
+
+from laboral.config import DATA_DIR
+
+WAGES_FILE = DATA_DIR / "wages.yaml"
 
 
 class WageParameters(NamedTuple):
@@ -11,24 +21,33 @@ class WageParameters(NamedTuple):
     minimum_wage: Decimal
     transport_allowance: Decimal
     source: str
+    provisional: bool = False
 
 
-_TABLE = {
-    2020: ("877803", "102854", "Decretos 2360 y 2361 de 2019"),
-    2021: ("908526", "106454", "Decretos 1785 y 1786 de 2020"),
-    2022: ("1000000", "117172", "Decretos 1724 y 1725 de 2021"),
-    2023: ("1160000", "140606", "Decretos 2613 y 2614 de 2022"),
-    2024: ("1300000", "162000", "Decretos 2292 y 2293 de 2023"),
-    2025: ("1423500", "200000", "Decretos 1572 y 1573 de 2024"),
-    2026: ("1750905", "249095", "Decretos 1469 y 1470 de 2025; Decreto 0159 de 2026"),
-}
+@cache
+def _table() -> dict[int, WageParameters]:
+    raw = yaml.safe_load(WAGES_FILE.read_text("utf-8"))
+    return {
+        int(year): WageParameters(
+            int(year),
+            Decimal(str(row["minimum_wage"])),
+            Decimal(str(row["transport_allowance"])),
+            str(row["source"]),
+            bool(row.get("provisional", False)),
+        )
+        for year, row in raw.items()
+    }
 
-FIRST_YEAR = min(_TABLE)
-LAST_YEAR = max(_TABLE)
+
+FIRST_YEAR = min(_table())
+LAST_YEAR = max(_table())
 
 
 def wage_parameters(year: int) -> WageParameters:
-    if year not in _TABLE:
-        raise ValueError(f"no wage data for {year}; available years: {FIRST_YEAR}-{LAST_YEAR}")
-    wage, transport, source = _TABLE[year]
-    return WageParameters(year, Decimal(wage), Decimal(transport), source)
+    table = _table()
+    if year not in table:
+        raise ValueError(
+            f"no hay salario mínimo registrado para {year}; años disponibles: "
+            f"{FIRST_YEAR}-{LAST_YEAR}. Si el año ya empezó, el decreto aún no se ha cargado."
+        )
+    return table[year]

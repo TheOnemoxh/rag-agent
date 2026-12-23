@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import re
 import time
 from collections.abc import AsyncIterator
@@ -12,6 +13,7 @@ from typing import Any
 
 from sqlalchemy import select
 
+from laboral.config import local_today
 from laboral.llm import cost_usd
 from laboral.llm.base import (
     LLMProvider,
@@ -26,6 +28,13 @@ from laboral.llm.base import (
 from laboral.models import Article
 from laboral.prompts import SYSTEM_PROMPT
 from laboral.tools.registry import TOOLS, ToolContext, run_tool
+
+log = logging.getLogger(__name__)
+
+LAST_STEP_NOTE = (
+    "\n\nEste es tu último paso: responde ya con la información que obtuviste, "
+    "sin llamar más herramientas."
+)
 
 CITATION = re.compile(r"\[([A-Z][A-Z0-9_]*-\d+[A-Z]?)\]")
 
@@ -70,7 +79,7 @@ async def run_agent(
     today: date | None = None,
 ) -> AsyncIterator[AgentEvent]:
     started = time.perf_counter()
-    system = SYSTEM_PROMPT.format(today=(today or date.today()).isoformat())
+    system = SYSTEM_PROMPT.format(today=(today or local_today()).isoformat())
     specs = tool_specs()
     user = Message(role="user", text=question)
     messages = [*history, user]
@@ -79,11 +88,14 @@ async def run_agent(
     answer_parts: list[str] = []
 
     for step in range(1, max_steps + 1):
+        last = step == max_steps
         yield AgentEvent("step", {"n": step})
         model_started = time.perf_counter()
         completed: TurnComplete | None = None
         try:
-            async for event in provider.stream(system, messages, specs):
+            async for event in provider.stream(
+                system + LAST_STEP_NOTE if last else system, messages, specs
+            ):
                 if isinstance(event, TextDelta):
                     yield AgentEvent("token", {"text": event.text})
                 else:
@@ -91,6 +103,12 @@ async def run_agent(
         except ProviderError as exc:
             run.status = "error"
             yield AgentEvent("error", {"message": str(exc)})
+            break
+        except Exception:
+            # Anything else (network, SDK bugs) must still end the stream with a trace.
+            log.exception("model call failed")
+            run.status = "error"
+            yield AgentEvent("error", {"message": "Error interno al consultar el modelo."})
             break
         if completed is None:  # pragma: no cover - providers always finish a turn
             run.status = "error"
@@ -102,6 +120,8 @@ async def run_agent(
         run.messages.append(assistant)
         run.usage.input_tokens += completed.usage.input_tokens
         run.usage.output_tokens += completed.usage.output_tokens
+        run.usage.cache_read_tokens += completed.usage.cache_read_tokens
+        run.usage.cache_write_tokens += completed.usage.cache_write_tokens
         run.steps.append(
             {
                 "type": "model",
@@ -119,11 +139,22 @@ async def run_agent(
             run.status = "refused"
             yield AgentEvent("error", {"message": "El modelo declinó responder esta solicitud."})
             break
-        if completed.stop_reason == "max_tokens" and assistant.tool_calls:
+        if completed.stop_reason == "error":
             run.status = "error"
+            yield AgentEvent(
+                "error", {"message": "El modelo devolvió una llamada a herramienta inválida."}
+            )
+            break
+        if completed.stop_reason == "max_tokens":
+            run.status = "truncated"
             yield AgentEvent("error", {"message": "La respuesta del modelo quedó truncada."})
             break
         if not assistant.tool_calls:
+            break
+        if last:
+            # Running tools now would spend time and tokens on results nobody reads.
+            run.status = "error"
+            yield AgentEvent("error", {"message": f"Se alcanzó el límite de {max_steps} pasos."})
             break
 
         results: list[ToolResult] = []
@@ -158,9 +189,6 @@ async def run_agent(
         tool_message = Message(role="tool", tool_results=results)
         messages.append(tool_message)
         run.messages.append(tool_message)
-    else:
-        run.status = "error"
-        yield AgentEvent("error", {"message": f"Se alcanzó el límite de {max_steps} pasos."})
 
     run.answer = "\n\n".join(answer_parts).strip()
     cited = cited_labels(run.answer)

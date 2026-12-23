@@ -8,6 +8,7 @@ from laboral.config import Settings
 from laboral.llm.base import LLMProvider, Usage
 
 # USD per million tokens (input, output). Gemini's free tier costs nothing within limits.
+# Cache reads cost a tenth of the input price and cache writes 1.25 times it.
 PRICES: dict[str, tuple[Decimal, Decimal]] = {
     "claude-opus-5-5": (Decimal("4"), Decimal("20")),
     "claude-sonnet-5-5": (Decimal("2"), Decimal("10")),
@@ -20,7 +21,13 @@ def cost_usd(model: str, usage: Usage) -> Decimal:
     if prices is None:
         return Decimal(0)
     per_input, per_output = prices
-    return (usage.input_tokens * per_input + usage.output_tokens * per_output) / Decimal(1_000_000)
+    total = (
+        usage.input_tokens * per_input
+        + usage.output_tokens * per_output
+        + usage.cache_read_tokens * per_input * Decimal("0.1")
+        + usage.cache_write_tokens * per_input * Decimal("1.25")
+    )
+    return total / Decimal(1_000_000)
 
 
 def build_provider(settings: Settings) -> LLMProvider:
@@ -42,6 +49,7 @@ def build_provider(settings: Settings) -> LLMProvider:
             settings.gemini_model,
             api_key=key,
             fallback_models=settings.gemini_fallback_models,
+            max_tokens=settings.max_output_tokens,
         )
     from laboral.llm.offline import OfflineProvider
 

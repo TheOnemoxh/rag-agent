@@ -4,6 +4,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
+from laboral.config import local_today
 from laboral.tools.calculators import (
     SettlementInput,
     SeveranceInput,
@@ -24,6 +25,10 @@ from laboral.tools.wages import wage_parameters
         (date(2025, 3, 1), date(2025, 8, 15), 165),
         (date(2023, 9, 1), date(2025, 11, 30), 810),
         (date(2025, 5, 2), date(2025, 5, 1), 0),
+        (date(2025, 2, 28), date(2025, 3, 31), 31),  # last day of February counts as day 30
+        (date(2024, 2, 29), date(2024, 3, 31), 31),  # leap year
+        (date(2025, 2, 28), date(2025, 2, 28), 1),
+        (date(2025, 1, 31), date(2025, 2, 28), 31),  # 1 day in January + all February
     ],
 )
 def test_days360(start, end, expected):
@@ -204,8 +209,15 @@ def test_wage_parameters():
     params = wage_parameters(2026)
     assert params.minimum_wage == Decimal("1750905")
     assert params.transport_allowance == Decimal("249095")
-    with pytest.raises(ValueError, match="no wage data"):
+    with pytest.raises(ValueError, match="no hay salario mínimo registrado para 1990"):
         wage_parameters(1990)
+    upcoming = wage_parameters(2027)
+    assert upcoming.minimum_wage == Decimal("1927746") and upcoming.provisional
+
+
+def test_wage_table_covers_the_current_year():
+    # Fails on January 1 if nobody loaded the new decree: update data/wages.yaml.
+    wage_parameters(local_today().year)
 
 
 def test_severance_flags_the_transitional_paragraph():
@@ -216,4 +228,38 @@ def test_severance_flags_the_transitional_paragraph():
             end_date=date(2026, 5, 1),
         )
     )
+    # 10+ years on 27 Dec 2002: Ley 50 de 1990 table, 45 days + 40 per additional year.
     assert "Ley 50 de 1990" in result.rule
+    assert result.days_of_salary == Decimal("1445.11")
+
+
+def test_integral_salary_needs_thirteen_minimum_wages():
+    with pytest.raises(ValidationError, match="13 SMMLV"):
+        SettlementInput(
+            monthly_salary=Decimal("5000000"),
+            start_date=date(2025, 1, 1),
+            end_date=date(2025, 6, 30),
+            salario_integral=True,
+        )
+
+
+def test_severance_before_1991_contracts_use_the_ley_50_table():
+    # Started before 27 Dec 1992 with 10+ years then: 45 days + 40 per additional year.
+    result = calculate_severance(
+        SeveranceInput(
+            monthly_salary=Decimal("3000000"),
+            start_date=date(1992, 12, 27),
+            end_date=date(2026, 12, 27),
+        )
+    )
+    assert "Ley 50 de 1990" in result.rule
+    # 45 + 40 x 33 years, plus one day: both the first and the last day are worked days.
+    assert result.days_of_salary == Decimal("1365.11")
+    later = calculate_severance(
+        SeveranceInput(
+            monthly_salary=Decimal("3000000"),
+            start_date=date(1992, 12, 28),
+            end_date=date(2026, 12, 28),
+        )
+    )
+    assert "Ley 50 de 1990" not in later.rule

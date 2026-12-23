@@ -100,6 +100,7 @@ for (const [i, question] of QUESTIONS.entries()) {
   const text = stream.events.filter((e) => e.type === 'token').map((e) => e.data.text).join('')
   answers.push({
     question,
+    trace_id: stream.events.find((e) => e.type === 'meta')?.data.trace_id ?? null,
     status: stream.status,
     done,
     cited: (citations?.sources ?? []).map((c) => c.id),
@@ -123,17 +124,14 @@ for (const [i, question] of QUESTIONS.entries()) {
 await browser.close()
 
 // The traces show each step's tool calls and timing, which explains a slow or failed answer.
-const traces = await fetch(new URL('/api/traces?limit=4', base))
-  .then((r) => r.json())
-  .then(async ({ traces }) =>
-    Promise.all(
-      traces.map((t) => fetch(new URL(`/api/traces/${t.id}`, base)).then((r) => r.json())),
-    ),
-  )
-  .catch((err) => [{ error: String(err) }])
+// The API lists traces only by id, so read the ones these answers returned.
+const traceIds = answers.map((a) => a.trace_id).filter(Boolean)
+const traces = await Promise.all(
+  traceIds.map((id) => fetch(new URL(`/api/traces/${id}`, base)).then((r) => r.json())),
+).catch((err) => [{ error: String(err) }])
 await writeFile(join(out, 'answers.json'), JSON.stringify({ answers, traces }, null, 2))
 console.log(JSON.stringify(answers, null, 2))
-console.log('recent traces:')
+console.log('traces:')
 for (const t of traces) {
   const { steps, answer, ...summary } = t
   console.log(JSON.stringify(summary))

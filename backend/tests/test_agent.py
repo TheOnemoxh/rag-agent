@@ -4,8 +4,9 @@ import pytest
 
 from laboral.agent import AgentRun, cited_labels, run_agent, tool_specs
 from laboral.llm.base import Message, ProviderError, ToolCall, TurnComplete, Usage
-from laboral.llm.offline import OfflineProvider, ScriptedProvider, ScriptedTurn
+from laboral.llm.offline import OfflineProvider
 from laboral.tools.registry import ToolContext
+from tests.fakes import ScriptedProvider, ScriptedTurn
 
 
 @pytest.fixture
@@ -110,9 +111,20 @@ async def test_step_limit(ctx):
         ScriptedTurn(tool_calls=[ToolCall(f"c{i}", "wage_parameters", {"year": 2025})])
         for i in range(3)
     ]
-    run, events = await collect(ScriptedProvider(looping), ctx, "loop", max_steps=2)
+    provider = ScriptedProvider(looping)
+    run, events = await collect(provider, ctx, "loop", max_steps=2)
     assert run.status == "error"
     assert any(e.type == "error" and "límite" in e.data["message"] for e in events)
+    # The model is told before its last turn, and that turn's tool calls never run.
+    assert "último paso" not in provider.systems[0] and "último paso" in provider.systems[1]
+    assert sum(e.type == "tool_result" for e in events) == 1
+
+
+async def test_unexpected_provider_exception_is_contained(ctx):
+    provider = ScriptedProvider([ScriptedTurn(error=KeyError("parts"))])
+    run, events = await collect(provider, ctx, "hola")
+    assert run.status == "error"
+    assert events[-1].type == "done"
 
 
 async def test_refusal_and_truncation(ctx):
@@ -124,7 +136,12 @@ async def test_refusal_and_truncation(ctx):
         tool_calls=[ToolCall("c1", "search_law", {"query": "x"})], stop_reason="max_tokens"
     )
     run, _ = await collect(ScriptedProvider([truncated]), ctx, "algo largo")
-    assert run.status == "error"
+    assert run.status == "truncated"
+    # A text answer cut by the token limit is not reported as a complete one either.
+    cut = ScriptedTurn(text="La respuesta empieza y", stop_reason="max_tokens")
+    run, events = await collect(ScriptedProvider([cut]), ctx, "algo largo")
+    assert run.status == "truncated"
+    assert any(e.type == "error" and "truncada" in e.data["message"] for e in events)
 
 
 async def test_provider_error_is_reported(ctx):

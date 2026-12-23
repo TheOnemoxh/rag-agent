@@ -3,19 +3,22 @@
 from __future__ import annotations
 
 import json
+import logging
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from laboral import retrieval
 from laboral.embeddings import Embedder
 from laboral.tools import calculators, holidays
 from laboral.tools.wages import FIRST_YEAR, LAST_YEAR, wage_parameters
+
+log = logging.getLogger(__name__)
 
 
 @dataclass
@@ -84,14 +87,24 @@ class SeveranceArgs(_Args):
 
 
 class BusinessDaysArgs(_Args):
-    start_date: date
+    start_date: date = Field(ge=date(1900, 1, 1), le=date(2100, 12, 31))
     end_date: date | None = Field(
-        default=None, description="Para contar días hábiles entre fechas."
+        default=None,
+        ge=date(1900, 1, 1),
+        le=date(2100, 12, 31),
+        description="Para contar días hábiles entre fechas (máximo 10 años de diferencia).",
     )
     add_days: int | None = Field(
         default=None, ge=0, le=3650, description="Para sumar días hábiles a start_date."
     )
     include_saturdays: bool = False
+
+    @model_validator(mode="after")
+    def _bounded(self) -> BusinessDaysArgs:
+        # Counting walks day by day; an unbounded range would block the event loop.
+        if self.end_date is not None and abs((self.end_date - self.start_date).days) > 3660:
+            raise ValueError("el rango entre fechas no puede superar 10 años")
+        return self
 
 
 class WageArgs(_Args):
@@ -205,6 +218,7 @@ async def _wages(_: ToolContext, args: WageArgs) -> ToolOutput:
         "minimum_wage": params.minimum_wage,
         "transport_allowance": params.transport_allowance,
         "source": params.source,
+        "provisional": params.provisional,
     }
     return ToolOutput(content=_json(data), data=json.loads(_json(data)))
 
@@ -287,5 +301,11 @@ async def run_tool(ctx: ToolContext, name: str, raw_args: Any) -> ToolOutput:
         return ToolOutput(
             content=_json({"error": "argumentos inválidos", "details": problems}), is_error=True
         )
-    except ValueError as exc:
+    except (ValueError, ArithmeticError) as exc:
         return ToolOutput(content=_json({"error": str(exc)}), is_error=True)
+    except Exception:
+        # Last resort: the model gets an error result and the answer goes on.
+        log.exception("tool %s failed", name)
+        return ToolOutput(
+            content=_json({"error": "error interno de la herramienta"}), is_error=True
+        )

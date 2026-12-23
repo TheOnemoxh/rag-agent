@@ -1,3 +1,4 @@
+import asyncio
 from decimal import Decimal
 from types import SimpleNamespace
 
@@ -213,9 +214,10 @@ def chunk(parts, finish=None, usage=None):
 
 
 class FakeGeminiModels:
-    def __init__(self, chunks=None, error=None, errors_by_model=None):
+    def __init__(self, chunks=None, error=None, errors_by_model=None, stall_models=()):
         self.chunks, self.error, self.calls = chunks or [], error, []
         self.errors_by_model = errors_by_model or {}
+        self.stall_models = set(stall_models)
 
     async def generate_content_stream(self, model, contents, config):
         self.calls.append((model, contents, config))
@@ -225,6 +227,8 @@ class FakeGeminiModels:
             raise self.errors_by_model[model]
 
         async def gen():
+            if model in self.stall_models:
+                await asyncio.sleep(10)
             for c in self.chunks:
                 yield c
 
@@ -379,3 +383,38 @@ def test_cost():
     # 1M cached reads at a tenth of $4 plus 1M cache writes at 1.25 x $4.
     cached = Usage(0, 0, cache_read_tokens=1_000_000, cache_write_tokens=1_000_000)
     assert cost_usd("claude-opus-5-5", cached) == Decimal("5.4")
+
+
+async def test_gemini_falls_back_when_a_model_stalls(monkeypatch):
+    from laboral.llm import gemini_provider
+
+    monkeypatch.setattr(gemini_provider, "STALL_SECONDS", 0.05)
+    models = FakeGeminiModels(
+        [chunk([types.Part(text="hola")], finish=types.FinishReason.STOP)],
+        stall_models={"gemini-3.5-flash"},
+    )
+    provider = gemini(models, fallback_models=["backup-1"])
+    events = [e async for e in provider.stream("s", [], TOOLS)]
+    assert events[0] == TextDelta("hola")
+    assert provider.model == "backup-1"
+
+    stalled = gemini(FakeGeminiModels(stall_models={"gemini-3.5-flash"}))
+    with pytest.raises(ProviderError, match="stopped responding"):
+        _ = [e async for e in stalled.stream("s", [], TOOLS)]
+
+
+async def test_gemini_retries_the_preferred_model_after_a_while(monkeypatch):
+    from laboral.llm import gemini_provider
+
+    down = errors.ServerError(503, {"error": {"message": "overloaded"}})
+    models = FakeGeminiModels(
+        [chunk([types.Part(text="hola")], finish=types.FinishReason.STOP)],
+        errors_by_model={"gemini-3.5-flash": down},
+    )
+    provider = gemini(models, fallback_models=["backup-1"])
+    _ = [e async for e in provider.stream("s", [], TOOLS)]
+    assert provider.model == "backup-1"
+    monkeypatch.setattr(gemini_provider, "RETRY_PREFERRED_AFTER", 0)
+    del models.errors_by_model["gemini-3.5-flash"]
+    _ = [e async for e in provider.stream("s", [], TOOLS)]
+    assert models.calls[-1][0] == "gemini-3.5-flash" and provider.model == "gemini-3.5-flash"

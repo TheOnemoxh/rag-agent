@@ -106,13 +106,7 @@ async def retrieval_eval(
         "corpus": corpus,
         "questions": len(items),
         "strategies": {
-            strategy: {
-                name: round(
-                    statistics.median(values) if name == "latency_ms" else statistics.fmean(values),
-                    3,
-                )
-                for name, values in metrics.items()
-            }
+            strategy: {name: _aggregate(name, values) for name, values in metrics.items()}
             for strategy, metrics in totals.items()
         },
         "per_question": per_question,

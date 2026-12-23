@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
+import time
 import uuid
 from collections.abc import AsyncIterator, Sequence
 from typing import Any
@@ -25,6 +27,32 @@ from laboral.llm.base import (
 NAME = "gemini"
 
 log = logging.getLogger(__name__)
+
+# A stream that sends nothing for this long is treated like an overloaded model: under high
+# demand Gemini sometimes holds the connection for minutes instead of answering 503.
+STALL_SECONDS = 90.0
+# After switching to a fallback model, the preferred one is tried again after this long.
+RETRY_PREFERRED_AFTER = 15 * 60.0
+
+
+class _Stalled(Exception):
+    pass
+
+
+async def _until_stalled(stream: AsyncIterator[Any], seconds: float) -> AsyncIterator[Any]:
+    iterator = aiter(stream)
+    try:
+        while True:
+            try:
+                yield await asyncio.wait_for(anext(iterator), seconds)
+            except StopAsyncIteration:
+                return
+            except TimeoutError:
+                raise _Stalled from None
+    finally:
+        close = getattr(iterator, "aclose", None)
+        if close is not None:
+            await close()  # release the HTTP connection of an abandoned stream
 
 
 def to_gemini_contents(messages: Sequence[Message]) -> list[types.Content]:
@@ -76,6 +104,8 @@ class GeminiProvider:
         client: Any = None,
     ) -> None:
         self.model = model
+        self.preferred_model = model
+        self._switched_at = 0.0
         # Tried in order when the current model is overloaded (5xx) or out of free quota
         # (429) before it has written anything. The first one that answers becomes the
         # current model, so later requests do not wait on a model that is down.
@@ -108,7 +138,13 @@ class GeminiProvider:
         parts: list[types.Part] = []
         usage = Usage()
         finish: str | None = None
-        candidates = [self.model, *(m for m in self.fallback_models if m != self.model)]
+        if (
+            self.model != self.preferred_model
+            and time.monotonic() - self._switched_at > RETRY_PREFERRED_AFTER
+        ):
+            self.model = self.preferred_model  # it may have recovered
+        others = [self.preferred_model, *self.fallback_models]
+        candidates = [self.model, *dict.fromkeys(m for m in others if m != self.model)]
         for index, model in enumerate(candidates):
             last = index == len(candidates) - 1
             try:
@@ -117,7 +153,7 @@ class GeminiProvider:
                     contents=to_gemini_contents(messages),
                     config=self._config(system, tools),
                 )
-                async for chunk in stream:
+                async for chunk in _until_stalled(stream, STALL_SECONDS):
                     if (meta := chunk.usage_metadata) is not None:
                         cached = meta.cached_content_token_count or 0
                         usage = Usage(
@@ -134,6 +170,13 @@ class GeminiProvider:
                         parts.append(part)
                         if part.text and not part.thought:
                             yield TextDelta(part.text)
+            except _Stalled:
+                log.warning("gemini %s sent nothing for %ss", model, STALL_SECONDS)
+                if not parts and not last:
+                    continue
+                raise ProviderError(
+                    f"Gemini stopped responding for {STALL_SECONDS:.0f} s; try again"
+                ) from None
             except (errors.ClientError, errors.ServerError) as exc:
                 retryable = isinstance(exc, errors.ServerError) or exc.code == 429
                 log.warning("gemini %s failed with %s: %s", model, exc.code, exc.message)
@@ -148,6 +191,7 @@ class GeminiProvider:
             if model != self.model:
                 log.warning("gemini: switching from %s to %s", self.model, model)
                 self.model = model
+                self._switched_at = time.monotonic()
             break
 
         calls = [

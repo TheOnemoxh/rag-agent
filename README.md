@@ -57,19 +57,20 @@ One question goes through the loop like this:
 
 [The dataset](backend/data/eval/dataset.yaml) has 61 questions written the way people ask them ("me despidieron sin justa causa tras 3 años..."), each labelled with the articles a correct answer must rest on, plus calculation cases with amounts worked out by hand and out-of-scope prompts the agent should decline.
 
-**Retrieval** on the 56 questions with a labelled article, 543 articles in the index ([report](backend/data/eval/retrieval.json)):
+**Retrieval** on the 56 questions with a labelled article, 550 articles in the index ([report](backend/data/eval/retrieval.json)):
 
 | Strategy | Recall@1 | Recall@5 | Recall@10 | MRR | nDCG@10 | p50 latency |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vectors | 0.60 | 0.87 | 0.93 | 0.73 | 0.77 | 55 ms |
-| Spanish full text | 0.20 | 0.46 | 0.52 | 0.31 | 0.36 | 15 ms |
-| Vectors + full text + exact article (RRF) | 0.50 | 0.85 | 0.93 | 0.66 | 0.72 | 69 ms |
-| **Vectors + exact article (default)** | **0.63** | **0.88** | **0.93** | **0.75** | **0.79** | 55 ms |
+| Vectors | 0.62 | 0.87 | 0.90 | 0.72 | 0.77 | 44 ms |
+| Spanish full text | 0.20 | 0.46 | 0.55 | 0.31 | 0.37 | 12 ms |
+| Vectors + full text + exact article (RRF) | 0.55 | 0.87 | 0.90 | 0.69 | 0.74 | 55 ms |
+| **Vectors + exact article (default)** | **0.66** | **0.88** | **0.90** | **0.75** | **0.79** | 45 ms |
 
 What the numbers changed along the way:
 
 - The first run used `paraphrase-multilingual-MiniLM-L12-v2` and equal-weight fusion: hybrid recall@5 was **0.64**. Switching to a Spanish embedding model took vectors from 0.73 to 0.87.
 - Full-text search matches the stop-word-heavy way people ask ("¿cuántos días me tocan...?") poorly, and in an equal fusion it pushed correct vector hits down. Reducing its weight recovered recall@5 but still cost recall@1, so the agent searches with vectors plus the exact-article signal, and full text stays in the evaluation as a baseline.
+- Fixing the parser (seven CST articles were glued to their neighbours, and article 65 mixed its old and new wording) raised recall@1 from 0.63 to 0.66.
 - Ley 2466 de 2025 repeats the text of the CST articles it rewrites; those 19 articles are dropped at build time because the consolidated CST already contains them.
 
 CI runs this evaluation against the real corpus and embedding model on every push and fails the build if recall@5 of the default strategy falls below 0.85. `laboral eval agent` scores answers end to end (citation recall, tool choice, exact amounts, refusals, LLM-judged faithfulness); it calls a paid or rate-limited model, so it runs on demand rather than in CI.

@@ -20,13 +20,19 @@ from laboral.corpus.schema import ParsedArticle
 
 BLOCK_TAGS = "p, h1, h2, h3, h4, h5, h6, li, td"
 
+# The Senate's pages sometimes split the word ("A RTÍCULO 40", "ART ICULO 266") or use the
+# plural ("ARTICULOS 438").
 _ARTICLE = re.compile(
-    r"^ART[IÍ]CULO\s+(?P<num>\d+(?:\s*[oº°])?(?:[-\s]?[A-Z](?![a-zA-Z]))?)\s*[.:-]?\s*(?P<rest>.*)$",
+    r"^A\s?RT\s?[IÍ]\s?CULOS?\s+(?P<num>\d+(?:\s*[oº°])?(?:[-\s]?[A-Z](?![a-zA-Z]))?)\s*[.:-]?\s*(?P<rest>.*)$",
     re.IGNORECASE,
 )
 _LEVELS = ("PARTE", "LIBRO", "TITULO", "CAPITULO")
 _HEADING = re.compile(
     r"^(?P<level>PARTE|LIBRO|T[IÍ]TULO|CAP[IÍ]TULO)\s+(?P<ord>[A-ZÁÉÍÓÚ0-9]+)\b\.?\s*(?P<name>.*)$"
+)
+# The Código writes its parts the other way round: "PRIMERA PARTE. DERECHO INDIVIDUAL...".
+_PART = re.compile(
+    r"^(?P<ord>PRIMERA|SEGUNDA|TERCERA|CUARTA|QUINTA)\s+(?P<level>PARTE)\b\.?\s*(?P<name>.*)$"
 )
 # Editorial sections: everything under them until the next article is dropped.
 _EDITORIAL = (
@@ -43,17 +49,73 @@ _EDITORIAL = (
     "texto modificado",
 )
 _KEEP_NOTES_UNDER = ("notas de vigencia",)
+# Navigation and the copyright notice repeated at the end of every page of the compilation.
+_PAGE_CHROME = re.compile(
+    r"^(?:anterior\s*\|\s*siguiente|las notas de vigencia, concordancias, notas del editor, forma)"
+)
 _INLINE_NOTE = re.compile(r"<\s*([^<>]{8,400})\s*>")
 _REPEALED = re.compile(r"derogad[oa]", re.IGNORECASE)
 _ROMAN = re.compile(r"^[ivxlc]+\.?$", re.IGNORECASE)
 
 
+# The Código's headings and titles are in capitals without accents. These words and endings
+# always carry one in Spanish, so they can be restored safely.
+_ACCENTED = {
+    "titulo": "título",
+    "capitulo": "capítulo",
+    "articulo": "artículo",
+    "articulos": "artículos",
+    "codigo": "código",
+    "publico": "público",
+    "publicos": "públicos",
+    "publica": "pública",
+    "publicas": "públicas",
+    "minimo": "mínimo",
+    "maximo": "máximo",
+    "dias": "días",
+    "dia": "día",
+    "medica": "médica",
+    "medico": "médico",
+    "economica": "económica",
+    "economicas": "económicas",
+    "tecnico": "técnico",
+    "regimen": "régimen",
+    "jubilacion": "jubilación",
+    "pension": "pensión",
+    "domesticos": "domésticos",
+    "transito": "tránsito",
+    "huerfanos": "huérfanos",
+}
+_ACCENT_SUFFIX = re.compile(r"(?<=[a-zñ])([cs])ion\b")
+
+
+def restore_accents(text: str) -> str:
+    """ "Prohibicion de huelga en los servicios publicos" -> "Prohibición ... públicos"."""
+
+    def word(match: re.Match[str]) -> str:
+        w = match.group(0)
+        fixed = _ACCENTED.get(w.lower())
+        if fixed is None:
+            return w
+        return fixed.capitalize() if w[:1].isupper() else fixed
+
+    return _ACCENT_SUFFIX.sub(r"\1ión", re.sub(r"[A-Za-zñÑ]+", word, text))
+
+
 def heading_case(text: str) -> str:
-    """ "CAPITULO VI. TERMINACION DEL CONTRATO" -> "Capitulo VI. Terminacion del contrato"."""
+    """ "CAPITULO VI. TERMINACION DEL CONTRATO" -> "Capítulo VI. Terminación del contrato"."""
     words = normalize_space(text).lower().split(" ")
     words = [w.upper() if _ROMAN.match(w) and len(w) <= 6 else w for w in words]
     sentences = " ".join(words).split(". ")
-    return ". ".join(part[:1].upper() + part[1:] for part in sentences)
+    return restore_accents(". ".join(part[:1].upper() + part[1:] for part in sentences))
+
+
+def title_case(title: str) -> str:
+    """An article title in capitals becomes a sentence, accents restored."""
+    title = _BRACED.sub(r"\1", title)
+    if not title.isupper():
+        return title
+    return restore_accents(title.capitalize())
 
 
 _MAX_NOTE = 300
@@ -104,6 +166,8 @@ class _Draft:
     lines: list[str] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
     repealed: bool = False
+    # Inside a "<Texto original ...>" passage: superseded wording, kept out of the text.
+    in_original: bool = False
 
 
 def _split_title(rest: str) -> tuple[str, str]:
@@ -116,6 +180,26 @@ def _split_title(rest: str) -> tuple[str, str]:
     if rest.isupper():
         return rest.strip(" ."), ""
     return "", rest
+
+
+def _add_line(text: str, draft: _Draft) -> None:
+    """Add one paragraph to the article, skipping superseded wording and repeats.
+
+    The Senate shows an amended paragraph twice: first the original wording under a
+    ``<Texto original ...>`` note, then ``<... El nuevo texto es el siguiente:>`` and the
+    wording in force. Only the latter is law today.
+    """
+    notes = [fold(n) for n in _INLINE_NOTE.findall(text)]
+    if any(n.startswith("texto original") for n in notes):
+        draft.in_original = True
+    if any("nuevo texto es el siguiente" in n for n in notes):
+        draft.in_original = False
+    line = _clean_body(text, draft)
+    if draft.in_original or not line:
+        return
+    if draft.lines and draft.lines[-1] == line:  # same literal printed twice in a row
+        return
+    draft.lines.append(line)
 
 
 def _clean_body(text: str, draft: _Draft) -> str:
@@ -157,7 +241,7 @@ def parse_blocks(blocks: list[str], *, base_url: str) -> list[ParsedArticle]:
             articles.append(
                 ParsedArticle(
                     number=draft.number,
-                    title=title.capitalize() if title.isupper() else title,
+                    title=title_case(title),
                     path=list(draft.path),
                     text=body,
                     notes=draft.notes,
@@ -169,14 +253,21 @@ def parse_blocks(blocks: list[str], *, base_url: str) -> list[ParsedArticle]:
 
     for block in blocks:
         folded = fold(block)
+        if _PAGE_CHROME.match(folded):
+            continue
 
-        heading = _HEADING.match(block) if block.isupper() or block[:8].isupper() else None
+        heading = (
+            _HEADING.match(block) or _PART.match(block)
+            if block.isupper() or block[:8].isupper()
+            else None
+        )
         if heading:
             flush()
             editorial = None
             level = fold(heading.group("level")).upper()
             name = normalize_space(heading.group("name"))
-            label = heading_case(f"{heading.group('level')} {heading.group('ord')}")
+            words = (heading.group("level"), heading.group("ord"))
+            label = heading_case(" ".join(reversed(words) if heading.re is _PART else words))
             path[level] = heading_case(f"{label}. {name}") if name else label
             for deeper in _LEVELS[_LEVELS.index(level) + 1 :]:
                 path.pop(deeper, None)
@@ -201,7 +292,7 @@ def parse_blocks(blocks: list[str], *, base_url: str) -> list[ParsedArticle]:
                 url=base_url,
             )
             if body:
-                draft.lines.append(_clean_body(body, draft))
+                _add_line(body, draft)
             continue
 
         if draft is None:
@@ -219,7 +310,7 @@ def parse_blocks(blocks: list[str], *, base_url: str) -> list[ParsedArticle]:
                     draft.notes.append(note)
             continue
 
-        draft.lines.append(_clean_body(block, draft))
+        _add_line(block, draft)
 
     flush()
     return _dedupe(articles)

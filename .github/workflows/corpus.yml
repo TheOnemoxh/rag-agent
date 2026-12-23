@@ -1,10 +1,13 @@
 name: Refresh corpus
 
 # Downloads the official texts listed in backend/laboral/corpus/sources.yaml, archives the raw
-# pages on refs/snapshots/corpus-raw (so parser changes can be checked against them) and
-# commits the rebuilt JSON snapshot when it changed.
+# pages on refs/snapshots/corpus-raw (so parser changes can be checked against them) and,
+# when the rebuilt JSON snapshot changed, opens a pull request so a person reviews the new
+# law text before the demo answers with it.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 11 2 * *"  # monthly, 06:17 in Bogotá: laws change slowly
   push:
     branches: [main]
     paths:
@@ -12,7 +15,7 @@ on:
       - backend/laboral/corpus/**
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: corpus
@@ -21,6 +24,9 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
     defaults:
       run:
         working-directory: backend
@@ -37,30 +43,39 @@ jobs:
         run: uv run laboral corpus fetch --raw-dir data/raw
 
       - name: Archive the raw pages
-        if: hashFiles('backend/data/raw/**') != ''
-        working-directory: backend/data/raw
+        # A partial download must not replace the last complete archive.
+        if: steps.fetch.outcome == 'success'
+        working-directory: .
         run: |
-          find . -type f | sort
-          git init -q -b snapshot
-          git add -A
-          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
-            commit -q -m "Raw pages $(date -u +%F)"
-          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
-            HEAD:refs/snapshots/corpus-raw
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
+          export GIT_INDEX_FILE="$RUNNER_TEMP/raw.index"
+          git -C backend/data/raw --git-dir="$PWD/.git" --work-tree=. add -A -f .
+          tree=$(git write-tree)
+          commit=$(git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
+            commit-tree "$tree" -m "Raw pages $(date -u +%F)")
+          git push -f origin "$commit:refs/snapshots/corpus-raw"
 
       - name: Build the JSON snapshot
+        if: steps.fetch.outcome == 'success'
         run: uv run laboral corpus build --raw-dir data/raw
 
-      - name: Commit it if it changed
+      - name: Open a pull request if it changed
+        if: steps.fetch.outcome == 'success'
         working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git add backend/data/corpus
           if git diff --cached --quiet; then echo "corpus unchanged"; exit 0; fi
+          branch="corpus/refresh-$(date -u +%F)-${GITHUB_RUN_ID}"
+          git switch -c "$branch"
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
             commit -q -m "Refresh corpus snapshot ($(date -u +%F))"
-          git push
+          git push origin "$branch"
+          body="Rebuilt from the official pages archived on refs/snapshots/corpus-raw. Check the changed articles before merging."
+          if ! gh pr create --base main --head "$branch" --title "Refresh corpus snapshot ($(date -u +%F))" --body "$body"; then
+            # Repositories that do not let Actions open pull requests still get the branch.
+            echo "::notice::Open a pull request for $branch: https://github.com/${GITHUB_REPOSITORY}/compare/main...$branch"
+          fi
 
       - name: Fail if a source could not be downloaded
         if: steps.fetch.outcome == 'failure'

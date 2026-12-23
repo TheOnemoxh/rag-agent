@@ -3,9 +3,9 @@
 # data/corpus/<CODE>.json, which is committed so ingestion never needs the network.
 - code: CST
   title: Código Sustantivo del Trabajo
-  url: http://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html
+  url: https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html
   follow_pages: true
 - code: L2466_2025
   title: Ley 2466 de 2025 (reforma laboral)
-  url: http://www.secretariasenado.gov.co/senado/basedoc/ley_2466_2025.html
+  url: https://www.secretariasenado.gov.co/senado/basedoc/ley_2466_2025.html
   drop_cst_amendments: true

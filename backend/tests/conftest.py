@@ -30,13 +30,13 @@ SPECS = [
     SourceSpec(
         code="CST",
         title="Código Sustantivo del Trabajo",
-        url="http://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html",
+        url="https://www.secretariasenado.gov.co/senado/basedoc/codigo_sustantivo_trabajo.html",
         follow_pages=True,
     ),
     SourceSpec(
         code="L52_1975",
         title="Ley 52 de 1975",
-        url="http://www.secretariasenado.gov.co/senado/basedoc/ley_0052_1975.html",
+        url="https://www.secretariasenado.gov.co/senado/basedoc/ley_0052_1975.html",
     ),
 ]
 

@@ -4,7 +4,9 @@ x-backend: &backend
   build: ./backend
   image: laboral-co-backend
   # Any other LABORAL_* setting from .env.example reaches the containers through .env.
-  env_file: {path: .env, required: false}
+  env_file:
+    - path: .env
+      required: false
   environment: &env
     LABORAL_ENVIRONMENT: ${LABORAL_ENVIRONMENT:-production}
     LABORAL_DATABASE_URL: postgresql+asyncpg://laboral:${POSTGRES_PASSWORD:-laboral}@postgres:5432/laboral

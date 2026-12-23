@@ -126,3 +126,13 @@ async def test_find_article_and_stats(session):
     assert article is not None and article.label == "CST-161A"
     assert await retrieval.find_article(session, "1", "L52_1975") is not None
     assert await retrieval.corpus_stats(session) == {"CST": 11, "L52_1975": 2}
+
+
+def test_article_refs_stay_fast_on_hostile_input():
+    import time
+
+    started = time.perf_counter()
+    retrieval.article_refs("art " + "1 " * 5000 + "x")
+    retrieval.article_refs("arts " + "1, " * 5000 + "!")
+    retrieval.article_refs("art 1" + " " * 20_000 + "-")  # ~4 s with the old pattern
+    assert time.perf_counter() - started < 0.5

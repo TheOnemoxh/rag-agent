@@ -1,0 +1,6 @@
+name: Laboral CO
+query-filters:
+  # scripts/record-demo.mjs saves the demo's answers to a local file on purpose: they are
+  # the diagnostics of the GIF recording, written to the runner and uploaded as an artifact.
+  - exclude:
+      id: js/http-to-file-access

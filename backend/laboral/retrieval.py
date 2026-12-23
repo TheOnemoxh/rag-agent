@@ -25,13 +25,16 @@ Strategy = Literal["vector", "fulltext", "hybrid", "vector_exact"]
 DEFAULT_STRATEGY: Strategy = "vector_exact"
 CANDIDATES = 30
 
-# "art. 64", "artículo 249", "articulo 161-A", "arts 64 y 65"
+# "art. 64", "artículo 249", "articulo 161-A", "arts 64 y 65". Every repetition needs a
+# separator and the suffix allows at most three spaces or dashes, so matching stays linear
+# however long the question (no nested optional parts for the engine to try in many ways).
+_SUFFIX = r"(?:[ -]{0,3}[a-d]\b)?"
 _ARTICLE_REF = re.compile(
-    r"\bart(?:[íi]culos?|s?\.?)\s*((?:\d+(?:\s*-?\s*[a-d]\b)?(?:\s*(?:,|y|e)\s*)?)+)",
+    rf"\bart(?:[íi]culos?|s?\.?)\s*(\d{{1,4}}{_SUFFIX}(?:\s*(?:,|y|e)\s*\d{{1,4}}{_SUFFIX}){{0,20}})",
     re.IGNORECASE,
 )
 # Suffix letters on CST articles run from A to D ("161-A"); "y" and "e" are conjunctions.
-_NUMBER = re.compile(r"(\d+)(?:\s*-?\s*([a-d])\b)?", re.IGNORECASE)
+_NUMBER = re.compile(r"(\d{1,4})(?:[ -]{0,3}([a-d])\b)?", re.IGNORECASE)
 
 
 @dataclass

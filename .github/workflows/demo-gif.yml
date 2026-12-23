@@ -16,7 +16,7 @@ on:
       - .github/workflows/demo-gif.yml
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: demo-gif
@@ -26,13 +26,15 @@ jobs:
   record:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write  # commits the GIF to the branch
     env:
       DEMO_URL: ${{ inputs.url || 'https://laboral.157-137-213-33.sslip.io' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: ${{ github.head_ref || github.ref_name }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
       - name: Install Playwright
@@ -50,7 +52,7 @@ jobs:
             -vf "scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" \
             demo-out/demo.gif
           ls -lh demo-out/demo.gif
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: demo

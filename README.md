@@ -18,15 +18,16 @@ Live demo: **https://laboral.157-137-213-33.sslip.io** (answers by Gemini's free
 
 | Area | What it does | How |
 | --- | --- | --- |
-| **Corpus** | The official text, kept current | A [parser](backend/laboral/corpus/parser.py) for the Senate's consolidated pages: 491 CST articles plus Ley 2466 de 2025, each with its Título > Capítulo path, repeal status and "notas de vigencia". An [on-demand workflow](.github/workflows/corpus.yml) downloads the pages, archives them and commits the JSON snapshot, so ingestion never needs the network |
+| **Corpus** | The official text, kept current | A [parser](backend/laboral/corpus/parser.py) for the Senate's consolidated pages: all 492 CST articles plus Ley 2466 de 2025, each with its Parte > Título > Capítulo path, repeal status and "notas de vigencia". A [monthly workflow](.github/workflows/corpus.yml) downloads the pages, archives them and opens a pull request with the rebuilt JSON snapshot, so new law text is reviewed before the demo uses it and ingestion never needs the network |
 | **Search** | Finds the right article for how people actually ask | Article-level chunks with Spanish embeddings (`jina-embeddings-v2-base-es`) in pgvector (HNSW), plus exact matching when the question names an article. Spanish full-text search and RRF fusion are implemented and evaluated too; the default was chosen by the numbers below |
 | **Agent** | Looks things up before it answers | A [tool loop](backend/laboral/agent.py) with six tools: search the law, read an article, compute final pay, compute severance, count business days with Colombian holidays, look up the minimum wage of any year |
 | **Citation check** | No invented articles | The agent may only cite articles its tools returned during that answer; anything else is stripped from the sources and shown struck through in the UI |
-| **Calculators** | Exact pesos | [Cesantías, interest, prima, vacations and art. 64 severance](backend/laboral/tools/calculators.py) on the 360-day commercial year, with the transport allowance rule and the minimum wage tables from 2020 to 2026; each line carries its formula and legal basis |
+| **Calculators** | Exact pesos | [Cesantías, interest, prima, vacations and art. 64 severance](backend/laboral/tools/calculators.py) on the 360-day commercial year, with the transport allowance rule, the Ley 50 de 1990 table for contracts older than 1993 and [minimum wages from 2020 to 2027](backend/data/wages.yaml); each line carries its formula and legal basis |
 | **Streaming** | Answers appear as they are written | Server-sent events carry tokens, tool calls, tool results and verified citations; the UI renders calculations as a payslip while the model is still writing |
 | **Providers** | Swap the model with one variable | Adapters for the Anthropic and Google SDKs behind one interface, with the provider's raw turns stored so conversations replay exactly; a no-model mode returns the most relevant articles when no key is configured or the daily budget is spent |
 | **Evaluation** | Quality you can measure | Retrieval metrics (recall@k, MRR, nDCG) per search strategy on 61 labelled questions, and an agent evaluation for citation recall, tool choice, exact amounts, refusals and LLM-judged faithfulness |
-| **Cost control** | Safe to leave public | Per-IP rate limits, question length caps, a daily token budget with automatic fallback, per-question cost and latency traces |
+| **Cost control** | Safe to leave public | Per-IP limits in nginx and the API, a cap on answers in flight, a daily token budget that reserves tokens before each answer and still counts cancelled ones, prompt caching, per-question cost and latency traces |
+| **Privacy** | Questions are not public | Each browser sees only the traces of its own questions; the full list needs an admin token that never leaves the server, and questions are deleted after 30 days |
 
 ## Architecture
 
@@ -98,6 +99,10 @@ npm install && npm run dev                    # http://localhost:5173
 
 Refreshing the corpus: `laboral corpus fetch` downloads the official pages and `laboral corpus build` writes the JSON snapshot.
 
+## Configuration
+
+Every setting is an environment variable listed with its default in [.env.example](.env.example). The wage table lives in [backend/data/wages.yaml](backend/data/wages.yaml): add each year when its decree is issued (a test fails on 1 January if the new year is missing). Design decisions are recorded in [docs/adr](docs/adr), changes in [CHANGELOG.md](CHANGELOG.md), and how to contribute in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Tests
 
 | Suite | Command |
@@ -125,6 +130,14 @@ backend/
   alembic/        database migrations
 frontend/         React app (ask, traces, evaluation)
 ```
+
+## Limitations
+
+- **Not legal advice.** Answers are general information; a real case depends on facts, collective agreements and case law the agent does not see.
+- **Only the CST and Ley 2466 de 2025.** Decrees, collective agreements, Ley 50 de 1990 and Ley 52 de 1975 are not in the corpus (the Senate does not publish the last two as consolidated pages); the calculators apply them by formula.
+- **Court rulings appear only as the notes the Senate attaches** to each article ("notas de vigencia"); the agent does not read the judgments.
+- **Calculations assume** continuous service with one employer, a fixed monthly salary and no unpaid leave. 2027 minimum wage figures are provisional until the decrees are issued.
+- **The demo uses Gemini's free tier**, so answers can slow down or fall back to the no-model mode when the daily budget or the free quota runs out.
 
 ## Data source
 

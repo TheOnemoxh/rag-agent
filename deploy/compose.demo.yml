@@ -17,6 +17,8 @@ x-demo-env: &demo-env
   # Caddy and the web container's nginx both append to X-Forwarded-For.
   LABORAL_FORWARDED_HOPS: "2"
   LABORAL_CORS_ORIGINS: '["https://${DEMO_DOMAIN:?set DEMO_DOMAIN}"]'
+  # Generated once on the VM by deploy.sh; lists every trace at GET /api/traces.
+  LABORAL_ADMIN_TOKEN: ${LABORAL_ADMIN_TOKEN:-}
 
 services:
   postgres:

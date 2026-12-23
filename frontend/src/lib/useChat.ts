@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react'
 import { ApiError, streamChat, type ChatEvent } from './api'
+import { rememberTrace } from './myTraces'
 import type { ArticleRef, RunStats, ToolStep, Turn } from './types'
 
 function newTurn(question: string): Turn {
@@ -60,6 +61,29 @@ export function reduceTurn(turn: Turn, event: ChatEvent): Turn {
   }
 }
 
+/** What to tell the person when the request itself failed. */
+export function errorMessage(err: unknown): string {
+  if (err instanceof ApiError) {
+    switch (err.status) {
+      case 429:
+        return 'Llegaste al límite de preguntas por ahora. Intenta de nuevo en un minuto.'
+      case 409:
+        return 'Esta conversación llegó a su máximo de preguntas. Empieza una nueva.'
+      case 404:
+        return 'La conversación anterior ya no existe. Empieza una nueva.'
+      case 413:
+        return 'La pregunta es demasiado larga. Resúmela un poco.'
+      case 422:
+        return 'Escribe una pregunta un poco más larga.'
+      case 503:
+        return 'El asistente está atendiendo otras preguntas. Intenta de nuevo en unos segundos.'
+    }
+  }
+  return err instanceof TypeError || !(err instanceof Error)
+    ? 'No se pudo conectar con el servidor.'
+    : err.message
+}
+
 export function useChat() {
   const [turns, setTurns] = useState<Turn[]>([])
   const [conversationId, setConversationId] = useState<string | null>(null)
@@ -75,22 +99,30 @@ export function useChat() {
       abort.current = controller
       setBusy(true)
       setTurns((all) => [...all, newTurn(question)])
+      let sawDone = false
       try {
         for await (const event of streamChat(question, conversationId, controller.signal)) {
-          if (event.type === 'meta') setConversationId(String(event.data.conversation_id))
+          if (event.type === 'meta') {
+            setConversationId(String(event.data.conversation_id))
+            rememberTrace(String(event.data.trace_id))
+          }
+          if (event.type === 'done') {
+            sawDone = true
+            // A new conversation whose first answer failed was never stored.
+            if (event.data.status === 'error' && conversationId == null) setConversationId(null)
+          }
           update((t) => reduceTurn(t, event))
+        }
+        if (!sawDone && !controller.signal.aborted) {
+          update((t) => ({
+            ...t,
+            error: t.error ?? 'La respuesta se cortó antes de terminar. Intenta de nuevo.',
+          }))
         }
       } catch (err) {
         if (!controller.signal.aborted) {
-          const message =
-            err instanceof ApiError && err.status === 429
-              ? 'Llegaste al límite de preguntas por ahora. Intenta de nuevo en un minuto.'
-              : err instanceof ApiError && err.status === 409
-                ? 'Esta conversación llegó a su máximo de preguntas. Empieza una nueva.'
-                : err instanceof Error
-                  ? err.message
-                  : 'No se pudo conectar con el servidor.'
-          update((t) => ({ ...t, error: message }))
+          if (err instanceof ApiError && err.status === 404) setConversationId(null)
+          update((t) => ({ ...t, error: errorMessage(err) }))
         }
       } finally {
         update((t) => ({ ...t, streaming: false }))

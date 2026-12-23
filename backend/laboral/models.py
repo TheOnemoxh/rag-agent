@@ -65,6 +65,8 @@ class Article(Base):
         back_populates="article", cascade="all, delete-orphan", order_by="Chunk.ordinal"
     )
 
+    __table_args__ = (Index("ix_articles_document_id", "document_id"),)
+
 
 class Chunk(Base):
     """A searchable piece of an article (the whole article unless it is long)."""
@@ -87,6 +89,7 @@ class Chunk(Base):
     article: Mapped[Article] = relationship(back_populates="chunks")
 
     __table_args__ = (
+        Index("ix_chunks_article_id", "article_id"),
         Index("ix_chunks_tsv", "tsv", postgresql_using="gin"),
         Index(
             "ix_chunks_embedding",
@@ -114,7 +117,7 @@ class Trace(Base):
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     conversation_id: Mapped[uuid.UUID | None] = mapped_column(
-        ForeignKey("conversations.id", ondelete="SET NULL")
+        ForeignKey("conversations.id", ondelete="SET NULL"), index=True
     )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), index=True
@@ -123,7 +126,8 @@ class Trace(Base):
     answer: Mapped[str] = mapped_column(Text, default="")
     provider: Mapped[str] = mapped_column(String(32))
     model: Mapped[str] = mapped_column(String(80))
-    status: Mapped[str] = mapped_column(String(16))  # ok | error | refused | budget
+    # ok | error | refused | budget | truncated | cancelled
+    status: Mapped[str] = mapped_column(String(16))
     steps: Mapped[list[dict[str, Any]]] = mapped_column(JSONB, default=list)
     citations: Mapped[list[str]] = mapped_column(JSONB, default=list)
     input_tokens: Mapped[int] = mapped_column(Integer, default=0)

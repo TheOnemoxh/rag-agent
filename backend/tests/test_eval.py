@@ -4,7 +4,7 @@ import pytest
 
 from laboral.eval import run as evaluation
 from laboral.llm.base import ToolCall
-from laboral.llm.offline import ScriptedProvider, ScriptedTurn
+from tests.fakes import ScriptedProvider, ScriptedTurn
 
 DATASET = Path(__file__).parent / "fixtures" / "dataset.yaml"
 

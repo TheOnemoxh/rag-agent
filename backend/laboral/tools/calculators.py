@@ -28,12 +28,17 @@ def pesos(amount: Decimal) -> Decimal:
 
 
 def days360(start: date, end: date) -> int:
-    """Days in [start, end] counting every month as 30 days, both ends included."""
+    """Days in [start, end] counting every month as 30 days, both ends included.
+
+    The last day of a month counts as day 30 at either end, so a contract from
+    28 February to 31 March is 31 days (1 in February, 30 in March).
+    """
     if end < start:
         return 0
-    d1 = min(start.day, 30)
-    last_day = calendar.monthrange(end.year, end.month)[1]
-    d2 = 30 if end.day == last_day else min(end.day, 30)
+    start_last = calendar.monthrange(start.year, start.month)[1]
+    d1 = 30 if start.day == start_last else min(start.day, 30)
+    end_last = calendar.monthrange(end.year, end.month)[1]
+    d2 = 30 if end.day == end_last else min(end.day, 30)
     return (end.year - start.year) * 360 + (end.month - start.month) * 30 + (d2 - d1) + 1
 
 
@@ -59,7 +64,12 @@ class SettlementInput(BaseModel):
             raise ValueError("end_date must be on or after start_date")
         if self.end_date.year - self.start_date.year > 60:
             raise ValueError("employment longer than 60 years is not plausible")
-        wage_parameters(self.end_date.year)  # fails early outside the known years
+        minimum = wage_parameters(self.end_date.year).minimum_wage  # fails outside known years
+        if self.salario_integral and self.monthly_salary < 13 * minimum:
+            raise ValueError(
+                f"un salario integral no puede ser menor a 13 SMMLV ({13 * minimum:,} COP en "
+                f"{self.end_date.year}; art. 132 CST)"
+            )
         return self
 
 
@@ -81,6 +91,11 @@ def calculate_settlement(data: SettlementInput) -> SettlementResult:
         "Cesantías de años anteriores ya consignadas al fondo; se liquida el año en curso.",
         "Prima del semestre anterior ya pagada; se liquida el semestre en curso.",
     ]
+    if params.provisional:
+        assumptions.append(
+            f"Salario mínimo de {params.year} según el acuerdo anunciado; el decreto aún no "
+            "se ha publicado."
+        )
 
     year_start = max(data.start_date, date(data.end_date.year, 1, 1))
     semester_start = max(
@@ -199,12 +214,14 @@ def calculate_severance(data: SeveranceInput) -> SeveranceResult:
     """Indemnización por terminación sin justa causa (art. 64 CST)."""
     daily = data.monthly_salary / 30
     if data.contract_type == "fijo":
-        assert data.fixed_term_end is not None
+        if data.fixed_term_end is None:  # the input validator requires it
+            raise ValueError("fixed_term_end is required for a fixed-term contract")
         remaining = days360(data.end_date + timedelta(days=1), data.fixed_term_end)
         days = Decimal(max(remaining, 15))
         rule = "Término fijo: salarios del tiempo que faltaba para el vencimiento (mínimo 15 días)."
     elif data.contract_type == "obra_labor":
-        assert data.remaining_days_obra is not None
+        if data.remaining_days_obra is None:  # the input validator requires it
+            raise ValueError("remaining_days_obra is required for an obra o labor contract")
         days = Decimal(max(data.remaining_days_obra, 15))
         rule = (
             "Obra o labor: salarios del tiempo que faltaba para terminar la obra (mínimo 15 días)."
@@ -213,7 +230,18 @@ def calculate_severance(data: SeveranceInput) -> SeveranceResult:
         minimum = wage_parameters(data.end_date.year).minimum_wage
         worked = days360(data.start_date, data.end_date)
         extra_years = Decimal(max(worked - 360, 0)) / 360
-        if data.monthly_salary < 10 * minimum:
+        if data.start_date <= TRANSITIONAL_CUTOFF:
+            # Parágrafo transitorio del art. 64: 10+ years of service on 27 Dec 2002 keep
+            # the Ley 50 de 1990 table, whose 10-years-or-more tier is 45 days for the first
+            # year and 40 for each additional one, whatever the salary.
+            days = Decimal(45) + 40 * extra_years
+            rule = (
+                "Indefinido, 10 o más años de servicio al 27 de diciembre de 2002 (parágrafo "
+                "transitorio del art. 64, tabla de la Ley 50 de 1990): 45 días por el primer año "
+                "y 40 por cada año adicional, proporcional por fracción. Supone servicio continuo "
+                "con el mismo empleador."
+            )
+        elif data.monthly_salary < 10 * minimum:
             days = Decimal(30) + 20 * extra_years
             rule = (
                 "Indefinido, salario menor a 10 SMMLV: 30 días por el primer año y 20 por cada "
@@ -224,13 +252,6 @@ def calculate_severance(data: SeveranceInput) -> SeveranceResult:
             rule = (
                 "Indefinido, salario de 10 SMMLV o más: 20 días por el primer año y 15 por cada "
                 "año adicional, proporcional por fracción."
-            )
-        if data.start_date <= TRANSITIONAL_CUTOFF:
-            rule += (
-                " Atención: quien tenía 10 o más años de servicio al 27 de diciembre de 2002"
-                " se rige"
-                " por la tabla de la Ley 50 de 1990 (parágrafo transitorio del art. 64); este"
-                " cálculo no la aplica."
             )
     return SeveranceResult(
         days_of_salary=days.quantize(Decimal("0.01")),

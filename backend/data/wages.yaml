@@ -1,0 +1,16 @@
+# Statutory monthly minimum wage (SMMLV) and transport allowance, in COP.
+# Update every December when the Government issues the decrees. A test fails when
+# the current year (America/Bogota) is missing, so CI flags it on January 1.
+# provisional: true marks values announced but not yet in a published decree.
+2020: {minimum_wage: 877803, transport_allowance: 102854, source: "Decretos 2360 y 2361 de 2019"}
+2021: {minimum_wage: 908526, transport_allowance: 106454, source: "Decretos 1785 y 1786 de 2020"}
+2022: {minimum_wage: 1000000, transport_allowance: 117172, source: "Decretos 1724 y 1725 de 2021"}
+2023: {minimum_wage: 1160000, transport_allowance: 140606, source: "Decretos 2613 y 2614 de 2022"}
+2024: {minimum_wage: 1300000, transport_allowance: 162000, source: "Decretos 2292 y 2293 de 2023"}
+2025: {minimum_wage: 1423500, transport_allowance: 200000, source: "Decretos 1572 y 1573 de 2024"}
+2026: {minimum_wage: 1750905, transport_allowance: 249095, source: "Decretos 1469 y 1470 de 2025; Decreto 0159 de 2026"}
+2027:
+  minimum_wage: 1927746
+  transport_allowance: 294254
+  source: "Acuerdo de la Comisión de Concertación del 15 de diciembre de 2026 (+10,10 % y +18,13 %); decretos pendientes"
+  provisional: true

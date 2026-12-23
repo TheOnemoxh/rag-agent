@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { getJson } from './api'
+import { myTraceIds } from './myTraces'
 import type { Article, EvalReports, Meta, TraceDetail, TraceSummary } from './types'
 
 export const useMeta = () =>
@@ -17,7 +18,11 @@ export const useArticle = (label: string | null) =>
 export const useTraces = () =>
   useQuery({
     queryKey: ['traces'],
-    queryFn: ({ signal }) => getJson<{ traces: TraceSummary[] }>('/api/traces?limit=50', signal),
+    queryFn: ({ signal }) => {
+      const ids = myTraceIds()
+      if (ids.length === 0) return Promise.resolve({ traces: [] as TraceSummary[] })
+      return getJson<{ traces: TraceSummary[] }>(`/api/traces?ids=${ids.join(',')}`, signal)
+    },
   })
 
 export const useTrace = (id: string | null) =>

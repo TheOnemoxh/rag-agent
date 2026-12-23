@@ -11,6 +11,7 @@ from urllib.parse import urljoin
 import httpx
 import yaml
 
+from laboral.config import local_today
 from laboral.corpus.parser import parse_html
 from laboral.corpus.schema import CorpusDocument, SourceSpec
 
@@ -115,7 +116,7 @@ def build_all(raw_dir: Path, out_dir: Path, retrieved_on: date | None = None) ->
     for spec in load_sources():
         if not any((raw_dir / spec.code).glob("*.html")):
             continue  # not downloaded; `corpus fetch` already reported why
-        document = build_document(spec, raw_dir, retrieved_on or date.today())
+        document = build_document(spec, raw_dir, retrieved_on or local_today())
         path = out_dir / f"{spec.code}.json"
         path.write_text(
             json.dumps(document.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n",

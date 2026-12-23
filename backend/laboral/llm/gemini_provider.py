@@ -118,11 +118,12 @@ class GeminiProvider:
                     config=self._config(system, tools),
                 )
                 async for chunk in stream:
-                    if chunk.usage_metadata is not None:
+                    if (meta := chunk.usage_metadata) is not None:
+                        cached = meta.cached_content_token_count or 0
                         usage = Usage(
-                            chunk.usage_metadata.prompt_token_count or 0,
-                            (chunk.usage_metadata.candidates_token_count or 0)
-                            + (chunk.usage_metadata.thoughts_token_count or 0),
+                            (meta.prompt_token_count or 0) - cached,
+                            (meta.candidates_token_count or 0) + (meta.thoughts_token_count or 0),
+                            cache_read_tokens=cached,
                         )
                     if not chunk.candidates:
                         continue
@@ -165,6 +166,9 @@ class GeminiProvider:
             stop_reason = "refusal"
         elif finish == "MAX_TOKENS":
             stop_reason = "max_tokens"
+        elif finish in ("MALFORMED_FUNCTION_CALL", "UNEXPECTED_TOOL_CALL", "TOO_MANY_TOOL_CALLS"):
+            # Not an answer: the model tried to call a tool and the call could not be read.
+            stop_reason = "error"
         elif calls:
             stop_reason = "tool_use"
         else:

@@ -11,6 +11,8 @@ const STATUS: Record<string, { label: string; tone: string }> = {
   error: { label: 'Error', tone: 'text-warn' },
   refused: { label: 'Declinada', tone: 'text-warn' },
   budget: { label: 'Sin modelo (presupuesto)', tone: 'text-muted' },
+  truncated: { label: 'Cortada', tone: 'text-warn' },
+  cancelled: { label: 'Cancelada', tone: 'text-muted' },
 }
 
 function TraceDetailView({ id }: { id: string }) {
@@ -76,12 +78,15 @@ export function Traces() {
       <div className="space-y-4">
         <div>
           <h1 className="font-serif text-2xl font-semibold text-navy">Trazas</h1>
-          <p className="text-sm text-muted">Cada pregunta queda registrada con sus pasos, herramientas, tokens y costo.</p>
+          <p className="text-sm text-muted">
+            Las preguntas que hiciste desde este navegador, con sus pasos, herramientas, tokens y costo. Nadie más
+            puede verlas.
+          </p>
         </div>
         {traces.isPending && <p className="text-sm text-muted">Cargando…</p>}
         {traces.isError && <p className="text-sm text-warn">No se pudieron cargar las trazas.</p>}
         {traces.data?.traces.length === 0 && (
-          <p className="text-sm text-muted">Todavía no hay preguntas. Haz la primera desde Preguntar.</p>
+          <p className="text-sm text-muted">Todavía no has hecho preguntas desde este navegador. Haz la primera desde Preguntar.</p>
         )}
         {traces.data && traces.data.traces.length > 0 && (
           <div className="overflow-x-auto rounded-md border border-rule bg-sheet">

@@ -56,6 +56,10 @@ def corpus_dir(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 
 async def _reset_schema() -> None:
+    database = get_engine().url.database or ""
+    # The tests drop the whole schema: refuse anything that is not a throwaway test database.
+    if not database.endswith("_test"):
+        raise RuntimeError(f"refusing to wipe {database!r}: test databases must end in _test")
     async with get_engine().begin() as conn:
         await conn.execute(text("DROP SCHEMA public CASCADE"))
         await conn.execute(text("CREATE SCHEMA public"))
